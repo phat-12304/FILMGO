@@ -1,0 +1,388 @@
+body {
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.95) 40%),
+    radial-gradient(circle at 30% 60%, rgba(255, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.95) 30%),
+    radial-gradient(circle at 70% 40%, rgba(255, 0, 0, 0.25) 0%, rgba(0, 0, 0, 1) 40%),
+    radial-gradient(circle at 50% 95%, rgba(255, 0, 0, 0.3) 0%, rgba(255, 0, 0, 0.2) 30%, rgba(0, 0, 0, 0.95) 80%);
+  font-family: "anto", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+.header-gradient {
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 1) 60%,
+      rgba(255, 0, 0, 0.4) 100%);
+
+  /* Đảm bảo header full width */
+  width: 100%;
+  min-height: 80px;
+  /* hoặc height mong muốn */
+
+  /* Reset margin/padding có thể ảnh hưởng */
+  margin: 0;
+  padding: 0;
+
+  /* Đảm bảo không bị overflow */
+  overflow: hidden;
+
+  /* Đảm bảo hiển thị đúng */
+  display: block;
+  position: relative;
+}
+
+.font-lato-bold-25 {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.font-lato-bold-20-nav {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.font-lato-bold-40 {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.font-lato-semibold-25 {
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.font-lato-bold-25-nav {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.font-lato-medium-14 {
+  font-family: 'Lato', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.font-lato-medium-20 {
+  font-family: 'Lato', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.font-montserrat-bold-20 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.font-montserrat-bold-18 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.font-montserrat-bold-14 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.font-montserrat-bold-13 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.0;
+}
+
+.font-anton {
+  font-family: 'Anton', sans-serif;
+}
+
+.font-anton-40 {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.font-anton-25 {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.font-lato-medium-18 {
+  font-family: 'Lato', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.member-gradient {
+  background: linear-gradient(135deg, #ff0033 0%, #ff0033 100%);
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+}
+
+.sidebar-gradient {
+  background: linear-gradient(135deg, #20212b 0%, #20212b 30%, #ff0033 100%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #611fc5 0%, #ff0033 100%);
+  box-shadow: 0 2px 8px rgba(24, 0, 0, 0.4);
+}
+
+.glass-effect {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #ff0033 0%, #ff0033 100%);
+}
+
+/* .btn-gradient:hover {
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+} */
+.slide-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-hover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: #ff0033;
+  transition: left 0.3s ease;
+  z-index: 0;
+}
+
+.slide-hover:hover::before {
+  left: 0;
+}
+
+.slide-hover span {
+  position: relative;
+  z-index: 1;
+}
+
+.avatar-container:hover img {
+  filter: blur(2px) brightness(0.7);
+}
+
+.table-gradient {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+
+
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Container responsive cho màn hình lớn */
+
+
+/* Slick carousel custom styles */
+.movie-slider {
+  position: relative;
+}
+
+.movie-slider .slick-slide {
+  margin: 0 12px;
+}
+
+.movie-slider .slick-list {
+  margin: 0 -12px;
+}
+
+/* Hide default slick arrows */
+.movie-slider .slick-prev,
+.movie-slider .slick-next {
+  display: none !important;
+}
+
+
+/* Custom navigation buttons positioning */
+.custom-nav-left,
+.custom-nav-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  padding: 12px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.custom-nav-left:hover,
+.custom-nav-right:hover {
+  color: #dc2626;
+}
+
+.custom-nav-left {
+  left: -48px;
+}
+
+.custom-nav-right {
+  right: -48px;
+}
+
+
+
+
+
+/* Custom Scrollbar */
+
+/* Thanh cuộn dọc */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #f81c2e, #dc2626);
+  border-radius: 10px;
+  border: 2px solid #141414;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  box-shadow: 0 0 10px rgba(248, 28, 46, 0.5);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #b91c1c;
+}
+
+/* Thanh cuộn ngang */
+::-webkit-scrollbar:horizontal {
+  height: 12px;
+}
+
+/* Hỗ trợ Firefox */
+html {
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #f81c2e #141414;
+}
+
+/* Responsive - Thanh cuộn nhỏ hơn trên mobile */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar:horizontal {
+    height: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar:horizontal {
+    height: 6px;
+  }
+}
+
+
+/* Trailer Popup Styles */
+
+
+/* setttings-flex-box-end */
+.line-clamp-1 {
+  @supports (-webkit-line-clamp: 1) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: initial;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+}
+
+.line-clamp-2 {
+  @supports (-webkit-line-clamp: 2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: initial;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+
+
+/* setting limit line text end */
+
+
+/* settings-text-transform-start */
+.t-u {
+  text-transform: uppercase;
+}
+
+.t-c {
+  text-transform: capitalize;
+}
+
+
+
+
+/* === Appended Hero Slider Content and Navigation Styles === */
+
+/* === FLOATING CONTENT CONTAINER === */
+
+
+

@@ -1,0 +1,206 @@
+
+<!-- Toast Notifications Container - Fixed position at top right -->
+<div class="fixed top-6 right-6 z-40 space-y-4 max-w-lg">
+  <!-- Success Message -->
+  <div
+    *ngIf="successMessage"
+    class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-green-50 to-green-100 border-l-8 border-green-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+  >
+    <div class="flex-shrink-0">
+      <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center animate-bounce">
+        <svg class="w-7 h-7 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h3 class="text-green-800 font-bold text-2xl uppercase tracking-wide mb-2">
+        THÀNH CÔNG!
+      </h3>
+      <p class="text-green-700 text-base font-medium">{{ successMessage }}</p>
+    </div>
+    <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-green-100 rounded-full transition-colors">
+      <svg class="w-6 h-6 text-green-500 hover:text-green-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div
+    *ngIf="error"
+    class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-red-50 to-red-100 border-l-8 border-red-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+  >
+    <div class="flex-shrink-0">
+      <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center animate-pulse">
+        <svg class="w-7 h-7 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h3 class="text-red-800 font-bold text-2xl uppercase tracking-wide mb-2">
+        CÓ LỖI XẢY RA!
+      </h3>
+      <p class="text-red-700 text-base font-medium">{{ error }}</p>
+    </div>
+    <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-red-100 rounded-full transition-colors">
+      <svg class="w-6 h-6 text-red-500 hover:text-red-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Loading State -->
+<app-admin-loading-screen *ngIf="isLoading"></app-admin-loading-screen>
+
+<!-- Error State -->
+<div *ngIf="hasError" class="flex justify-center items-center h-64">
+  <div class="text-red-500 text-center">
+    <i class="fas fa-exclamation-triangle text-2xl"></i>
+    <p class="mt-2">{{ errorMessage }}</p>
+    <button class="mt-4 bg-red-600 theme-text-primary px-4 py-2 rounded" (click)="retry()">
+      Thử lại
+    </button>
+  </div>
+</div>
+
+<!-- Content Area -->
+<div class="flex-1 p-6">
+  <!-- Add Room Button -->
+  <div class="mb-6">
+      <button (click)="addNewRoom()" class="bg-[#FF0033] hover:bg-red-800 theme-text-primary px-10 py-3 rounded-lg font-bold text-lg transition-colors flex items-center">
+          Thêm mới
+      </button>
+  </div>
+
+  <!-- Rooms Table -->
+  <div class="bg-[#20212B] rounded-lg overflow-hidden">
+      <table class="w-full">
+          <thead class="bg-[#24263A]">
+              <tr>
+                  <th class="px-6 py-4 text-left">
+
+                  </th>
+                  <th class="px-4 py-4 text-left theme-text-primary font-medium">STT</th>
+                  <th class="px-4 py-4 text-left theme-text-primary font-medium">Tên phòng</th>
+                  <th class="px-4 py-4 text-left theme-text-primary font-medium">Thao tác</th>
+              </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-700">
+              <tr *ngFor="let room of rooms; index as i" class="hover:bg-[#24263A] transition-colors">
+                  <td class="px-6 py-4">
+
+                  </td>
+                  <td class="px-4 py-4 theme-text-primary">{{getItemIndex(i)}}</td>
+                  <td class="px-4 py-4 theme-text-primary">{{room.name}}</td>
+                  <td class="px-4 py-4">
+                      <div class="flex space-x-4">
+                        <button [routerLink]="['/admin/rooms-edit', room.id]" class="bg-blue-900 border-2 border-blue-600 hover:bg-blue-600 theme-text-primary p-2 rounded transition-colors">
+                          <i class="fas fa-edit shadow-5"></i>
+                        </button>
+                      </div>
+                  </td>
+              </tr>
+              <tr *ngIf="rooms.length === 0">
+                <td colspan="5" class="px-6 py-8 text-center theme-text-secondary">
+                  Không có dữ liệu phòng chiếu.
+                </td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+
+    <!-- Thông tin hiển thị phòng và Pagination -->
+  <div *ngIf="!isLoading && rooms.length > 0" class="mt-8 px-6">
+    <!-- Thông tin hiển thị -->
+    <div class="text-center theme-text-secondary text-sm mb-6">
+      {{ getDisplayInfo() }}
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="flex flex-wrap justify-center items-center gap-2">
+      <!-- First Page Button -->
+      <button
+        *ngIf="currentPage > 1"
+        (click)="goToFirstPage()"
+        [disabled]="isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang đầu"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Previous Page Button -->
+      <button
+        (click)="goToPreviousPage()"
+        [disabled]="currentPage <= 1 || isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang trước"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Start Ellipsis -->
+      <span *ngIf="shouldShowStartEllipsis()" class="px-2.5 py-2 theme-text-secondary">...</span>
+
+      <!-- Page Numbers -->
+      <button
+        *ngFor="let page of getPageNumbers()"
+        (click)="goToPage(page)"
+        [disabled]="isLoadingPagination"
+        [class.bg-[#FF0033]]="page === currentPage"
+        [class.bg-[#24263A]]="page !== currentPage"
+        class="px-2.5 py-2 hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors min-w-[36px] flex items-center justify-center"
+      >
+        <span *ngIf="page !== currentPage || !isLoadingPagination">{{ page }}</span>
+        <div *ngIf="page === currentPage && isLoadingPagination" class="w-4 h-4">
+          <svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </div>
+      </button>
+
+      <!-- End Ellipsis -->
+      <span *ngIf="shouldShowEndEllipsis()" class="px-2.5 py-2 theme-text-secondary">...</span>
+
+      <!-- Next Page Button -->
+      <button
+        (click)="goToNextPage()"
+        [disabled]="currentPage >= totalPages || isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang tiếp"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+
+      <!-- Last Page Button -->
+      <button
+        *ngIf="currentPage < totalPages"
+        (click)="goToLastPage()"
+        [disabled]="isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang cuối"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Pagination Summary -->
+    <div class="lg:hidden mt-4 text-center">
+      <span class="theme-text-secondary text-sm">
+        Trang {{ currentPage }} / {{ totalPages }}
+      </span>
+    </div>
+  </div>
+</div>

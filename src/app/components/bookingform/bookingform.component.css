@@ -1,0 +1,409 @@
+
+    /* 2. WRAPPER CHUNG */
+    .wrapper {
+      max-width: 950px;
+      margin: 50px auto;
+      display: flex;
+      gap: 30px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      transition: all 0.3s ease;
+      align-items: flex-start;
+    }
+
+    /* 3. PANEL TRÁI */
+    .panel-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 100px;
+      flex-shrink: 0;
+      width: 350px;
+      transition: width 0.3s ease;
+      overflow: hidden;
+    }
+
+    .voucher-box,
+    .payment-box {
+      background: rgba(30,27,41,0.85);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 24px;
+      color: #fff;
+    }
+
+    .voucher-box h3,
+    .payment-box h3 {
+      text-align: center;
+      margin: 0 0 16px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .voucher-box .input-group {
+      display: flex;
+      gap: 8px;
+    }
+    .voucher-box .input-group input {
+      flex: 1;
+      padding: 10px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 4px;
+      color: #fff;
+    }
+    .voucher-box .input-group button {
+      padding: 0 16px;
+      background: #e50914;
+      border: none;
+      border-radius: 4px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .voucher-box .note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: #e50914;
+    }
+
+    .voucher-box .dropdown {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .voucher-box .dropdown svg { fill: #fff; }
+
+    .payment-box .methods {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+    .payment-box .methods label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .payment-box .methods input { accent-color: #e50914; }
+    .payment-box .methods img { height: 40px; }
+
+    /* 4. PANEL PHẢI */
+    .panel-right {
+      width: 380px;
+      background: #fff;
+      border: 2px solid #008cff;
+      border-radius: 8px;
+      padding: 24px;
+      box-sizing: border-box;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 100px;
+    }
+
+    /* Mức độ giữ ghế */
+    .hold-time {
+      font-size: 14px;
+      color: #e50914;
+    }
+
+    /* Container cho poster và text info bên phải */
+    .poster-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .poster-info .poster {
+      width: 150px;
+      border-radius: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
+      height: 100%;
+    }
+    .poster-info .text-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      margin-top: 60px;
+
+    }
+    .text-block .title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1.2;
+      padding-left: 10px;
+    }
+    .text-block .sub-seat {
+      font-size: 14px;
+    }
+
+    .info {
+      font-size: 13px;
+      color: #555;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .prices .item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      margin: 8px 0;
+    }
+    .prices .total {
+      font-weight: bold;
+      border-top: 1px solid #ddd;
+      padding-top: 8px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .actions button {
+      flex: 1;
+      padding: 10px 0;
+      font-size: 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      background: #fff;
+      transition: background 0.2s;
+    }
+    .actions .back:hover { background: #f5f5f5; }
+    .actions .pay {
+      border-color: #e50914;
+      color: #e50914;
+      font-weight: bold;
+    }
+    .actions .pay:hover { background: #ffe5e5; }
+
+    .text-block .title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1.2;
+      padding-left: 10px;
+      text-transform: capitalize; 
+    }
+    .confirm-popup {
+  background-color: white;
+  border-radius: 12px;
+  max-width: 450px;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  animation: popup-fade 0.3s ease;
+  overflow: auto;
+}
+
+.confirm-popup-header {
+  background-color: #FF0033;
+  color: white;
+  padding: 16px;
+  font-weight: bold;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.confirm-popup-body {
+  padding: 16px;
+  font-size: 16px;
+  color: #333;
+}
+
+.confirm-popup-footer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* Nút Đồng ý */
+.btn-agree {
+  position: relative;
+  padding: 10px 24px;
+  font-size: 15px;
+  color: #28a745;
+  border: 2px solid #28a745;
+  background-color: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+.btn-agree::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0%;
+  height: 100%;
+  background-color: #28a745;
+  z-index: 0;
+  transition: width 0.4s ease;
+}
+
+.btn-agree:hover::before {
+  width: 100%;
+}
+
+.btn-agree span {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.btn-agree:hover span {
+  color: white;
+}
+
+
+/* Nút Hủy bỏ */
+.btn-cancel {
+  padding: 10px 24px;
+  font-size: 15px;
+  color: white;
+  background-color: #FF0033;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-cancel:hover {
+  background-color: #cc0029;
+}
+
+/* Popup animation */
+@keyframes popup-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.voucher-list {
+  margin-top: 10px;
+  border-top: 1px solid #ccc;
+}
+
+.voucher-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  margin-top: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.voucher-item:hover {
+  background-color: #f5f5f5;
+}
+
+.voucher-name {
+  font-weight: bold;
+}
+
+.voucher-desc {
+  font-size: 13px;
+  color: #888;
+}
+.voucher-toggle {
+  text-align: right;
+  margin: 10px 0;
+}
+
+.voucher-toggle button {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #ff5722;
+  cursor: pointer;
+}
+
+.voucher-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.voucher-item {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border: 2px solid #ff5722;
+  border-radius: 12px;
+  padding: 10px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.voucher-item:hover {
+  background-color: #fff8f3;
+  transform: scale(1.01);
+}
+
+.voucher-item.active {
+  border-color: #ff9800;
+  background-color: #fff3e0;
+}
+
+.voucher-image {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-right: 15px;
+  border-radius: 8px;
+}
+
+.voucher-content {
+  flex: 1;
+}
+
+.voucher-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.voucher-desc {
+  font-size: 14px;
+  color: #888;
+}
+
+.voucher-check {
+  padding-left: 10px;
+}
+
+.voucher-check input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #ff5722;
+}

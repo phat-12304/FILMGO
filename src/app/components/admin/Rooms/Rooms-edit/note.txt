@@ -1,0 +1,82 @@
+1. Cải Thiện Layout và Giao Diện
+Quan trọng 🌟
+Điều chỉnh kích thước container từ 1440px xuống 1200px để tối ưu hiển thị
+Căn chỉnh layout để hiển thị 9 ghế mỗi hàng không bị xuống dòng
+Giữ nguyên kích thước và vị trí màn hình chiếu
+Điều chỉnh kích thước ghế:
+Ghế đơn: 90px
+Ghế đôi: 140px
+2. Popup Chi Tiết Ghế
+Rất Quan Trọng 🌟🌟
+Hiển thị thông tin chi tiết khi click vào ghế:
+Tên phòng
+Hàng ghế
+Số ghế
+Loại ghế (đơn/đôi)
+Trạng thái ghế
+Tính năng đặc biệt:
+Click outside để đóng popup
+Nút xóa ghế (chỉ với ghế trống)
+Màu sắc button theo theme (#FF0033)
+Animation khi mở/đóng popup
+Backdrop blur effect
+3. Xử Lý Z-index và Dialog
+Quan Trọng 🌟
+Popup chi tiết ghế: z-index 60
+Dialog xác nhận: z-index 70
+Đảm bảo dialog xác nhận luôn hiển thị trên cùng
+Tự động đóng popup khi mở dialog xác nhận
+4. Chức Năng Xóa Ghế
+Khó ⚠️
+Kiểm tra điều kiện ghế trước khi xóa
+Xác nhận người dùng trước khi xóa
+Cập nhật real-time sau khi xóa
+Xử lý lỗi và thông báo
+5. Tính Năng Thêm Ghế Nhanh
+Quan Trọng 🌟
+Thêm 9 ghế cùng lúc vào một hàng
+Tự động đánh số ghế
+Loading state khi đang thêm
+Thông báo kết quả
+6. Quản Lý Trạng Thái
+Khó ⚠️
+Theo dõi trạng thái ghế (còn trống/đã đặt)
+Cập nhật UI theo trạng thái
+Xử lý loading states
+Hiển thị thông báo thành công/lỗi
+7. Responsive Design
+Quan Trọng 🌟
+Layout tự điều chỉnh theo kích thước màn hình
+Popup và dialog responsive
+Khoảng cách và padding hợp lý
+8. UX/UI Improvements
+Quan Trọng 🌟
+Animations mượt mà
+Feedback trực quan (hover states, loading)
+Thông báo rõ ràng
+Màu sắc nhất quán
+Lưu Ý Quan Trọng:
+Backend Integration ⚠️
+Đảm bảo xử lý đồng bộ với backend
+Kiểm tra điều kiện trước khi thực hiện các thao tác
+Xử lý lỗi từ server
+Performance 🌟
+Tối ưu số lượng API calls
+Sử dụng cache hợp lý
+Tránh re-render không cần thiết
+Security ⚠️
+Kiểm tra quyền người dùng
+Validate input
+Xử lý các trường hợp edge case
+Kiến Thức Cần Nắm:
+Angular Component Lifecycle
+State Management
+RxJS và Observable
+TypeScript Type Safety
+CSS Flexbox/Grid
+Z-index stacking context
+Event Propagation
+Angular Template Syntax
+Error Handling
+Promise/Async operations
+Những điểm này sẽ giúp bạn giải thích rõ ràng về functionality và implementation details khi được hỏi. Đặc biệt chú ý các phần được đánh dấu là "Quan Trọng" 🌟 và "Khó" ⚠️ vì đây thường là những điểm giáo viên sẽ quan tâm.

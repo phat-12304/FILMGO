@@ -1,0 +1,278 @@
+<app-slider [slides]="heroSlides" />
+
+<!-- Tab Bar -->
+<div class="w-full flex justify-center items-end"
+  style="background: linear-gradient(90deg, #23242d 0%, #191A23 80%, #ff0033 100%);">
+  <div class="w-full max-w-[1440px] mx-auto px-2 sm:px-4 md:px-8 lg:px-12 xl:px-16 2xl:px-24 tablet-padding">
+    <div class="tab-bar-container">
+      <div class="grid grid-cols-12 w-full tab-bar-row">
+        <div id="now-showing" class="col-span-4 flex flex-col items-center cursor-pointer pt-2 pb-0 sm:pt-4 md:pt-6 tab-bar-item"
+          [ngClass]="activeTab === 0 ? 'text-[#FF0033] font-bold' : 'text-white font-bold'" (click)="setActiveTab(0)">
+          <span
+            class="font-anton-40 uppercase tracking-wide text-sm sm:text-base md:text-xl lg:text-2xl xl:text-3xl tab-bar-label tablet-tab-label">
+            PHIM ĐANG CHIẾU
+          </span>
+          <div class="h-1 sm:h-2 w-[85%] mx-auto mt-2 sm:mt-4 transition-all duration-300 tab-bar-underline"
+            [ngClass]="activeTab === 0 ? 'bg-[#FF0033]' : 'bg-transparent'"></div>
+        </div>
+        <div class="col-span-4 flex flex-col items-center cursor-pointer pt-2 pb-0 sm:pt-4 md:pt-6 tab-bar-item"
+          [ngClass]="activeTab === 1 ? 'text-[#FF0033] font-bold' : 'text-white font-bold'" (click)="setActiveTab(1)">
+          <span
+            class="font-anton-40 uppercase tracking-wide text-sm sm:text-base md:text-xl lg:text-2xl xl:text-3xl tab-bar-label tablet-tab-label">
+            PHIM SẮP CHIẾU
+          </span>
+          <div class="h-1 sm:h-2 w-[85%] mx-auto mt-2 sm:mt-4 transition-all duration-300 tab-bar-underline"
+            [ngClass]="activeTab === 1 ? 'bg-[#FF0033]' : 'bg-transparent'"></div>
+        </div>
+        <div class="col-span-4 flex flex-col items-center cursor-pointer pt-2 pb-0 sm:pt-4 md:pt-6 tab-bar-item"
+          [ngClass]="activeTab === 2 ? 'text-[#FF0033] font-bold' : 'text-white font-bold'" (click)="setActiveTab(2)">
+          <span
+            class="font-anton-40 uppercase tracking-wide text-sm sm:text-base md:text-xl lg:text-2xl xl:text-3xl tab-bar-label tablet-tab-label">
+            SUẤT CHIẾU ĐẶC BIỆT
+          </span>
+          <div class="h-1 sm:h-2 w-[85%] mx-auto mt-2 sm:mt-4 transition-all duration-300 tab-bar-underline"
+            [ngClass]="activeTab === 2 ? 'bg-[#FF0033]' : 'bg-transparent'"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Danh sách phim đang chiếu (dữ liệu tĩnh, TailwindCSS) -->
+<div class="w-full flex flex-col items-center py-10 min-h-screen sm:py-10 sm:min-h-screen py-4 min-h-0 tablet-container"
+  *ngIf="activeTab === 0" data-aos="fade-up">
+  <h2
+    class="text-white text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-anton-40 uppercase tracking-wide mt-10 mb-10 sm:mt-10 sm:mb-10 mt-6 mb-6 tablet-section-title">
+    PHIM ĐANG CHIẾU
+  </h2>
+  <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 tablet-padding">
+    <div class="grid grid-cols-12 gap-8 w-full ml-2 md:ml-8 tablet-grid">
+      <ng-container *ngFor="let movie of nowShowingMovies; let i = index">
+        <div class="col-span-12 md:col-span-6 flex flex-row items-stretch tablet-margin-bottom"
+             data-aos="fade-up"
+             [attr.data-aos-delay]="(i * 200).toString()"
+             data-aos-duration="800">
+          <!-- Poster -->
+          <div
+            class="poster-border w-[170px] h-[240px] md:w-full md:max-w-[282px] md:h-[435px] border-2 border-[#ff0033] rounded-xl overflow-hidden flex-shrink-0 tablet-poster">
+            <img [src]="movie.image" [alt]="movie.name" class="poster-img w-full h-full object-cover" />
+          </div>
+          <!-- Thông tin phim -->
+          <div
+            class="flex-1 pt-0 px-2 pb-6 flex flex-col justify-start items-start md:px-4 tablet-movie-info">
+            <div class="w-full">
+              <h3
+                class="font-montserrat-bold-25 text-white mb-2 leading-tight mt-0 line-clamp-2 t-c min-h-[40px] max-w-[140px] md:min-h-[56px] md:max-w-[240px] tablet-movie-title">
+                {{ movie.name }}</h3>
+              <div class="flex flex-col gap-y-2 md:gap-y-4 mt-2 md:mt-4 tablet-movie-details">
+                <!-- Thể loại phim: ẩn ở mobile, chỉ hiện ở desktop -->
+                <p class="hidden md:flex gap-2 flex-wrap tablet-genre-tags">
+                  <span
+                    *ngFor="let type of movie.types"
+                    class="px-2 py-1 border border-white rounded-full text-white text-[10px] font-semibold md:px-3 md:py-1 md:text-[11px] tablet-genre-tag">{{ type }}</span>
+                </p>
+                <!-- Thời lượng phim: ẩn ở mobile, chỉ hiện ở desktop -->
+                <p class="hidden md:flex items-center text-white/90 tablet-duration">
+                  <i class="far fa-clock mr-2"></i>
+                  <span>{{ formatDuration(movie.duration) }}</span>
+                </p>
+                <p>
+                  <span class="text-white/60 tablet-nation-info">Quốc gia:</span>
+                  <span class="text-white font-semibold ml-2 tablet-nation-info">{{ getNationName(movie.id_nation) }}</span>
+                </p>
+                <!-- Span độ tuổi: luôn hiện trong info, không nằm dưới poster nữa -->
+                <p class="flex items-center text-white/90 mt-2">
+                  <i class="fas fa-user-shield mr-2 text-yellow-400 text-xs md:text-base tablet-icon"></i>
+                  <span
+                    class="relative top-[2px] text-yellow-300 break-words max-w-[120px] md:max-w-[220px] text-xs md:text-base tablet-age-rating">
+                    Phim dành cho khán giả từ đủ {{ movie.minimum_age }} tuổi trở lên
+                  </span>
+                </p>
+              </div>
+            </div>
+            <div class="mt-2 md:mt-8 tablet-margin-top">
+              <button
+                class="slide-hover relative overflow-hidden booking-btn-home flex items-center justify-center gap-2 border-2 border-white text-white font-bold py-2 px-4 md:px-6 rounded-lg text-sm md:text-base transition self-start tablet-button"
+                (click)="navigateToBookTickets(getMovieSlug(movie))">
+                <span
+                  class="slide-hover-bg absolute inset-0 bg-[#ff0033] transition-transform duration-500 ease-in-out -translate-x-full hover:translate-x-0 z-0"></span>
+                <span class="relative z-10 flex items-center justify-center gap-2">
+                  <i class="fas fa-ticket-alt"></i>
+                  ĐẶT VÉ
+                </span>
+              </button>
+              <a (click)="navigateToBookTickets(getMovieSlug(movie))"
+                class="block mt-2 md:mt-4 text-[#ff0033] text-sm md:text-base font-semibold hover:underline self-start cursor-pointer tablet-link">Xem thêm lịch chiếu</a>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<!-- Danh sách phim sắp chiếu -->
+<div class="w-full flex flex-col items-center py-10 min-h-screen sm:py-10 sm:min-h-screen py-4 min-h-0 tablet-container"
+  *ngIf="activeTab === 1" data-aos="fade-up">
+  <h2
+    class="text-white text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-anton-40 uppercase tracking-wide mt-10 mb-10 sm:mt-10 sm:mb-10 mt-6 mb-6 tablet-section-title">
+    PHIM SẮP CHIẾU
+  </h2>
+  <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 tablet-padding">
+    <div class="grid grid-cols-12 gap-8 w-full ml-2 md:ml-8 tablet-grid">
+      <ng-container *ngFor="let movie of comingSoonMovies; let i = index">
+        <div class="col-span-12 md:col-span-6 flex flex-row items-stretch tablet-margin-bottom"
+             data-aos="fade-up"
+             [attr.data-aos-delay]="(i * 200).toString()"
+             data-aos-duration="800">
+          <!-- Poster -->
+          <div
+            class="poster-border w-[170px] h-[240px] md:w-full md:max-w-[282px] md:h-[435px] border-2 border-[#ff0033] rounded-xl overflow-hidden flex-shrink-0 tablet-poster">
+            <img [src]="movie.image" [alt]="movie.name" class="poster-img w-full h-full object-cover" />
+          </div>
+          <!-- Thông tin phim -->
+          <div
+            class="flex-1 pt-0 px-2 pb-6 flex flex-col justify-start items-start md:px-4 tablet-movie-info">
+            <div class="w-full">
+              <h3
+                class="font-montserrat-bold-25 text-white mb-2 leading-tight mt-0 line-clamp-2 t-c min-h-[40px] max-w-[140px] md:min-h-[56px] md:max-w-[240px] tablet-movie-title">
+                {{ movie.name }}</h3>
+              <div class="flex flex-col gap-y-2 md:gap-y-4 mt-2 md:mt-4 tablet-movie-details">
+                <!-- Thể loại phim: ẩn ở mobile, chỉ hiện ở desktop -->
+                <p class="hidden md:flex gap-2 flex-wrap tablet-genre-tags">
+                  <span
+                    *ngFor="let type of movie.types"
+                    class="px-2 py-1 border border-white rounded-full text-white text-[10px] font-semibold md:px-3 md:py-1 md:text-[11px] tablet-genre-tag">{{ type }}</span>
+                </p>
+                <!-- Thời lượng phim: ẩn ở mobile, chỉ hiện ở desktop -->
+                <p class="hidden md:flex items-center text-white/90 tablet-duration">
+                  <i class="far fa-clock mr-2"></i>
+                  <span>{{ formatDuration(movie.duration) }}</span>
+                </p>
+                <p>
+                  <span class="text-white/60 tablet-nation-info">Quốc gia:</span>
+                  <span class="text-white font-semibold ml-2 tablet-nation-info">{{ getNationName(movie.id_nation) }}</span>
+                </p>
+                <!-- Span độ tuổi: luôn hiện trong info, không nằm dưới poster nữa -->
+                <p class="flex items-center text-white/90 mt-2">
+                  <i class="fas fa-user-shield mr-2 text-yellow-400 text-xs md:text-base tablet-icon"></i>
+                  <span
+                    class="relative top-[2px] text-yellow-300 break-words max-w-[120px] md:max-w-[220px] text-xs md:text-base tablet-age-rating">
+                    Phim dành cho khán giả từ đủ {{ movie.minimum_age }} tuổi trở lên
+                  </span>
+                </p>
+              </div>
+            </div>
+            <div class="mt-2 md:mt-8 tablet-margin-top">
+              <button
+                class="slide-hover relative overflow-hidden booking-btn-home flex items-center justify-center gap-2 border-2 border-white text-white font-bold py-1 px-2 text-xs md:px-6 md:py-2 md:text-base rounded-lg transition self-start cursor-not-allowed opacity-70 tablet-button"
+                disabled>
+                <span
+                  class="slide-hover-bg absolute inset-0 bg-[#ff0033] transition-transform duration-500 ease-in-out -translate-x-full hover:translate-x-0 z-0"></span>
+                <span class="relative z-10 flex items-center justify-center gap-2">
+                  <img src="assets/img/watching.png" alt="movie icon"
+                    class="w-4 h-4 md:w-6 md:h-6 tablet-icon" style="object-fit: contain;" />
+                  Chưa có suất chiếu
+                </span>
+              </button>
+              <button
+                class="slide-hover relative overflow-hidden booking-btn-home flex items-center justify-center gap-2 border-2 border-white text-white font-bold py-1 px-2 text-xs md:px-6 md:py-2 md:text-base rounded-lg transition self-start mt-2 tablet-button"
+                (click)="navigateToComingSoonDetails(movie)">
+                <span
+                  class="slide-hover-bg absolute inset-0 bg-[#ff0033] transition-transform duration-500 ease-in-out -translate-x-full hover:translate-x-0 z-0"></span>
+                <span class="relative z-10 flex items-center justify-center gap-2">
+                  <i class="fas fa-info-circle"></i>
+                  TÌM HIỂU THÊM
+                </span>
+              </button>
+              <a (click)="navigateToComingSoonDetails(movie)"
+                class="block mt-2 md:mt-4 text-[#ff0033] text-sm md:text-base font-semibold hover:underline self-start cursor-pointer tablet-link">Tìm hiểu thêm</a>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<!-- Suất chiếu đặc biệt -->
+<div class="w-full flex flex-col items-center py-10 min-h-screen sm:py-10 sm:min-h-screen py-4 min-h-0 tablet-container"
+  *ngIf="activeTab === 2" data-aos="fade-up">
+  <h2
+    class="text-white text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-anton-40 uppercase tracking-wide mt-10 mb-10 sm:mt-10 sm:mb-10 mt-6 mb-6 tablet-section-title">
+    SUẤT CHIẾU ĐẶC BIỆT
+  </h2>
+  <ng-container *ngIf="!loadingSpecial && specialShowtimesMovies.length > 0; else noSpecialShowtimes">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 tablet-padding">
+      <div class="grid grid-cols-12 gap-8 w-full ml-2 md:ml-8 tablet-grid">
+        <ng-container *ngFor="let movie of specialShowtimesMovies; let i = index">
+          <div class="col-span-12 md:col-span-6 flex flex-row items-stretch tablet-margin-bottom"
+               data-aos="fade-up"
+               [attr.data-aos-delay]="(i * 200).toString()"
+               data-aos-duration="800">
+            <!-- Poster -->
+            <div
+              class="poster-border w-[170px] h-[240px] md:w-full md:max-w-[282px] md:h-[435px] border-2 border-[#ff0033] rounded-xl overflow-hidden flex-shrink-0 tablet-poster">
+              <img [src]="movie.image" [alt]="movie.name" class="poster-img w-full h-full object-cover" />
+            </div>
+            <!-- Thông tin phim -->
+            <div
+              class="flex-1 pt-0 px-2 pb-6 flex flex-col justify-start items-start md:px-4 tablet-movie-info">
+              <div class="w-full">
+                <h3
+                  class="font-montserrat-bold-25 text-white mb-2 leading-tight mt-0 line-clamp-2 t-c min-h-[40px] max-w-[140px] md:min-h-[56px] md:max-w-[240px] tablet-movie-title">
+                  {{ movie.name }}</h3>
+                <div class="flex flex-col gap-y-2 md:gap-y-4 mt-2 md:mt-4 tablet-movie-details">
+                  <!-- Thể loại phim: ẩn ở mobile, chỉ hiện ở desktop -->
+                  <p class="hidden md:flex gap-2 flex-wrap tablet-genre-tags">
+                    <span
+                      *ngFor="let type of movie.types"
+                      class="px-2 py-1 border border-white rounded-full text-white text-[10px] font-semibold md:px-3 md:py-1 md:text-[11px] tablet-genre-tag">{{ type }}</span>
+                  </p>
+                  <!-- Thời lượng phim: ẩn ở mobile, chỉ hiện ở desktop -->
+                  <p class="hidden md:flex items-center text-white/90 tablet-duration">
+                    <i class="far fa-clock mr-2"></i>
+                    <span>{{ formatDuration(movie.duration) }}</span>
+                  </p>
+                  <p>
+                    <span class="text-white/60 tablet-nation-info">Quốc gia:</span>
+                    <span class="text-white font-semibold ml-2 tablet-nation-info">{{ getNationName(movie.id_nation) }}</span>
+                  </p>
+                  <!-- Span độ tuổi: luôn hiện trong info, không nằm dưới poster nữa -->
+                  <p class="flex items-center text-white/90 mt-2">
+                    <i class="fas fa-user-shield mr-2 text-yellow-400 text-xs md:text-base tablet-icon"></i>
+                    <span
+                      class="relative top-[2px] text-yellow-300 break-words max-w-[120px] md:max-w-[220px] text-xs md:text-base tablet-age-rating">
+                      Phim dành cho khán giả từ đủ {{ movie.minimum_age }} tuổi trở lên
+                    </span>
+                  </p>
+                </div>
+              </div>
+              <div class="mt-2 md:mt-8 tablet-margin-top">
+                <button
+                  class="slide-hover relative overflow-hidden booking-btn-home flex items-center justify-center gap-2 border-2 border-white text-white font-bold py-2 px-4 md:px-6 rounded-lg text-sm md:text-base transition self-start tablet-button"
+                  (click)="navigateToBookTickets(getMovieSlug(movie))">
+                  <span
+                    class="slide-hover-bg absolute inset-0 bg-[#ff0033] transition-transform duration-500 ease-in-out -translate-x-full hover:translate-x-0 z-0"></span>
+                  <span class="relative z-10 flex items-center justify-center gap-2">
+                    <i class="fas fa-ticket-alt"></i>
+                    ĐẶT VÉ
+                  </span>
+                </button>
+                <a (click)="navigateToBookTickets(getMovieSlug(movie))"
+                  class="block mt-2 md:mt-4 text-[#ff0033] text-sm md:text-base font-semibold hover:underline self-start cursor-pointer tablet-link">Xem thêm lịch chiếu</a>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </ng-container>
+  <ng-template #noSpecialShowtimes>
+    <div class="flex flex-col items-center justify-center w-full h-[400px]">
+      <img src="assets/img/watching.png" alt="Đang cập nhật" class="w-40 h-40 mb-6" />
+      <div class="text-3xl font-bold text-yellow-300 mt-2">ĐANG CẬP NHẬT</div>
+    </div>
+  </ng-template>
+</div>
+<app-loading-screen *ngIf="(activeTab === 0 && loadingNow) || (activeTab === 1 && loadingSoon)"></app-loading-screen>

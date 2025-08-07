@@ -1,0 +1,10 @@
+<div class="fixed top-0 right-0 z-50 p-4 space-y-4">
+  <div *ngFor="let alert of alerts" class="alert-slide-in">
+    <app-alert-message
+      [type]="alert.type"
+      [title]="alert.title"
+      [message]="alert.message"
+      (close)="removeAlert(alert.id)"
+    ></app-alert-message>
+  </div>
+</div>

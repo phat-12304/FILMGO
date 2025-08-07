@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu - FilmGo</title>
+    <link rel="stylesheet" href="introduce.css">
+</head>
+<body>
+    <script>
+        // Load content from API on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadContent();
+        });
+        
+        function loadContent() {
+            fetch('content-api.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const content = data.data;
+                        
+                        // Update all content fields
+                        Object.keys(content).forEach(field => {
+                            const element = document.getElementById(field);
+                            if (element && field !== 'last_updated') {
+                                element.innerHTML = content[field];
+                            }
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading content:', error);
+                });
+        }
+    </script>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background">
+            <img src="https://images.unsplash.com/photo-1489599687520-b6b1c2e47c3a?w=1920&h=1080&fit=crop" 
+                 alt="Cinema" class="hero-image">
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title" id="hero-title">FILMGO CINEMA</h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+                Trải nghiệm điện ảnh đỉnh cao tại rạp chiếu phim hiện đại nhất Việt Nam
+            </p>
+            <p class="hero-description" id="hero-description">
+                Với công nghệ tiên tiến, âm thanh Dolby Atmos và hình ảnh 4K sắc nét
+            </p>
+            <div class="hero-buttons">
+                <button class="hero-button primary" onclick="window.location.href='showtime.html'">
+                    <span>XEM LỊCH CHIẾU</span>
+                </button>
+                <button class="hero-button secondary" onclick="window.location.href='booking.html'">
+                    <span>ĐẶT VÉ NGAY</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Cards Section -->
+    <section class="cards-section">
+        <div class="container">
+            <h2 class="section-title" id="cards-title">Dive into the Movie!</h2>
+            
+            <div class="cards-grid">
+                <!-- Tiện Nghi Card -->
+                <div class="feature-card card-red">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-title" id="card1-title">Tiện Nghi</h3>
+                    <p class="card-description" id="card1-desc">Ghế ngồi cao cấp, hệ thống âm thanh Dolby Atmos và không gian thoải mái</p>
+                </div>
+
+                <!-- ScreenX Card -->
+                <div class="feature-card card-blue">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-title" id="card2-title">ScreenX</h3>
+                    <p class="card-description" id="card2-desc">Công nghệ chiếu 270° độc đáo, mang đến trải nghiệm xem phim vượt trội</p>
+                </div>
+
+                <!-- Phòng Chiếu Card -->
+                <div class="feature-card card-purple">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-title" id="card3-title">Phòng Chiếu</h3>
+                    <p class="card-description" id="card3-desc">Đa dạng phòng chiếu từ 2D, 3D đến IMAX với chất lượng hình ảnh tuyệt vời</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cinema Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title" id="gallery-title">Khám phá không gian FilmGo</h2>
+            <p class="section-subtitle" id="gallery-subtitle">
+                Những hình ảnh thực tế về cơ sở vật chất và không gian hiện đại của FilmGo
+            </p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item large">
+                    <img src="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?w=800&h=600&fit=crop" alt="Main Theater">
+                    <div class="gallery-overlay">
+                        <h3 id="gallery-item1-title">Phòng chiếu chính</h3>
+                        <p id="gallery-item1-desc">Sức chứa 300 ghế với màn hình IMAX</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596727147191-09c2da5c7eb9?w=400&h=300&fit=crop" alt="Premium Seats">
+                    <div class="gallery-overlay">
+                        <h3 id="gallery-item2-title">Ghế VIP</h3>
+                        <p id="gallery-item2-desc">Ghế da cao cấp massage</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1568032622394-de4e9ac5a229?w=400&h=300&fit=crop" alt="Lobby">
+                    <div class="gallery-overlay">
+                        <h3 id="gallery-item3-title">Sảnh chờ</h3>
+                        <p id="gallery-item3-desc">Không gian sang trọng hiện đại</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1585647347384-2593bc35786b?w=400&h=300&fit=crop" alt="Concession">
+                    <div class="gallery-overlay">
+                        <h3 id="gallery-item4-title">Quầy bán đồ ăn</h3>
+                        <p id="gallery-item4-desc">Đa dạng snack và thức uống</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1489599687520-b6b1c2e47c3a?w=400&h=300&fit=crop" alt="4DX Theater">
+                    <div class="gallery-overlay">
+                        <h3 id="gallery-item5-title">Phòng 4DX</h3>
+                        <p id="gallery-item5-desc">Trải nghiệm 4D thú vị</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Cinema Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2 class="section-title" id="about-title">Giới thiệu về FilmGo</h2>
+                    <div class="about-text" id="about-content">
+                        <p>
+                            FilmGo - Hệ thống rạp chiếu phim hiện đại hàng đầu Việt Nam với mục tiêu mang đến những trải nghiệm 
+                            điện ảnh tuyệt vời nhất cho khán giả.
+                        </p>
+                        <ul class="about-features">
+                            <li>Hệ thống âm thanh và hình ảnh tiên tiến với công nghệ Dolby Atmos</li>
+                            <li>Ghế ngồi cao cấp được thiết kế ergonomic, mang lại sự thoải mái tối đa</li>
+                            <li>Đa dạng định dạng chiếu từ 2D, 3D, IMAX đến ScreenX độc đáo</li>
+                            <li>Dịch vụ khách hàng chuyên nghiệp và thân thiện</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1489599687520-b6b1c2e47c3a?w=600&h=400&fit=crop" 
+                         alt="Cinema Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movie Experience Section -->
+    <section class="experience-section">
+        <div class="container">
+            <h2 class="section-title" id="experience-title">Trải nghiệm điện ảnh cao cấp</h2>
+            
+            <div class="experience-grid">
+                <!-- Left Column -->
+                <div class="experience-card">
+                    <h3 class="experience-title" id="audio-title">Âm thanh vượt trội</h3>
+                    <ul class="experience-list" id="audio-features">
+                        <li>Hệ thống Dolby Atmos với âm thanh 360 độ</li>
+                        <li>Chất lượng âm thanh crystal clear với bass sâu</li>
+                        <li>Âm thanh được tối ưu cho từng thể loại phim</li>
+                    </ul>
+                </div>
+
+                <!-- Right Column -->
+                <div class="experience-card">
+                    <h3 class="experience-title" id="video-title">Hình ảnh siêu nét</h3>
+                    <ul class="experience-list" id="video-features">
+                        <li>Màn hình 4K với độ sáng cao và tương phản tuyệt vời</li>
+                        <li>Công nghệ HDR cho màu sắc sống động</li>
+                        <li>Góc nhìn tối ưu từ mọi vị trí trong rạp</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h3 class="cta-title" id="cta-title">Sẵn sàng khám phá?</h3>
+                <p class="cta-description" id="cta-description">
+                    Đặt vé ngay hôm nay và trải nghiệm những bộ phim hay nhất với chất lượng tuyệt vời tại FilmGo
+                </p>
+                <button class="cta-button">
+                    <span>ĐẶT VÉ NGAY</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking CTA Section -->
+    <section class="booking-cta-section">
+        <div class="container">
+            <div class="booking-cta-simple">
+                <h2 class="cta-main-title" id="booking-cta-title">Sẵn sàng xem phim?</h2>
+                <p class="cta-main-description" id="booking-cta-description">
+                    Khám phá những bộ phim mới nhất đang chiếu tại FilmGo với chất lượng hình ảnh và âm thanh tuyệt vời
+                </p>
+                <div class="cta-buttons-group">
+                    <button class="cta-btn primary" onclick="window.location.href='showtime.html'">
+                        <span class="btn-icon">🎬</span>
+                        <span>XEM LỊCH CHIẾU</span>
+                    </button>
+                    <button class="cta-btn secondary" onclick="window.location.href='booking.html'">
+                        <span class="btn-icon">🎫</span>
+                        <span>ĐẶT VÉ NGAY</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="stat1-number">15+</div>
+                    <div class="stat-label" id="stat1-label">Phòng chiếu</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat2-number">1000+</div>
+                    <div class="stat-label" id="stat2-label">Chỗ ngồi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat3-number">5★</div>
+                    <div class="stat-label" id="stat3-label">Đánh giá</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat4-number">24/7</div>
+                    <div class="stat-label" id="stat4-label">Hỗ trợ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+</body>
+</html>

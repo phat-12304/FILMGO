@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý trang giới thiệu - FilmGo Admin</title>
+    <link rel="stylesheet" href="introduce.css">
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+    <style>
+        .admin-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(17, 24, 39, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #FF0033;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-btn {
+            background: #FF0033;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .admin-btn:hover {
+            background: #E60030;
+        }
+
+        .admin-btn.active {
+            background: #059669;
+        }
+
+        .editable-content {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .edit-mode .editable-content:hover {
+            outline: 2px dashed #FF0033 !important;
+            outline-offset: 4px;
+            background: rgba(255, 0, 51, 0.1);
+            cursor: pointer;
+        }
+
+        .editing {
+            outline: 2px solid #059669 !important;
+            outline-offset: 4px;
+            background: rgba(5, 150, 105, 0.1);
+        }
+
+        .save-indicator {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #059669;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            z-index: 1001;
+            display: none;
+        }
+
+        .content-info {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        /* CSS để sửa lỗi tách chữ trong banner */
+        .hero-title, .hero-subtitle, .hero-description {
+            white-space: normal;
+            max-width: 100%;
+            display: block;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Khi màn hình nhỏ, giảm kích thước chữ */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .hero-section {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+
+
+
+        .relative {
+            position: relative;
+        }
+
+        .z-10 {
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Controls -->
+    <div class="admin-controls">
+        <div style="color: white; margin-bottom: 10px; font-weight: bold;">🔧 Admin Panel</div>
+        <button id="toggleEdit" class="admin-btn">Bật chế độ chỉnh sửa</button>
+        <button id="saveAll" class="admin-btn" style="display: none;">💾 Lưu tất cả</button>
+        <button id="previewMode" class="admin-btn">👁️ Xem trước</button>
+        <div class="content-info">
+            Click vào text để chỉnh sửa khi bật chế độ edit
+        </div>
+    </div>
+
+    <!-- Save Indicator -->
+    <div class="save-indicator" id="saveIndicator">
+        ✅ Đã lưu thành công!
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background">
+            <img src="https://iguov8nhvyobj.vcdn.cloud/media/site/cache/1/980x415/b58515f018eb873dafa430b6f9ae0c1e/c/g/cgv-bigc-nha-trang-2.png"
+                 alt="Cinema" class="hero-image">
+            <div class="overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title editable-content" data-field="hero-title">FILMGO CINEMA</h1>
+            <p class="hero-subtitle editable-content" data-field="hero-subtitle">
+                Trải nghiệm điện ảnh đỉnh cao tại rạp chiếu phim hiện đại nhất Việt Nam
+            </p>
+            <p class="hero-description editable-content" data-field="hero-description">
+                Với công nghệ tiên tiến, âm thanh Dolby Atmos và hình ảnh 4K sắc nét
+            </p>
+            <div class="hero-buttons">
+                <button class="hero-button primary" onclick="window.location.href='showtime.html'">
+                    <span class="relative z-10">XEM LỊCH CHIẾU</span>
+                </button>
+                <button class="hero-button secondary" onclick="window.location.href='booking.html'">
+                    <span class="relative z-10">ĐẶT VÉ NGAY</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Cards Section -->
+    <section class="cards-section">
+        <div class="container">
+            <h2 class="section-title editable-content" data-field="cards-title">Dive into the Movie!</h2>
+
+            <div class="cards-grid">
+                <!-- Tiện Nghi Card -->
+                <div class="feature-card card-red">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-title editable-content" data-field="card1-title">Tiện Nghi</h3>
+                    <p class="card-description editable-content" data-field="card1-desc">Ghế ngồi cao cấp, hệ thống âm thanh Dolby Atmos và không gian thoải mái</p>
+                </div>
+
+                <!-- ScreenX Card -->
+                <div class="feature-card card-blue">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-title editable-content" data-field="card2-title">ScreenX</h3>
+                    <p class="card-description editable-content" data-field="card2-desc">Công nghệ chiếu 270° độc đáo, mang đến trải nghiệm xem phim vượt trội</p>
+                </div>
+
+                <!-- Phòng Chiếu Card -->
+                <div class="feature-card card-purple">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-title editable-content" data-field="card3-title">Phòng Chiếu</h3>
+                    <p class="card-description editable-content" data-field="card3-desc">Đa dạng phòng chiếu từ 2D, 3D đến IMAX với chất lượng hình ảnh tuyệt vời</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cinema Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title editable-content" data-field="gallery-title">Khám phá không gian FilmGo</h2>
+            <p class="section-subtitle editable-content" data-field="gallery-subtitle">
+                Những hình ảnh thực tế về cơ sở vật chất và không gian hiện đại của FilmGo
+            </p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item large">
+                      <img src="https://kenh14cdn.com/thumb_w/660/203336854389633024/2024/2/23/photo-2-17086817411801783289380.jpg
+                      " alt="Main Theater">
+                      <div class="gallery-overlay">
+                        <h3 class="editable-content" data-field="gallery-item1-title">Phòng chiếu chính</h3>
+                        <p class="editable-content" data-field="gallery-item1-desc">Sức chứa 300 ghế với màn hình IMAX</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://file.hstatic.net/200000503583/file/chup-anh-trong-rap-chieu-phim__2__0eccc07511314fe88b57787d424efc8c.jpg" alt="Premium Seats">
+                    <div class="gallery-overlay">
+                        <h3 class="editable-content" data-field="gallery-item2-title">Ghế VIP</h3>
+                        <p class="editable-content" data-field="gallery-item2-desc">Ghế da cao cấp massage</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://media.vov.vn/sites/default/files/styles/large_watermark/public/2022-02/dsc_8748.jpg" alt="Lobby">
+                    <div class="gallery-overlay">
+                        <h3 class="editable-content" data-field="gallery-item3-title">Sảnh chờ</h3>
+                        <p class="editable-content" data-field="gallery-item3-desc">Không gian sang trọng hiện đại</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1585647347384-2593bc35786b?w=400&h=300&fit=crop" alt="Concession">
+                    <div class="gallery-overlay">
+                        <h3 class="editable-content" data-field="gallery-item4-title">Quầy bán đồ ăn</h3>
+                        <p class="editable-content" data-field="gallery-item4-desc">Đa dạng snack và thức uống</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://anhduyenaudio.vn/files/images/CONTENT%20SUPPORT/Lap%20dat%20phong%20phim%203D/tu-van-lap-dat-phong-chieu-phim-3d-anhduyen-1.jpg" alt="4DX Theater">
+                    <div class="gallery-overlay">
+                        <h3 class="editable-content" data-field="gallery-item5-title">Phòng 4DX</h3>
+                        <p class="editable-content" data-field="gallery-item5-desc">Trải nghiệm 4D thú vị</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Cinema Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2 class="section-title editable-content" data-field="about-title">Giới thiệu về FilmGo</h2>
+                    <div class="about-text editable-content" data-field="about-content">
+                        <p>
+                            FilmGo - Hệ thống rạp chiếu phim hiện đại hàng đầu Việt Nam với mục tiêu mang đến những trải nghiệm
+                            điện ảnh tuyệt vời nhất cho khán giả.
+                        </p>
+                        <ul class="about-features">
+                            <li>Hệ thống âm thanh và hình ảnh tiên tiến với công nghệ Dolby Atmos</li>
+                            <li>Ghế ngồi cao cấp được thiết kế ergonomic, mang lại sự thoải mái tối đa</li>
+                            <li>Đa dạng định dạng chiếu từ 2D, 3D, IMAX đến ScreenX độc đáo</li>
+                            <li>Dịch vụ khách hàng chuyên nghiệp và thân thiện</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="about-image">
+                    <img src="https://www.shutterstock.com/image-photo/grandfather-his-son-accompanied-granddaughter-600nw-2261908547.jpg"
+                         alt="Cinema Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movie Experience Section -->
+    <section class="experience-section">
+        <div class="container">
+            <h2 class="section-title editable-content" data-field="experience-title">Trải nghiệm điện ảnh cao cấp</h2>
+
+            <div class="experience-grid">
+                <!-- Left Column -->
+                <div class="experience-card">
+                    <h3 class="experience-title editable-content" data-field="audio-title">Âm thanh vượt trội</h3>
+                    <ul class="experience-list editable-content" data-field="audio-features">
+                        <li>Hệ thống Dolby Atmos với âm thanh 360 độ</li>
+                        <li>Chất lượng âm thanh crystal clear với bass sâu</li>
+                        <li>Âm thanh được tối ưu cho từng thể loại phim</li>
+                    </ul>
+                </div>
+
+                <!-- Right Column -->
+                <div class="experience-card">
+                    <h3 class="experience-title editable-content" data-field="video-title">Hình ảnh siêu nét</h3>
+                    <ul class="experience-list editable-content" data-field="video-features">
+                        <li>Màn hình 4K với độ sáng cao và tương phản tuyệt vời</li>
+                        <li>Công nghệ HDR cho màu sắc sống động</li>
+                        <li>Góc nhìn tối ưu từ mọi vị trí trong rạp</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h3 class="cta-title editable-content" data-field="cta-title">Sẵn sàng khám phá?</h3>
+                <p class="cta-description editable-content" data-field="cta-description">
+                    Đặt vé ngay hôm nay và trải nghiệm những bộ phim hay nhất với chất lượng tuyệt vời tại FilmGo
+                </p>
+                <button class="cta-button">
+                    <span class="relative z-10">ĐẶT VÉ NGAY</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking CTA Section -->
+    <section class="booking-cta-section">
+        <div class="container">
+            <div class="booking-cta-simple">
+                <h2 class="cta-main-title editable-content" data-field="booking-cta-title">Sẵn sàng xem phim?</h2>
+                <p class="cta-main-description editable-content" data-field="booking-cta-description">
+                    Khám phá những bộ phim mới nhất đang chiếu tại FilmGo với chất lượng hình ảnh và âm thanh tuyệt vời
+                </p>
+                <div class="cta-buttons-group">
+                    <button class="cta-btn primary" onclick="window.location.href='showtime.html'">
+                        <span class="btn-icon">🎬</span>
+                        <span class="relative z-10">XEM LỊCH CHIẾU</span>
+                    </button>
+                    <button class="cta-btn secondary" onclick="window.location.href='booking.html'">
+                        <span class="btn-icon">🎫</span>
+                        <span class="relative z-10">ĐẶT VÉ NGAY</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number editable-content" data-field="stat1-number">15+</div>
+                    <div class="stat-label editable-content" data-field="stat1-label">Phòng chiếu</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number editable-content" data-field="stat2-number">1000+</div>
+                    <div class="stat-label editable-content" data-field="stat2-label">Chỗ ngồi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number editable-content" data-field="stat3-number">5★</div>
+                    <div class="stat-label editable-content" data-field="stat3-label">Đánh giá</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number editable-content" data-field="stat4-number">24/7</div>
+                    <div class="stat-label editable-content" data-field="stat4-label">Hỗ trợ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let editMode = false;
+        let editors = {};
+
+        // Toggle edit mode
+        document.getElementById('toggleEdit').addEventListener('click', function() {
+            editMode = !editMode;
+            const body = document.body;
+            const btn = this;
+            const saveBtn = document.getElementById('saveAll');
+
+            if (editMode) {
+                body.classList.add('edit-mode');
+                btn.textContent = 'Tắt chế độ chỉnh sửa';
+                btn.classList.add('active');
+                saveBtn.style.display = 'inline-block';
+                initInlineEditors();
+            } else {
+                body.classList.remove('edit-mode');
+                btn.textContent = 'Bật chế độ chỉnh sửa';
+                btn.classList.remove('active');
+                saveBtn.style.display = 'none';
+                destroyEditors();
+            }
+        });
+
+        // Load content on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadContent();
+        });
+
+        function loadContent() {
+            fetch('content-api.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const content = data.data;
+
+                        // Update all content fields
+                        Object.keys(content).forEach(field => {
+                            const element = document.querySelector(`[data-field="${field}"]`);
+                            if (element && field !== 'last_updated') {
+                                element.innerHTML = content[field];
+                            }
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading content:', error);
+                });
+        }
+
+        // Initialize inline editors
+        function initInlineEditors() {
+            const editableElements = document.querySelectorAll('.editable-content');
+
+            editableElements.forEach(element => {
+                element.addEventListener('click', function() {
+                    if (!editMode) return;
+
+                    const field = this.dataset.field;
+                    if (editors[field]) return; // Already editing
+
+                    this.classList.add('editing');
+
+                    // Create CKEditor inline
+                    ClassicEditor
+                        .create(this, {
+                            toolbar: {
+                                items: [
+                                    'heading', '|',
+                                    'bold', 'italic', 'underline', '|',
+                                    'link', 'imageUpload', 'imageInsert', '|',
+                                    'bulletedList', 'numberedList', '|',
+                                    'undo', 'redo'
+                                ]
+                            },
+                            image: {
+                                toolbar: [
+                                    'imageStyle:inline',
+                                    'imageStyle:block',
+                                    'imageStyle:side',
+                                    '|',
+                                    'toggleImageCaption',
+                                    'imageTextAlternative',
+                                    '|',
+                                    'imageResize'
+                                ],
+                                styles: [
+                                    'full',
+                                    'side',
+                                    'alignLeft',
+                                    'alignCenter',
+                                    'alignRight'
+                                ],
+                                resizeOptions: [
+                                    {
+                                        name: 'imageResize:original',
+                                        label: 'Original',
+                                        value: null
+                                    },
+                                    {
+                                        name: 'imageResize:50',
+                                        label: '50%',
+                                        value: '50'
+                                    },
+                                    {
+                                        name: 'imageResize:75',
+                                        label: '75%',
+                                        value: '75'
+                                    }
+                                ]
+                            },
+                            simpleUpload: {
+                                uploadUrl: 'upload-image.php'
+                            },
+                            placeholder: 'Nhập nội dung...',
+                            language: 'vi'
+                        })
+                        .then(editor => {
+                            editors[field] = editor;
+
+                            // Auto-save on blur
+                            editor.editing.view.document.on('blur', () => {
+                                setTimeout(() => {
+                                    saveContent(field, editor.getData());
+                                    editor.destroy();
+                                    delete editors[field];
+                                    this.classList.remove('editing');
+                                }, 100);
+                            });
+                        })
+                        .catch(error => {
+                            console.error('CKEditor error:', error);
+                            this.classList.remove('editing');
+                        });
+                });
+            });
+        }
+
+        // Destroy all editors
+        function destroyEditors() {
+            Object.keys(editors).forEach(field => {
+                if (editors[field]) {
+                    editors[field].destroy();
+                    delete editors[field];
+                }
+            });
+
+            document.querySelectorAll('.editing').forEach(el => {
+                el.classList.remove('editing');
+            });
+        }
+
+        // Save content
+        function saveContent(field, content) {
+            fetch('content-api.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    field: field,
+                    content: content
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show save indicator
+                    const indicator = document.getElementById('saveIndicator');
+                    indicator.style.display = 'block';
+                    setTimeout(() => {
+                        indicator.style.display = 'none';
+                    }, 2000);
+                    console.log('Saved successfully:', field);
+                } else {
+                    alert('Lỗi khi lưu: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error saving content:', error);
+                alert('Lỗi kết nối khi lưu nội dung');
+            });
+        }
+
+        // Save all changes
+        document.getElementById('saveAll').addEventListener('click', function() {
+            Object.keys(editors).forEach(field => {
+                if (editors[field]) {
+                    saveContent(field, editors[field].getData());
+                }
+            });
+
+            alert('Đã lưu tất cả thay đổi!');
+        });
+
+        // Preview mode
+        document.getElementById('previewMode').addEventListener('click', function() {
+            window.open('introduce.html', '_blank');
+        });
+
+        // Prevent accidental navigation
+        window.addEventListener('beforeunload', function(e) {
+            if (Object.keys(editors).length > 0) {
+                e.preventDefault();
+                e.returnValue = 'Bạn có thay đổi chưa lưu. Bạn có chắc muốn rời khỏi trang?';
+            }
+        });
+    </script>
+</body>
+</html>

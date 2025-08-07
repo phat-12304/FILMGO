@@ -1,0 +1,10 @@
+2. Debug trạng thái form (giải thích & chuyển tiếng Việt)
+Cơ chế hoạt động:
+Mỗi trường trong form đều có trạng thái hợp lệ (valid) hoặc không hợp lệ (invalid).
+Phần debug này lấy trạng thái từng trường bằng moviesForm.get('fieldName')?.valid.
+Nếu hợp lệ sẽ hiện: ✅ Hợp lệ, nếu không hợp lệ sẽ hiện: ❌ Không hợp lệ.
+Dòng cuối cùng cho biết tổng thể form có hợp lệ để bấm cập nhật hay không.
+Nếu nút cập nhật bị khóa, bạn chỉ cần nhìn vào các trường có dấu ❌ để biết trường nào cần sửa.
+Lợi ích:
+Giúp bạn (hoặc tester) biết ngay trường nào đang bị lỗi, không cần mò từng trường.
+Rất hữu ích khi phát triển hoặc kiểm thử giao diện.

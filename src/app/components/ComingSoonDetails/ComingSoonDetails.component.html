@@ -1,0 +1,96 @@
+<!-- Loading state -->
+<div *ngIf="loading" class="w-full bg-transparent py-20 text-center flex flex-col items-center justify-center">
+  <div class="flex items-center justify-center h-32">
+    <span class="loader-spinner"></span>
+  </div>
+  <div class="text-white text-xl mt-4">Đang tải thông tin phim...</div>
+</div>
+
+<!-- Error state -->
+<div *ngIf="error && !loading" class="w-full bg-transparent py-20 text-center">
+  <div class="text-red-500 text-xl">{{ error }}</div>
+</div>
+
+<!-- Movie details -->
+<div *ngIf="movie && !loading && !error">
+  <!-- Background -->
+  <div id="movie-background" class="w-full max-w-[1440px] mx-auto h-[500px] relative flex justify-center items-center">
+    <img [src]="movie.poster" [alt]="movie.name" class="absolute h-full w-full object-contain" />
+    <div class="pointer-events-none absolute inset-0 z-10">
+      <div class="w-full h-full"
+        style="background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.3) 65%, rgba(0,0,0,1) 100%);">
+      </div>
+    </div>
+    <!-- Button icon-play ở giữa background nếu có trailer -->
+    <button *ngIf="hasTrailer(movie)"
+      class="z-20 absolute inset-0 m-auto w-24 h-24 bg-black bg-opacity-50 hover:bg-opacity-70 rounded-full flex items-center justify-center shadow-lg transition"
+      [attr.data-fancybox]="'trailer'" [attr.data-src]="getEmbedUrl(movie.trailer)"
+      [attr.data-caption]="'Trailer: ' + movie.name" [attr.data-type]="'iframe'"
+      (click)="onTrailerClick($event)">
+      <img src="assets/img/icon-play-vid 1.png" alt="" class="w-12 h-12">
+    </button>
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+
+  <section class="relative text-white pb-16 pt-0 z-10">
+    <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24">
+      <div class="flex flex-col md:flex-row gap-4 sm:gap-[80px]">
+        <!-- Poster chồng lên background -->
+        <div class="relative -mt-12 md:-mt-[138px] md:ml-[18px] flex justify-center">
+          <img [src]="movie.image" [alt]="movie.name" class="object-cover rounded shadow-lg w-[200px] h-[300px] md:w-[440px] md:h-[620px]" />
+        </div>
+
+        <!-- Thông tin phim -->
+        <div class="flex-1 mt-2 md:mt-9">
+          <h1 class="font-anton-40 uppercase mb-8">{{ movie.name }}</h1>
+          <div class="flex flex-col text-gray-300 text-base space-y-8">
+            <p class="flex items-center gap-3">
+              <img src="assets/img/clock.png" alt="">
+              <span class="text-white font-lato-medium-20">{{ movie.duration }}</span>
+            </p>
+            <p class="font-lato-medium-20">
+              Quốc gia:
+              <span class="text-white font-lato-medium-20 ml-2">
+                {{ movie.nation?.name || 'Không rõ' }}
+              </span>
+            </p>
+            <div class="flex flex-wrap gap-3 py-2">
+              <ng-container *ngIf="movie.movie_types?.length">
+                <span *ngFor="let type of movie.movie_types"
+                  class="px-4 py-2 border-2 border-[#ff0033] rounded-full text-sm relative overflow-hidden group">
+                  <span class="relative z-10 font-lato-medium-14">{{ type.name }}</span>
+                </span>
+              </ng-container>
+            </div>
+            <p class="font-lato-medium-20">Đạo diễn: <span class="text-white font-lato-medium-20 ml-2">{{ movie.director?.name || 'Không rõ' }}</span></p>
+            <p class="font-lato-medium-20">
+              Diễn viên:
+              <span class="text-white font-lato-medium-20 ml-2">
+                <ng-container *ngIf="movie.actors?.length; else noActors">
+                  <span *ngFor="let actor of movie.actors; let last = last">{{ actor.name }}<span *ngIf="!last">, </span></span>
+                </ng-container>
+                <ng-template #noActors>Không rõ</ng-template>
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nội dung phim -->
+      <div class="ml-[18px] mt-10 md:mt-20 max-w-[1200px]">
+        <h2 class="font-anton-40 uppercase mb-4 text-white">Nội dung phim</h2>
+        <p class="text-white text-base leading-relaxed text-justify mt-10">
+          {{ movie.description }}
+        </p>
+      </div>
+
+      <!-- Lịch chiếu (thay bằng ảnh và text) -->
+      <div class="flex flex-col items-center justify-center py-10">
+        <span class="mt-4 text-yellow-300 text-4xl font-bold tracking-wide flex items-center gap-2" style="font-family: 'Anton', 'Montserrat', Arial, sans-serif;">
+          <i class="fas fa-film mr-2 text-6xl"></i> HIỆN CHƯA CÓ LỊCH CHIẾU
+        </span>
+      </div>
+    </div>
+  </section>
+</div>
+

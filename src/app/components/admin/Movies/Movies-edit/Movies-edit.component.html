@@ -1,0 +1,542 @@
+<!-- Toast Notifications Container - Fixed position at top right -->
+<div class="fixed top-6 right-6 z-50 space-y-4 max-w-lg">
+  <!-- Success Message -->
+  <div
+    *ngIf="updateSuccess"
+    class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-green-50 to-green-100 border-l-8 border-green-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+  >
+    <div class="flex-shrink-0">
+      <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center animate-bounce">
+        <svg class="w-7 h-7 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h3 class="text-green-800 font-bold text-2xl uppercase tracking-wide mb-2">
+        CẬP NHẬT THÀNH CÔNG!
+      </h3>
+      <p class="text-green-700 text-base font-medium">{{ updateSuccess }}</p>
+    </div>
+    <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-green-100 rounded-full transition-colors">
+      <svg class="w-6 h-6 text-green-500 hover:text-green-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div
+    *ngIf="error"
+    class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-red-50 to-red-100 border-l-8 border-red-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+  >
+    <div class="flex-shrink-0">
+      <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center animate-pulse">
+        <svg class="w-7 h-7 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h3 class="text-red-800 font-bold text-2xl uppercase tracking-wide mb-2">
+        LỖI CẬP NHẬT!
+      </h3>
+      <p class="text-red-700 text-base font-medium">{{ error }}</p>
+    </div>
+    <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-red-100 rounded-full transition-colors">
+      <svg class="w-6 h-6 text-red-500 hover:text-red-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Loading state khi tải dữ liệu phim -->
+<div *ngIf="isLoading" class="flex justify-center items-center h-64">
+  <div class="theme-text-primary text-center">
+    <i class="fas fa-spinner fa-spin text-2xl"></i>
+    <p class="mt-2">Đang tải thông tin phim...</p>
+  </div>
+</div>
+
+<!-- Content Area -->
+<div *ngIf="!isLoading" class="flex-1 p-6 overflow-auto">
+  <!-- Form Container -->
+  <div class="bg-[#20212B] rounded-lg p-6">
+    <form
+      (ngSubmit)="onSubmit()"
+      [formGroup]="moviesForm"
+      class="space-y-6"
+    >
+      <!-- Debug Form Status - Thêm vào đầu form -->
+      <div class="bg-gray-800 p-4 rounded-lg mb-4 text-sm">
+        <h3 class="theme-text-primary font-bold mb-2">Valid kiểm tra các form </h3>
+        <div class="grid grid-cols-2 gap-2 theme-text-secondary">
+          <div>Tên phim: {{moviesForm.get('name')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+          <div>Mô tả: {{moviesForm.get('description')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+          <div>Trailer: {{moviesForm.get('trailer')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+          <div>Thời lượng: {{moviesForm.get('duration')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+          <div>Độ tuổi tối thiểu: {{moviesForm.get('minimum_age')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+          <div>Thể loại phim: {{moviesForm.get('movie_types')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+          <div>Đạo diễn: {{moviesForm.get('id_director')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+          <div>Diễn viên chính: {{moviesForm.get('actors')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+          <div>Quốc gia: {{moviesForm.get('id_nation')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+        </div>
+      </div>
+
+      <!-- Header Title -->
+      <h2 class="theme-text-primary text-2xl font-bold mb-6">Chỉnh sửa phim: {{currentMovie?.name || 'Đang tải...'}}</h2>
+
+      <!-- Debug Info
+      <div class="text-xs theme-text-secondary bg-gray-800 p-2 rounded mb-4">
+        <div>Directors loaded: {{ directors.length }}</div>
+        <div>Nations loaded: {{ nations.length }}</div>
+        <div>Movie Types loaded: {{ movieTypes.length }}</div>
+        <div>Actors loaded: {{ actors.length }}</div>
+        <div>Current movie options: {{ currentMovie?.options ? 'HAS OPTIONS' : 'NO OPTIONS' }}</div>
+      </div> -->
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left Column -->
+        <div class="space-y-6">
+          <!-- Tên phim (Tiếng Việt) -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Tên phim (Tiếng Việt) <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              formControlName="name"
+              placeholder="Nhập tên phim..."
+              class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            />
+            <div *ngIf="moviesForm.get('name')?.invalid && moviesForm.get('name')?.touched" class="text-red-500 text-sm mt-1">
+              Tên phim là bắt buộc
+            </div>
+          </div>
+
+          <!-- Mô tả -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Mô tả <span class="text-red-500">*</span>
+            </label>
+            <textarea
+              formControlName="description"
+              placeholder="Nhập mô tả phim..."
+              rows="4"
+              class="form-input w-full px-4 py-3 rounded-lg resize-none bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            ></textarea>
+            <div *ngIf="moviesForm.get('description')?.invalid && moviesForm.get('description')?.touched" class="text-red-500 text-sm mt-1">
+              Mô tả là bắt buộc
+            </div>
+          </div>
+
+          <!-- Trailer URL -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Link Trailer <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="url"
+              formControlName="trailer"
+              placeholder="Nhập link trailer (YouTube, Vimeo...)..."
+              class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            />
+            <div *ngIf="moviesForm.get('trailer')?.invalid && moviesForm.get('trailer')?.touched" class="text-red-500 text-sm mt-1">
+              Link trailer là bắt buộc
+            </div>
+          </div>
+
+          <!-- Thể loại phim (ng-select) -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Thể loại phim <span class="text-red-500">*</span>
+            </label>
+
+            <!-- Loading state -->
+            <div *ngIf="isLoadingMovieTypes" class="w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-secondary border theme-border">
+              <i class="fas fa-spinner fa-spin mr-2"></i>
+              Đang tải danh sách thể loại phim...
+            </div>
+
+            <!-- Error state -->
+            <div *ngIf="movieTypesError && !isLoadingMovieTypes" class="space-y-2">
+              <div class="w-full px-4 py-3 rounded-lg bg-red-900 bg-opacity-20 text-red-400 border border-red-600">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                {{movieTypesError}}
+              </div>
+              <button
+                type="button"
+                (click)="loadMovieTypes()"
+                class="text-[#FF0033] hover:text-red-400 text-sm underline"
+              >
+                Thử lại
+              </button>
+            </div>
+
+            <!-- ng-select dropdown -->
+            <ng-select
+              *ngIf="!isLoadingMovieTypes && !movieTypesError"
+              [items]="movieTypes"
+              bindLabel="name"
+              bindValue="id"
+              [multiple]="true"
+              placeholder="Chọn thể loại phim"
+              formControlName="movie_types"
+              [closeOnSelect]="false"
+              [searchable]="true"
+              [clearable]="true"
+              class="w-full"
+            >
+            </ng-select>
+            <div *ngIf="moviesForm.get('movie_types')?.invalid && moviesForm.get('movie_types')?.touched" class="text-red-500 text-sm mt-1">
+              Vui lòng chọn ít nhất một thể loại phim
+            </div>
+          </div>
+
+          <!-- Đạo diễn (Động từ API) -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Đạo diễn <span class="text-red-500">*</span>
+            </label>
+
+            <!-- Loading state -->
+            <div *ngIf="isLoadingDirectors" class="w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-secondary border theme-border">
+              <i class="fas fa-spinner fa-spin mr-2"></i>
+              Đang tải danh sách đạo diễn...
+            </div>
+
+            <!-- Error state -->
+            <div *ngIf="directorsError && !isLoadingDirectors" class="space-y-2">
+              <div class="w-full px-4 py-3 rounded-lg bg-red-900 bg-opacity-20 text-red-400 border border-red-600">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                {{directorsError}}
+              </div>
+              <button
+                type="button"
+                (click)="loadDirectors()"
+                class="text-[#FF0033] hover:text-red-400 text-sm underline"
+              >
+                Thử lại
+              </button>
+            </div>
+
+            <!-- Select dropdown -->
+            <select
+              *ngIf="!isLoadingDirectors && !directorsError"
+              formControlName="id_director"
+              class="form-select w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            >
+              <option value="">Chọn đạo diễn...</option>
+              <option *ngFor="let director of directors" [value]="director.id">
+                {{director.name}}
+              </option>
+            </select>
+
+            <div *ngIf="moviesForm.get('id_director')?.invalid && moviesForm.get('id_director')?.touched" class="text-red-500 text-sm mt-1">
+              Vui lòng chọn đạo diễn
+            </div>
+          </div>
+
+          <!-- Diễn viên chính (ng-select) -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Diễn viên chính <span class="text-red-500">*</span>
+            </label>
+
+            <!-- Loading state -->
+            <div *ngIf="isLoadingActors" class="w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-secondary border theme-border">
+              <i class="fas fa-spinner fa-spin mr-2"></i>
+              Đang tải danh sách diễn viên...
+            </div>
+
+            <!-- Error state -->
+            <div *ngIf="actorsError && !isLoadingActors" class="space-y-2">
+              <div class="w-full px-4 py-3 rounded-lg bg-red-900 bg-opacity-20 text-red-400 border border-red-600">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                {{actorsError}}
+              </div>
+              <button
+                type="button"
+                (click)="loadActors()"
+                class="text-[#FF0033] hover:text-red-400 text-sm underline"
+              >
+                Thử lại
+              </button>
+            </div>
+
+            <!-- ng-select dropdown -->
+            <ng-select
+              *ngIf="!isLoadingActors && !actorsError"
+              [items]="actors"
+              bindLabel="name"
+              bindValue="id"
+              [multiple]="true"
+              placeholder="Chọn diễn viên"
+              formControlName="actors"
+              [closeOnSelect]="false"
+              [searchable]="true"
+              [clearable]="true"
+              class="w-full"
+            >
+            </ng-select>
+            <div *ngIf="moviesForm.get('actors')?.invalid && moviesForm.get('actors')?.touched" class="text-red-500 text-sm mt-1">
+              Vui lòng chọn ít nhất một diễn viên
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-6">
+          <!-- Độ tuổi xem -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Độ tuổi tối thiểu <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              formControlName="minimum_age"
+              min=""
+              max="18"
+              placeholder="Ví dụ: 0 (mọi lứa tuổi), 13, 16, 18"
+              class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            />
+            <div *ngIf="moviesForm.get('minimum_age')?.invalid && moviesForm.get('minimum_age')?.touched" class="text-red-500 text-sm mt-1">
+              Độ tuổi tối thiểu là bắt buộc
+            </div>
+          </div>
+
+          <!-- Thời lượng phim -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Thời lượng phim <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <input
+                type="time"
+                step="1"
+                formControlName="duration"
+                placeholder="Ví dụ: 01:20:00, 02:30:00..."
+                class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors cursor-pointer"
+                [ngClass]="{'border-red-500': moviesForm.get('duration')?.invalid && moviesForm.get('duration')?.touched}"
+                (input)="onTimeInput($event)"
+                (blur)="onTimeBlur()"
+                (click)="openTimePicker()"
+                #timeInput
+              />
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <svg class="w-5 h-5 theme-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="mt-1 text-sm">
+              <div *ngIf="moviesForm.get('duration')?.invalid && moviesForm.get('duration')?.touched" class="text-red-500">
+                <div *ngIf="moviesForm.get('duration')?.errors?.['required']">
+                  Thời lượng phim là bắt buộc
+                </div>
+                <div *ngIf="moviesForm.get('duration')?.errors?.['pattern']">
+                  Thời lượng phải đúng định dạng HH:mm:ss
+                </div>
+              </div>
+              <div *ngIf="!moviesForm.get('duration')?.invalid" class="theme-text-secondary">
+                Định dạng: HH:mm:ss (Ví dụ: 01:30:00)
+              </div>
+            </div>
+          </div>
+
+          <!-- Trạng thái (Tĩnh) -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Trạng thái
+            </label>
+            <div class="w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border">
+              <span class="text-green-400">{{currentMovie?.status || 'Đang chiếu'}}</span>
+            </div>
+            <div class="theme-text-secondary text-xs mt-1">
+              Trạng thái hiện tại của phim
+            </div>
+          </div>
+
+          <!-- Quốc gia (Động từ API) -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Quốc gia <span class="text-red-500">*</span>
+            </label>
+
+            <!-- Loading state -->
+            <div *ngIf="isLoadingNations" class="w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-secondary border theme-border">
+              <i class="fas fa-spinner fa-spin mr-2"></i>
+              Đang tải danh sách quốc gia...
+            </div>
+
+            <!-- Error state -->
+            <div *ngIf="nationsError && !isLoadingNations" class="space-y-2">
+              <div class="w-full px-4 py-3 rounded-lg bg-red-900 bg-opacity-20 text-red-400 border border-red-600">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                {{nationsError}}
+              </div>
+              <button
+                type="button"
+                (click)="loadNations()"
+                class="text-[#FF0033] hover:text-red-400 text-sm underline"
+              >
+                Thử lại
+              </button>
+            </div>
+
+            <!-- Select dropdown -->
+            <select
+              *ngIf="!isLoadingNations && !nationsError"
+              formControlName="id_nation"
+              class="form-select w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            >
+              <option value="">Chọn quốc gia...</option>
+              <option *ngFor="let nation of nations" [value]="nation.id">
+                {{nation.name}}
+              </option>
+            </select>
+
+            <div *ngIf="moviesForm.get('id_nation')?.invalid && moviesForm.get('id_nation')?.touched" class="text-red-500 text-sm mt-1">
+              Vui lòng chọn quốc gia
+            </div>
+          </div>
+
+                                            <!-- Image Section -->
+           <div class="space-y-6">
+             <!-- File Inputs -->
+             <div class="grid grid-cols-2 gap-6">
+               <!-- Ảnh chính Input -->
+               <div>
+                 <label class="block theme-text-primary text-sm font-medium mb-2">
+                   Ảnh chính
+                   <span class="text-red-500">*</span>
+                 </label>
+                 <input
+                   type="file"
+                   accept="image/jpeg,image/png,image/jpg,image/gif,image/webp"
+                   (change)="onFileSelected($event, 'image')"
+                   class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+                 />
+                 <div class="theme-text-secondary text-xs mt-1">
+                   Chấp nhận: JPEG, PNG, JPG, GIF, WEBP
+                 </div>
+               </div>
+
+               <!-- Poster Input -->
+               <div>
+                 <label class="block theme-text-primary text-sm font-medium mb-2">
+                   Poster
+                   <span class="text-red-500">*</span>
+                 </label>
+                 <input
+                   type="file"
+                   accept="image/jpeg,image/png,image/jpg,image/gif,image/webp"
+                   (change)="onFileSelected($event, 'poster')"
+                   class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+                 />
+                 <div class="theme-text-secondary text-xs mt-1">
+                   Chấp nhận: JPEG, PNG, JPG, GIF, WEBP
+                 </div>
+               </div>
+             </div>
+
+             <!-- Image Previews -->
+             <div class="flex space-x-6">
+               <!-- Ảnh chính Preview -->
+               <div>
+                 <div class="theme-text-secondary text-sm mb-2">Ảnh hiện tại:</div>
+                 <a
+                   [href]="currentMovie?.image"
+                   data-fancybox="movie-image"
+                   class="block relative w-60 h-40 overflow-hidden rounded-lg border theme-border hover:border-[#FF0033] transition-colors"
+                 >
+                   <img
+                     *ngIf="currentMovie?.image"
+                     [src]="currentMovie?.image"
+                     [alt]="currentMovie?.name + ' image'"
+                     class="w-full h-full object-cover transition-transform hover:scale-110"
+                   />
+                   <div *ngIf="!currentMovie?.image" class="w-full h-full flex items-center justify-center bg-[#24263A]">
+                     <svg class="w-12 h-12 theme-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                     </svg>
+                   </div>
+                   <div class="absolute inset-0  bg-opacity-0 hover:bg-opacity-30 transition-opacity flex items-center justify-center">
+                     <svg class="w-8 h-8 theme-text-primary opacity-0 hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                     </svg>
+                   </div>
+                 </a>
+               </div>
+
+               <!-- Poster Preview -->
+               <div>
+                 <div class="theme-text-secondary text-sm mb-2">Poster hiện tại:</div>
+                 <a
+                   [href]="currentMovie?.poster"
+                   data-fancybox="movie-poster"
+                   class="block relative w-60 h-40 overflow-hidden rounded-lg border theme-border hover:border-[#FF0033] transition-colors"
+                 >
+                   <img
+                     *ngIf="currentMovie?.poster"
+                     [src]="currentMovie?.poster"
+                     [alt]="currentMovie?.name + ' poster'"
+                     class="w-full h-full object-cover transition-transform hover:scale-110"
+                   />
+                   <div *ngIf="!currentMovie?.poster" class="w-full h-full flex items-center justify-center bg-[#24263A]">
+                     <svg class="w-12 h-12 theme-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                     </svg>
+                   </div>
+                   <div class="absolute inset-0  bg-opacity-0 hover:bg-opacity-30 transition-opacity flex items-center justify-center">
+                     <svg class="w-8 h-8 theme-text-primary opacity-0 hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                     </svg>
+                   </div>
+                 </a>
+               </div>
+             </div>
+           </div>
+
+                    <!-- Debug Info -->
+          <!-- <div class="text-xs theme-text-secondary bg-gray-800 p-2 rounded mb-4">
+            <div>Image form value: {{ moviesForm.get('image')?.value ? 'HAS VALUE (' + moviesForm.get('image')?.value.length + ' chars)' : 'NO VALUE' }}</div>
+            <div>Poster form value: {{ moviesForm.get('poster')?.value ? 'HAS VALUE (' + moviesForm.get('poster')?.value.length + ' chars)' : 'NO VALUE' }}</div>
+            <div>Image condition check: {{ !!moviesForm.get('image')?.value }}</div>
+            <div>Poster condition check: {{ !!moviesForm.get('poster')?.value }}</div>
+          </div> -->
+
+
+        </div>
+      </div>
+
+      <!-- Form Debug Info (chỉ hiện khi develop) -->
+      <div *ngIf="showDebug" class="mt-8 p-4 bg-gray-800 rounded-lg">
+        <h3 class="theme-text-primary font-bold mb-2">Form Debug:</h3>
+        <div class="text-sm theme-text-secondary">
+          <div>Form Valid: {{moviesForm.valid}}</div>
+          <div>Form Value: {{moviesForm.value | json}}</div>
+          <div>Form Errors: {{getFormErrors() | json}}</div>
+        </div>
+      </div>
+    </form>
+
+    <!-- Submit Button at bottom right, outside the form -->
+
+  </div>
+  <div class="text-right mt-6">
+    <button
+      (click)="onSubmit()"
+      [disabled]="moviesForm.invalid || isSubmitting"
+      class="bg-[#FF0033] hover:bg-red-800 disabled:bg-[#24263A] disabled:cursor-not-allowed theme-text-primary px-10 py-3 rounded-lg font-bold text-lg transition-colors"
+    >
+      <span *ngIf="!isSubmitting">Cập nhật</span>
+      <span *ngIf="isSubmitting" class="flex items-center">
+        <i class="fas fa-spinner fa-spin mr-2"></i>
+        Đang cập nhật...
+      </span>
+    </button>
+  </div>
+</div>
+

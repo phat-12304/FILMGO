@@ -1,0 +1,79 @@
+<div class="login-bg">
+    <div class="mx-[120px]">
+      <div class="overlay"></div>
+      <div class="form-wrapper">
+        <h2 class="welcome-title">QUÊN MẬT KHẨU</h2>
+
+        <div *ngIf="errorMessage" class="alert-box error-alert">
+          {{ errorMessage }}
+          <span class="close-btn" (click)="errorMessage=''">&times;</span>
+        </div>
+
+        <div class="tabs">
+          <a class="tab-link" routerLink="/login" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }">
+            Nhập địa chỉ email của bạn và chúng tôi sẽ gửi mã về cho bạn.
+          </a>
+        </div>
+
+        <form (ngSubmit)="onLogin()" #loginForm="ngForm" novalidate>
+          <!-- THÔNG BÁO LỖI / THÀNH CÔNG INLINE -->
+          <!-- <div *ngIf="errorMessage" class="notification notification--error">
+            {{ errorMessage }}
+            <button type="button" class="notification__close" (click)="errorMessage=''">
+              &times;
+            </button>
+          </div> -->
+          <!-- <div *ngIf="successMessage" class="notification notification--success">
+            {{ successMessage }}
+            <button type="button" class="notification__close" (click)="successMessage=''">
+              &times;
+            </button>
+          </div>
+   -->
+          <!-- Email -->
+          <div class="form-group">
+            <input type="email"
+                   name="email"
+                   [(ngModel)]="loginData.email"
+                   #emailCtrl="ngModel"
+                   placeholder="Email của bạn"
+                   required email />
+            <div class="error" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+              <small *ngIf="emailCtrl.errors?.['required']">Bạn phải nhập email.</small>
+              <small *ngIf="emailCtrl.errors?.['email']">Email không đúng định dạng.</small>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button class="btn-primary"
+                  type="submit"
+                  [disabled]="loginForm.invalid || isLoading">
+            <span *ngIf="!isLoading">
+              GỬI MÃ XÁC MINH
+            </span>
+            <span *ngIf="isLoading">
+              <i class="fas fa-spinner fa-spin mr-2"></i>
+              ĐANG GỬI MÃ...
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Popup gửi mã xác minh thành công -->
+<div class="reset-popup" *ngIf="showSuccessModal">
+    <div class="popup-overlay"></div>
+    <div class="popup-container">
+      <div class="popup-dots">
+        <span></span><span></span><span></span>
+      </div>
+
+      <p class="popup-subtitle">
+        Vui lòng kiểm tra hộp thư Gmail để nhận mã và tiếp tục.
+      </p>
+      <button class="popup-btn" (click)="closeSuccessModal()">
+        Đóng
+      </button>
+    </div>
+  </div>

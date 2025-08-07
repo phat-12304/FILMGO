@@ -1,0 +1,339 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FilmGo Admin - Quản lí phim</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+      .sidebar-item:hover {
+          background-color: rgba(255, 0, 51, 0.1);
+      }
+      .sidebar-item.active {
+          background-color: #FF0033;
+      }
+  </style>
+</head>
+
+<body class="theme-bg-primary theme-text-primary">
+  <app-admin-loading-screen [show]="isShowLoadingScreen"></app-admin-loading-screen>
+  <div class="layout-container">
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" [class.show]="isSidebarOpen && isSmallScreen" (click)="toggleSidebar()"></div>
+
+    <!-- Admin Sidebar -->
+    <aside *ngIf="!isStaffRoute" class="sidebar theme-bg-secondary theme-border" [class.open]="isSidebarOpen">
+      <!-- Logo -->
+      <div class="p-4 border-b theme-border">
+        <img src="../assets/img/lgo-ngang-chữ.png" alt="logo" class="w-1xl h-10 mx-auto">
+      </div>
+
+      <!-- Menu -->
+      <div class="sidebar-content">
+        <nav class="flex-1">
+          <ul class="space-y-2">
+            <!-- Dashboard -->
+            <li>
+              <a [routerLink]="['/admin/dashboard']" routerLinkActive="active" class="sidebar-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+
+            <!-- Quản lý người dùng -->
+            <li>
+              <a [routerLink]="['/admin/customer']" routerLinkActive="active" class="sidebar-item">
+                <i class="fas fa-users"></i>
+                <span>Quản lí khách hàng</span>
+              </a>
+            </li>
+
+            <!-- Quản lý nhân sự -->
+            <li>
+              <a href="#" class="sidebar-item" (click)="toggleStaffMenu($event)">
+                <i class="fas fa-user-tie"></i>
+                <span>Quản lí nhân sự</span>
+                <i class="fas fa-chevron-down ml-auto transition-transform" [class.rotate-180]="isStaffMenuOpen"></i>
+              </a>
+              <div class="submenu" [style.maxHeight]="isStaffMenuOpen ? '1000px' : '0'">
+                <a [routerLink]="['/admin/staffs']" routerLinkActive="active" class="submenu-item">
+                  Quản lí nhân viên
+                </a>
+                <a [routerLink]="['/admin/typestaff-list']" routerLinkActive="active" class="submenu-item">
+                  Quản lí thể loại nhân viên
+                </a>
+              </div>
+            </li>
+
+            <!-- Quản lý phim -->
+            <li>
+              <a [routerLink]="['/admin/movies-list']" routerLinkActive="active" class="sidebar-item">
+                <i class="fas fa-film"></i>
+                <span>Quản lí phim</span>
+              </a>
+            </li>
+
+            <!-- Quản lý danh mục -->
+            <li>
+              <a href="#" class="sidebar-item" (click)="toggleCategoryMenu($event)">
+                <i class="fas fa-list-ul"></i>
+                <span>Quản lí danh mục</span>
+                <i class="fas fa-chevron-down ml-auto transition-transform" [class.rotate-180]="isCategoryMenuOpen"></i>
+              </a>
+              <div class="submenu" [style.maxHeight]="isCategoryMenuOpen ? '1000px' : '0'">
+                <a [routerLink]="['/admin/directors']" routerLinkActive="active" class="submenu-item">
+                  Quản lí đạo diễn
+                </a>
+                <a [routerLink]="['/admin/actors']" routerLinkActive="active" class="submenu-item">
+                  Quản lí diễn viên
+                </a>
+                <a [routerLink]="['/admin/movietypes']" routerLinkActive="active" class="submenu-item">
+                  Quản lí thể loại phim
+                </a>
+              </div>
+            </li>
+
+            <!-- Quản lý rạp chiếu -->
+            <li>
+              <a href="#" class="sidebar-item" (click)="toggleCinemaMenu($event)">
+                <i class="fas fa-building"></i>
+                <span>Quản lí lịch chiếu</span>
+                <i class="fas fa-chevron-down ml-auto transition-transform" [class.rotate-180]="isCinemaMenuOpen"></i>
+              </a>
+              <div class="submenu" [style.maxHeight]="isCinemaMenuOpen ? '1000px' : '0'">
+                <a [routerLink]="['/admin/rooms-list']" routerLinkActive="active" class="submenu-item">
+                  Quản lí phòng chiếu
+                </a>
+                <a [routerLink]="['/admin/showtimes-list']" routerLinkActive="active" class="submenu-item">
+                  Quản lí suất chiếu
+                </a>
+                <a [routerLink]="['/admin/typesticket-list']" routerLinkActive="active" class="submenu-item">
+                  Quản lí loại vé
+                </a>
+              </div>
+            </li>
+
+            <!-- Quản lý đơn hàng -->
+            <li>
+              <a [routerLink]="['/admin/orderadmin']" routerLinkActive="active" class="sidebar-item">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Quản lí đơn hàng</span>
+              </a>
+            </li>
+
+            <!-- Quản lý thức ăn -->
+            <li>
+              <a href="#" class="sidebar-item" (click)="toggleFoodMenu($event)">
+                <i class="fas fa-utensils"></i>
+                <span>Quản lí thức ăn</span>
+                <i class="fas fa-chevron-down ml-auto transition-transform" [class.rotate-180]="isFoodMenuOpen"></i>
+              </a>
+              <div class="submenu" [style.maxHeight]="isFoodMenuOpen ? '1000px' : '0'">
+                <a [routerLink]="['/admin/food-list']" routerLinkActive="active" class="submenu-item">
+                  Danh sách thức ăn
+                </a>
+                <a [routerLink]="['/admin/categoryfood-list']" routerLinkActive="active" class="submenu-item">
+                  Phân loại thức ăn
+                </a>
+              </div>
+            </li>
+
+            <!-- Quản lý khuyến mãi -->
+            <li>
+              <a [routerLink]="['/admin/promotions-list']" routerLinkActive="active" class="sidebar-item">
+                <i class="fas fa-percentage"></i>
+                <span>Quản lí khuyến mãi</span>
+              </a>
+            </li>
+
+          <!-- Quản lý quà tặng -->
+          <li>
+            <a href="#" class="sidebar-item" (click)="toggleGiftMenu($event)">
+              <i class="fas fa-gift"></i>
+              <span>Quản lí quà tặng</span>
+              <i class="fas fa-chevron-down ml-auto transition-transform" [class.rotate-180]="isGiftMenuOpen"></i>
+            </a>
+            <div class="submenu" [style.maxHeight]="isGiftMenuOpen ? '1000px' : '0'">
+              <a [routerLink]="['/admin/gifts']" routerLinkActive="active" class="submenu-item">
+                Quản lí quà tặng
+              </a>
+              <a [routerLink]="['/admin/milestones']" routerLinkActive="active" class="submenu-item">
+                Quản lí cột mốc điểm
+              </a>
+            </div>
+          </li>
+          </ul>
+
+          <!-- Nút đổi mật khẩu -->
+          <div class="mt-6 border-t theme-border pt-4">
+            <a (click)="goToChangePassword()" class="sidebar-item bg-[#FF0033] bg-opacity-10 hover:bg-opacity-20 cursor-pointer">
+              <i class="fas fa-key"></i>
+              <span class="font-medium">Đổi mật khẩu</span>
+              <i class="fas fa-arrow-right ml-auto text-sm opacity-70"></i>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Staff Sidebar -->
+    <aside *ngIf="isStaffRoute" class="sidebar theme-bg-secondary theme-border" [class.open]="isSidebarOpen">
+      <!-- Logo -->
+      <div class="p-4 border-b theme-border">
+        <img src="../assets/img/lgo-ngang-chữ.png" alt="logo" class="w-1xl h-10 mx-auto">
+      </div>
+
+      <!-- Menu -->
+      <div class="sidebar-content">
+        <nav class="flex-1">
+          <ul class="space-y-2">
+            <!-- Quản lý soát vé -->
+            <li>
+              <a [routerLink]="['/staff/ticketcheck']" routerLinkActive="active" class="sidebar-item">
+                <i class="fas fa-ticket-alt"></i>
+                <span>Quản lý soát vé</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" [class.main-content-full]="!isSidebarOpen">
+      <!-- Header -->
+      <header class="header">
+        <div class="flex items-center">
+          <button class="menu-toggle mr-4" (click)="toggleSidebar()">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <div class="flex items-center">
+            <i class="fas theme-text-primary" [ngClass]="pageIcon + ' mr-3'"></i>
+            <h2 class="header-title text-xl font-semibold theme-text-primary">
+              <ng-container *ngIf="isStaffRoute">Quản lý soát vé</ng-container>
+              <ng-container *ngIf="!isStaffRoute">{{ pageTitle }}</ng-container>
+            </h2>
+          </div>
+        </div>
+
+        <div class="header-actions flex items-center space-x-4">
+          <!-- Notification -->
+          <div class="relative">
+            <button class="p-2 theme-text-secondary hover:theme-text-primary relative" (click)="toggleNotifications($event)">
+              <i class="fas fa-bell text-xl"></i>
+              <span *ngIf="unreadNotifications > 0" class="absolute top-0 right-0 w-4 h-4 bg-red-500 text-xs theme-text-primary flex items-center justify-center rounded-full notification-badge">{{ unreadNotifications }}</span>
+            </button>
+            <!-- Notification dropdown -->
+            <div *ngIf="isNotificationOpen" class="notification-dropdown absolute right-0 mt-2 w-96 theme-bg-card rounded-2xl shadow-2xl z-50 border theme-border animate-fade-in p-0">
+              <div class="p-4 border-b theme-border rounded-t-2xl theme-bg-card">
+                <h3 class="text-xl font-bold tracking-wide theme-text-primary">Thông báo</h3>
+              </div>
+              <!-- Tabs -->
+              <div class="flex border-b theme-border theme-bg-card">
+                <button [ngClass]="{'notification-tab active': activeTab === 'latest'}" class="flex-1 py-3 text-lg font-medium text-center theme-text-primary hover:theme-bg-secondary notification-tab transition-all" (click)="setActiveTab('latest')">Mới nhất</button>
+                <button [ngClass]="{'notification-tab active': activeTab === 'all'}" class="flex-1 py-3 text-lg font-medium text-center theme-text-primary hover:theme-bg-secondary notification-tab transition-all" (click)="setActiveTab('all')">Xem tất cả</button>
+              </div>
+              <!-- Notification list -->
+              <div class="max-h-96 overflow-y-auto theme-bg-card">
+                <div *ngIf="notifications.length === 0" class="p-6 text-center theme-text-secondary text-base">Không có thông báo nào</div>
+                <div *ngFor="let notification of notifications" [ngClass]="{'notification-item unread': !notification.read}" class="flex items-start gap-4 p-4 border-b theme-border hover:bg-[#2a2d42] notification-item transition-all">
+                  <div class="flex-shrink-0">
+                    <img [src]="notification.avatar" alt="User avatar" class="w-14 h-14 rounded-full border-2 border-[#FF0033] shadow-md object-cover bg-white">
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="font-semibold text-base theme-text-primary truncate block max-w-[180px]">{{ notification.userName }}</span>
+                      <span class="text-xs theme-text-secondary font-medium">{{ notification.exactTime }}</span>
+                    </div>
+                    <div class="text-sm theme-text-primary leading-snug mb-1">{{ notification.message }}</div>
+                    <div class="text-xs theme-text-secondary">{{ notification.time }}</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Footer action button -->
+            </div>
+          </div>
+
+          <!-- User Profile Dropdown -->
+          <div class="relative" (clickOutside)="isProfileOpen = false">
+            <button class="flex items-center space-x-3 focus:outline-none" (click)="toggleProfile($event)">
+              <img [src]="user?.avatar || 'assets/img/user_default.jpg'"
+                   [alt]="user?.name || 'Avatar'"
+                   class="user-avatar">
+              <div class="user-info text-left hidden md:block">
+                <div class="theme-text-primary font-medium">{{ user?.name || 'Chưa đăng nhập' }}</div>
+                <div class="theme-text-secondary text-xs">{{ user?.email || 'No email' }}</div>
+              </div>
+              <i class="fas fa-chevron-down ml-2 theme-text-secondary transition-transform duration-200"
+                 [class.rotate-180]="isProfileOpen"></i>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div class="user-dropdown-menu" [class.hidden]="!isProfileOpen">
+              <div class="p-4 border-b theme-border">
+                <div class="flex items-center">
+                  <img [src]="user?.avatar || 'assets/img/user_default.jpg'"
+                       [alt]="user?.name || 'Avatar'"
+                       class="user-avatar">
+                  <div class="ml-3">
+                    <div class="font-bold text-sm theme-text-primary">{{ user?.name || 'Chưa đăng nhập' }}</div>
+                    <div class="text-xs theme-text-secondary">{{ user?.email || 'No email' }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <ul class="py-2">
+                <li>
+                  <a [routerLink]="isStaffRoute ? ['/staff/profile'] : ['/admin/profile-admin']" routerLinkActive="active"
+                     class="flex items-center px-4 py-2 theme-text-secondary hover:theme-text-primary hover:bg-[#FF0033] transition-colors">
+                    <i class="fas fa-user-circle mr-2"></i>
+                    Hồ sơ & Tài khoản
+                  </a>
+                </li>
+
+                <li *ngIf="!isStaffRoute">
+                  <a [routerLink]="['/admin/settings']" routerLinkActive="active"
+                     class="flex items-center px-4 py-2 theme-text-secondary hover:theme-text-primary hover:bg-[#FF0033] transition-colors">
+                    <i class="fas fa-cog mr-2"></i>
+                    Cài đặt
+                  </a>
+                </li>
+
+                <li>
+                  <a (click)="goToHome()"
+                     class="flex items-center px-4 py-2 theme-text-secondary hover:theme-text-primary hover:bg-[#FF0033] transition-colors cursor-pointer">
+                    <i class="fas fa-film mr-2"></i>
+                    Trang xem phim
+                  </a>
+                </li>
+
+                <li class="border-t theme-border">
+                  <a (click)="logout()"
+                     class="flex items-center px-4 py-2 theme-text-secondary hover:theme-text-primary hover:bg-[#FF0033] transition-colors cursor-pointer">
+                    <i class="fas fa-sign-out-alt mr-2"></i>
+                    Đăng xuất
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-area">
+        <ng-content></ng-content>
+      </div>
+    </main>
+  </div>
+
+  <!-- Logout Confirmation Dialog -->
+  <app-delete-confirmation
+    [showPopup]="showLogoutConfirm"
+    [itemName]="user?.name || 'tài khoản'"
+    [isDeleting]="isLoggingOut"
+    title="XÁC NHẬN ĐĂNG XUẤT"
+    message="Bạn có chắc chắn muốn đăng xuất khỏi"
+    (confirm)="onLogoutConfirm()"
+    (cancel)="onLogoutCancel()">
+  </app-delete-confirmation>
+</body>

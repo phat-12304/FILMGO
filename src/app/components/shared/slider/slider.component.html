@@ -1,0 +1,31 @@
+<div class="hero-slider-wrapper h-[220px] sm:h-[300px] md:h-screen">
+  <main class="hero-slider h-[220px] sm:h-[300px] md:h-screen">
+    <div class="hero-slick-slider h-[220px] sm:h-[300px] md:h-screen">
+      @for (slide of slides; track slide.id) {
+      <div class="hero-slide-item h-[220px] sm:h-[300px] md:h-screen">
+        <img [src]="slide.image" [alt]="slide.alt" loading="lazy" class="h-[220px] sm:h-[300px] md:h-screen w-full object-cover" />
+        <div class="hero-slide-content pl-16 md:pl-24 lg:pl-32 xl:pl-40">
+          <div>
+            <h1 class="hero-slide-title t-c">{{ slide.title || 'Tên Phim Mặc Định' }}</h1>
+            <div class="hero-slide-genre t-c">{{ slide.genre || 'Hành Động • Phiêu Lưu' }}</div>
+            <p class="hero-slide-description t-c font-lato-semibold-25">{{ slide.description || 'Mô tả phim sẽ được hiển thị tại đây.' }}</p>
+            <div class="hero-slide-buttons">
+              <button class="hero-ticket-btn" [routerLink]="['/booktickets', slide.slug]" [attr.aria-label]="'Đặt vé cho phim ' + slide.title">
+                <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                <span>Đặt Vé Ngay</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    <button class="hero-prev-btn alternative-position" id="heroPrevBtn" aria-label="Slide trước đó">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="hero-next-btn alternative-position" id="heroNextBtn" aria-label="Slide tiếp theo">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+    <div class="hero-dots-container" id="heroDots"></div>
+  </main>
+</div>

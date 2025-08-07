@@ -1,0 +1,422 @@
+/* Import theme variables */
+@import '../../../../styles/theme.css';
+
+.sidebar-item:hover {
+  background-color: rgba(255, 0, 51, 0.1);
+}
+.sidebar-item.active {
+  background-color: #FF0033;
+}
+.form-input {
+  background-color: #20212B;
+  border: 1px solid #3a3b4a;
+  color: white;
+}
+.form-input:focus {
+  outline: none;
+  border-color: #FF0033;
+}
+.form-select {
+  background-color: #20212B;
+  border: 1px solid #3a3b4a;
+  color: white;
+}
+.form-select:focus {
+  outline: none;
+  border-color: #FF0033;
+}
+.upload-area {
+  border: 2px dashed #3a3b4a;
+  transition: border-color 0.3s ease;
+}
+.upload-area:hover {
+  border-color: #FF0033;
+}
+
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Custom styling for ng-select dark theme */
+::ng-deep .ng-select {
+  background-color: #24263A !important;
+  border: 1px solid #6b7280 !important;
+  border-radius: 0.5rem !important;
+}
+
+::ng-deep .ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+  border-color: #FF0033 !important;
+  box-shadow: 0 0 0 1px #FF0033 !important;
+}
+
+::ng-deep .ng-select .ng-select-container {
+  background-color: #24263A !important;
+  border: 1px solid #6b7280 !important;
+  border-radius: 0.5rem !important;
+  color: white !important;
+  min-height: 50px !important;
+}
+
+::ng-deep .ng-select .ng-select-container .ng-value-container .ng-input > input {
+
+  color: white !important;
+}
+
+::ng-deep .ng-select .ng-select-container .ng-value-container .ng-placeholder {
+  color: #9ca3af !important;
+}
+
+::ng-deep .ng-dropdown-panel {
+  background-color: #24263A !important;
+  border: 1px solid #6b7280 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+::ng-deep .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  background-color: #24263A !important;
+  color: white !important;
+}
+
+::ng-deep .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected {
+  background-color: #374151 !important;
+  color: white !important;
+}
+
+::ng-deep .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+  background-color: #374151 !important;
+  color: white !important;
+}
+
+::ng-deep .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
+  background-color: #24263A !important;
+  color: white !important;
+  border: 1px solid #9ca3af !important;
+  border-radius: 10px !important;
+  margin: 0.125rem !important;
+  padding: 0.25rem 0.75rem !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+::ng-deep .ng-select.ng-select-multiple .ng-select-container.ng-select-focused .ng-value-container .ng-value {
+  border-color: #FF0033 !important;
+  box-shadow: 0 0 0 1px #FF0033 !important;
+  background-color: rgba(255, 0, 51, 0.1) !important;
+}
+
+::ng-deep .ng-select .ng-clear-wrapper {
+  color: #9ca3af !important;
+
+}
+
+::ng-deep .ng-select .ng-clear-wrapper:hover {
+  color: #374151 !important;
+}
+
+::ng-deep .ng-select .ng-arrow-wrapper {
+  color: #9ca3af !important;
+}
+
+::ng-deep .ng-select.ng-select-opened > .ng-select-container .ng-arrow-wrapper {
+  color: #374151 !important;
+}
+
+/* Custom styling for improved HTML5 MultiSelect */
+.improved-multiselect {
+  background-image: none !important;
+  background-color: #24263A !important;
+  color: white !important;
+  border: 1px solid #6b7280 !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 1rem !important;
+  scrollbar-width: thin;
+  scrollbar-color: #374151 #24263A;
+}
+
+.improved-multiselect:focus {
+  border-color: #374151 !important;
+  box-shadow: 0 0 0 1px #374151 !important;
+  outline: none !important;
+}
+
+.improved-multiselect option {
+  background-color: #24263A !important;
+  color: white !important;
+  padding: 8px 12px !important;
+  border: none !important;
+  font-size: 14px !important;
+}
+
+.improved-multiselect option:checked {
+  background-color: #374151 !important;
+  color: white !important;
+  font-weight: bold !important;
+}
+
+.improved-multiselect option:hover {
+  background-color: #374151 !important;
+  color: white !important;
+}
+
+/* Webkit scrollbar for multiselect */
+.improved-multiselect::-webkit-scrollbar {
+  width: 8px;
+}
+
+.improved-multiselect::-webkit-scrollbar-track {
+  background: #374151;
+  border-radius: 4px;
+}
+
+.improved-multiselect::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+
+.improved-multiselect::-webkit-scrollbar-thumb:hover {
+  background: #4B5563;
+}
+
+/* Custom styling for Single Select */
+select:not([multiple]) {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  background-color: #24263A !important;
+  color: white !important;
+  border: 1px solid #6b7280 !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 1rem !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  transition: all 0.2s;
+}
+
+select:not([multiple]):focus {
+  border-color: #FF0033 !important;
+  box-shadow: 0 0 0 1.5px #FF0033 !important;
+  outline: none !important;
+  background-color: #24263A !important;
+}
+
+/* ng-select: Only border turns red on focus, background stays dark */
+::ng-deep .ng-select.ng-select-focused > .ng-select-container {
+  border-color: #FF0033 !important;
+  box-shadow: 0 0 0 1.5px #FF0033 !important;
+  background-color: #24263A !important;
+  transition: all 0.2s;
+}
+
+::ng-deep .ng-select .ng-select-container {
+  background-color: #24263A !important;
+  border: 1px solid #6b7280 !important;
+  border-radius: 0.5rem !important;
+  color: white !important;
+  min-height: 50px !important;
+  transition: all 0.2s;
+}
+
+/* Chips giữ border đỏ nhưng không đổi background khi focus */
+::ng-deep .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
+  background-color: #24263A !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  margin: 0.125rem !important;
+  padding: 0.25rem 0.75rem !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+/* ng-select: Remove custom arrow, use default arrow for ng-select */
+/* (No custom arrow CSS for ng-select) */
+
+/* Custom styling for Single Select */
+select:not([multiple]) {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  background-color: #24263A !important;
+  color: white !important;
+  border: 1px solid #6b7280 !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 1rem !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  transition: all 0.2s;
+}
+
+select:not([multiple]):focus {
+  border-color: #FF0033 !important;
+  box-shadow: 0 0 0 1.5px #FF0033 !important;
+  outline: none !important;
+  background-color: #24263A !important;
+
+}
+
+/* ng-select: Only border turns red on focus, background stays dark */
+::ng-deep .ng-select.ng-select-focused > .ng-select-container {
+  border-color: #FF0033 !important;
+  box-shadow: 0 0 0 1.5px #FF0033 !important;
+  background-color: #24263A !important;
+  transition: all 0.2s;
+}
+
+::ng-deep .ng-select .ng-select-container {
+  background-color: #24263A !important;
+  border: 1x solid #6b7280 !important;
+  border-radius: 0.5rem !important;
+  color: white !important;
+  min-height: 50px !important;
+  transition: all 0.2s;
+}
+
+/* Chips giữ border đỏ nhưng  đổi background khi focus */
+::ng-deep .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
+  background-color: #24263A !important;
+  color: white !important;
+  border: none !important;
+  border: 1px solid #6b7280 !important;
+  margin: 0.125rem !important;
+  padding: 0.25rem 0.75rem !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+/* Custom styles for time input */
+input[type="time"] {
+  background-color: #24263A;
+  color: white;
+  border: 1px solid #4B5563;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+input[type="time"]:focus {
+  border-color: #FF0033;
+  box-shadow: 0 0 0 2px rgba(255, 0, 51, 0.2);
+  outline: none;
+}
+
+/* Customize the time picker dropdown */
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: absolute;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Customize the time input placeholder */
+input[type="time"]::placeholder {
+  color: #9CA3AF;
+}
+
+/* Remove default spinner buttons */
+input[type="time"]::-webkit-inner-spin-button,
+input[type="time"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Custom styles for Firefox */
+input[type="time"]::-moz-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.7;
+}
+
+/* Custom styles for disabled state */
+input[type="time"]:disabled {
+  background-color: #374151;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Custom styles for invalid state */
+input[type="time"].ng-invalid.ng-touched {
+  border-color: #EF4444;
+}
+
+input[type="time"].ng-invalid.ng-touched:focus {
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+/* Style the time picker dialog */
+::-webkit-time-picker-popup {
+  background-color: #1F2937;
+  color: white;
+  border: 1px solid #4B5563;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+/* Style the time picker elements */
+::-webkit-time-picker-hour-field,
+::-webkit-time-picker-minute-field,
+::-webkit-time-picker-second-field {
+  background-color: #374151;
+  color: white;
+  border: 1px solid #4B5563;
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+}
+
+/* Style the time picker spinbuttons */
+::-webkit-time-picker-spinbutton {
+  filter: invert(1);
+  opacity: 0.7;
+}
+
+::-webkit-time-picker-spinbutton:hover {
+  opacity: 1;
+}
+
+/* Firefox specific styles */
+@-moz-document url-prefix() {
+  input[type="time"] {
+    position: relative;
+    padding-right: 40px; /* Space for the icon */
+  }
+
+  input[type="time"]::-moz-calendar-picker-indicator {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+  }
+}

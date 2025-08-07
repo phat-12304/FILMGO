@@ -1,0 +1,19 @@
+/* Fix sidebar positioning and layout */
+.sidebar-gradient {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Ensure proper layout flow */
+.main-content-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Toast notifications positioning */
+.toast-container {
+  position: fixed;
+  top: 100px;
+  right: 24px;
+  z-index: 40;
+}

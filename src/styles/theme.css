@@ -1,0 +1,337 @@
+/* Global Theme Variables and Styles */
+
+:root {
+  /* Default to dark theme */
+  --bg-primary: #141414;
+  --bg-secondary: #20212B;
+  --bg-tertiary: #24263A;
+  --bg-card: #20212B;
+  --text-primary: #ffffff;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --border-color: #374151;
+  --border-input: #4B5563;
+  --accent-color: #FF0033;
+  --accent-hover: #CC0029;
+  --success-color: #10B981;
+  --error-color: #EF4444;
+  --warning-color: #F59E0B;
+
+  /* Transition for smooth theme switching */
+  --theme-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Dark Theme */
+.dark-theme {
+  --bg-primary: #141414;
+  --bg-secondary: #20212B;
+  --bg-tertiary: #24263A;
+  --bg-card: #20212B;
+  --text-primary: #ffffff;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --border-color: #374151;
+  --border-input: #4B5563;
+  --accent-color: #FF0033;
+  --accent-hover: #CC0029;
+  --success-color: #10B981;
+  --error-color: #EF4444;
+  --warning-color: #F59E0B;
+}
+
+/* Light Theme */
+.light-theme {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  --bg-card: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #6c757d;
+  --text-muted: #9ca3af;
+  --border-color: #dee2e6;
+  --border-input: #ced4da;
+  --accent-color: #FF0033;
+  --accent-hover: #CC0029;
+  --success-color: #10B981;
+  --error-color: #EF4444;
+  --warning-color: #F59E0B;
+}
+
+/* Apply transitions to all elements that use theme variables */
+* {
+  transition: var(--theme-transition);
+}
+
+/* Base body styling */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: var(--theme-transition);
+}
+
+/* Common component styles that should adapt to theme */
+.theme-bg-primary {
+  background-color: var(--bg-primary) !important;
+}
+
+.theme-bg-secondary {
+  background-color: var(--bg-secondary) !important;
+}
+
+.theme-bg-tertiary {
+  background-color: var(--bg-tertiary) !important;
+}
+
+.theme-bg-card {
+  background-color: var(--bg-card) !important;
+}
+
+.theme-text-primary {
+  color: var(--text-primary) !important;
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.theme-text-muted {
+  color: var(--text-muted) !important;
+}
+
+.theme-border {
+  border-color: var(--border-color) !important;
+}
+
+.theme-border-input {
+  border-color: var(--border-input) !important;
+}
+
+.theme-accent {
+  background-color: var(--accent-color) !important;
+}
+
+.theme-accent:hover {
+  background-color: var(--accent-hover) !important;
+}
+
+/* Form elements */
+.theme-input {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-input) !important;
+}
+
+.theme-input:focus {
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 0 1px var(--accent-color) !important;
+}
+
+.theme-select {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-input) !important;
+}
+
+.theme-textarea {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-input) !important;
+}
+
+/* Cards and containers */
+.theme-card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Buttons */
+.theme-btn-primary {
+  background-color: var(--accent-color) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--accent-color) !important;
+}
+
+.theme-btn-primary:hover {
+  background-color: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+.theme-btn-secondary {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.theme-btn-secondary:hover {
+  background-color: var(--bg-tertiary) !important;
+}
+
+/* Success, Error, Warning states */
+.theme-success {
+  background-color: var(--success-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.theme-error {
+  background-color: var(--error-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.theme-warning {
+  background-color: var(--warning-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Disabled states */
+.theme-disabled {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-muted) !important;
+  border-color: var(--border-color) !important;
+  opacity: 0.6;
+  cursor: not-allowed !important;
+}
+
+/* Scrollbar styling for theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* Focus outline for accessibility */
+*:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Link styling */
+a {
+  color: var(--accent-color);
+  transition: var(--theme-transition);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* Table styling for admin panels */
+.theme-table {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.theme-table th {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.theme-table td {
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.theme-table tr:hover {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* Modal and overlay styling */
+.theme-modal {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.theme-overlay {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Dropdown styling */
+.theme-dropdown {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.theme-dropdown-item {
+  color: var(--text-primary) !important;
+}
+
+.theme-dropdown-item:hover {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* Toast notification styling */
+.theme-toast-success {
+  background-color: var(--success-color) !important;
+  color: white !important;
+}
+
+.theme-toast-error {
+  background-color: var(--error-color) !important;
+  color: white !important;
+}
+
+.theme-toast-warning {
+  background-color: var(--warning-color) !important;
+  color: white !important;
+}
+
+/* Loading spinner */
+.theme-spinner {
+  border-color: var(--border-color) !important;
+  border-top-color: var(--accent-color) !important;
+}
+
+/* Checkbox and radio button styling */
+.theme-checkbox {
+  accent-color: var(--accent-color) !important;
+}
+
+.theme-radio {
+  accent-color: var(--accent-color) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .theme-mobile {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+  }
+}
+
+/* Animation enhancements for theme switching */
+@keyframes theme-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.theme-fade-in {
+  animation: theme-fade-in 0.3s ease-in-out;
+}
+
+/* Print styles - always use light theme for printing */
+@media print {
+  * {
+    background-color: white !important;
+    color: black !important;
+    border-color: #000000 !important;
+  }
+}

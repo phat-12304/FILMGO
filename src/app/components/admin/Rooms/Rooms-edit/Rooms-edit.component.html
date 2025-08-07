@@ -1,0 +1,540 @@
+<!-- Toast Notifications Container - Fixed position at top right (copy từ Food-list) -->
+<div class="fixed top-2 sm:top-4 md:top-6 right-2 sm:right-4 md:right-6 z-40 space-y-2 sm:space-y-4 max-w-xs sm:max-w-sm md:max-w-lg">
+  <!-- Success Message -->
+  <div
+    *ngIf="successMessage"
+    class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-green-50 to-green-100 border-l-8 border-green-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+  >
+    <div class="flex-shrink-0">
+      <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center animate-bounce">
+        <svg class="w-7 h-7 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h3 class="text-green-800 font-bold text-2xl uppercase tracking-wide mb-2">
+        THÀNH CÔNG!
+      </h3>
+      <p class="text-green-700 text-base font-medium">{{ successMessage }}</p>
+    </div>
+    <button (click)="successMessage = ''" class="flex-shrink-0 ml-4 p-2 hover:bg-green-100 rounded-full transition-colors">
+      <svg class="w-6 h-6 text-green-500 hover:text-green-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div
+    *ngIf="hasError && errorMessage"
+    class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-red-50 to-red-100 border-l-8 border-red-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+  >
+    <div class="flex-shrink-0">
+      <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center animate-pulse">
+        <svg class="w-7 h-7 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h3 class="text-red-800 font-bold text-2xl uppercase tracking-wide mb-2">
+        LỖI!
+      </h3>
+      <p class="text-red-700 text-base font-medium">{{ errorMessage }}</p>
+    </div>
+    <button (click)="hasError = false; errorMessage = ''" class="flex-shrink-0 ml-4 p-2 hover:bg-red-100 rounded-full transition-colors">
+      <svg class="w-6 h-6 text-red-500 hover:text-red-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Trang chỉnh sửa phòng chiếu -->
+<div class="p-2 sm:p-4 md:p-6 bg-[#1A1C23] min-h-screen theme-text-primary">
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="flex justify-center items-center py-20">
+    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#FF0033]"></div>
+    <span class="ml-3 text-lg">Đang tải thông tin phòng...</span>
+  </div>
+
+  <!-- Room Information -->
+  <div *ngIf="!isLoading && !hasError">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-3xl font-bold theme-text-primary">Quản lý Phòng Chiếu</h1>
+    </div>
+
+
+
+    <!-- Room Edit Section -->
+    <div class="bg-[#20212B] rounded-2xl overflow-hidden shadow-xl mb-8">
+      <div class="p-6">
+        <h2 class="text-2xl font-semibold mb-4 flex items-center">
+          <svg class="w-6 h-6 mr-2 text-[#FF0033]" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm2-2h8a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z" clip-rule="evenodd"></path>
+          </svg>
+          Thông tin phòng
+        </h2>
+        <div class="border-b theme-border pb-4 mb-4">
+          <!-- Chế độ chỉnh sửa -->
+          <div *ngIf="isEditing" class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex-1">
+                <label for="roomName" class="block text-sm font-medium theme-text-secondary mb-1">Tên phòng</label>
+                <input
+                  [(ngModel)]="roomName"
+                  type="text"
+                  id="roomName"
+                  class="bg-gray-800 theme-text-primary w-[36rem] px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF0033] transition-all"
+                >
+              </div>
+              <div class="flex gap-2 ml-4">
+                <button
+                  [disabled]="isSaving"
+                  (click)="saveRoomChanges()"
+                  class="bg-[#FF0033] hover:bg-red-700 disabled:bg-red-900 disabled:opacity-50 theme-text-primary px-2 py-1 rounded-lg transition-colors flex items-center text-sm min-w-[64px] h-8"
+                >
+                  <span *ngIf="!isSaving" class="flex items-center">
+                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    Lưu
+                  </span>
+                  <span *ngIf="isSaving" class="flex items-center">
+                    <svg class="animate-spin -ml-1 mr-2 h-4 w-4 theme-text-primary" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Đang lưu...
+                  </span>
+                </button>
+                <button
+                  (click)="cancelEditing()"
+                  class="bg-gray-700 hover:bg-gray-600 theme-text-primary px-2 py-1 rounded-lg transition-colors flex items-center text-sm min-w-[64px] h-8"
+                >
+                  <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                  </svg>
+                  Hủy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- View Mode -->
+          <div *ngIf="!isEditing" class="space-y-4">
+            <div class="flex justify-between items-center">
+              <div>
+                <span class="theme-text-secondary text-sm">Tên phòng:</span>
+                <h3 class="text-xl font-bold">{{ room.name }}</h3>
+              </div>
+              <button
+                (click)="startEditing()"
+                class="bg-[#FF0033] hover:bg-red-700 theme-text-primary px-3 py-1 rounded-lg text-sm transition-colors flex items-center"
+              >
+                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path>
+                </svg>
+                Sửa
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- Các nút chức năng -->
+<div class="flex flex-wrap gap-4 mb-6 justify-between items-center">
+  <div class="flex gap-4">
+    <button
+      (click)="openAddRowDialog()"
+      class="bg-[#FF0033] hover:bg-red-800 theme-text-primary px-6 py-3 rounded-lg font-bold text-base transition-colors flex items-center"
+    >
+      Thêm hàng
+    </button>
+  </div>
+
+  <!-- Thống kê -->
+  <div class="flex gap-4">
+    <div class="bg-[#20212B] px-4 py-2 rounded-lg">
+      <span class="theme-text-secondary">Tổng hàng:</span>
+      <span class="ml-2 theme-text-primary font-bold">{{ getTotalRows() }}</span>
+    </div>
+    <div class="bg-[#20212B] px-4 py-2 rounded-lg">
+      <span class="theme-text-secondary">Tổng ghế:</span>
+      <span class="ml-2 theme-text-primary font-bold">{{ getTotalSeats() }}</span>
+    </div>
+    <div class="bg-[#20212B] px-4 py-2 rounded-lg">
+      <span class="theme-text-secondary">Ghế đơn:</span>
+      <span class="ml-2 theme-text-primary font-bold">{{ getTotalSingleSeats() }}</span>
+    </div>
+    <div class="bg-[#20212B] px-4 py-2 rounded-lg">
+      <span class="theme-text-secondary">Ghế đôi:</span>
+      <span class="ml-2 theme-text-primary font-bold">{{ getTotalCoupleSeats() }}</span>
+    </div>
+  </div>
+</div>
+
+
+
+    <!-- Seat Arrangement Section -->
+    <div class="mt-10 max-w-[1200px] mx-auto relative">
+      <h2 class="font-bold text-4xl uppercase text-center theme-text-primary mb-12">CHỌN GHẾ</h2>
+
+      <!-- Loading state khi đang tải ghế -->
+      <div *ngIf="loadingSeats" class="flex justify-center items-center py-8">
+        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#FF0033]"></div>
+        <span class="ml-3 text-lg">Đang tải thông tin ghế...</span>
+      </div>
+
+      <!-- Thông báo khi không có dữ liệu ghế -->
+      <div *ngIf="!loadingSeats && (!seatRows || seatRows.length === 0)" class="text-center py-8">
+        <p class="theme-text-secondary text-lg">Chưa có dữ liệu ghế trong phòng này.</p>
+        <button
+          (click)="openAddRowDialog()"
+          class="mt-4 bg-[#FF0033] hover:bg-red-800 theme-text-primary px-6 py-2 rounded-lg text-base transition-colors"
+        >
+          Thêm hàng mới
+        </button>
+      </div>
+
+            <!-- Hiển thị sơ đồ ghế -->
+      <div *ngIf="!loadingSeats && seatRows && seatRows.length > 0" class="w-full">
+        <!-- Màn hình -->
+        <div class="relative flex justify-center mb-8 sm:mb-12 md:mb-16">
+          <div class="relative inline-block">
+            <img src="assets/img/img-screen.png" alt="" class="w-full max-w-[300px] sm:max-w-[500px] md:max-w-[700px] lg:max-w-[900px] xl:max-w-[1200px] h-auto min-h-[60px] sm:min-h-[80px] md:min-h-[100px] lg:min-h-[125px] xl:min-h-[145px] mb-1 sm:mb-2">
+            <span class="absolute inset-0 flex items-center justify-center theme-text-primary text-sm sm:text-base md:text-lg lg:text-xl font-medium">
+              Màn hình
+            </span>
+          </div>
+        </div>
+
+                <!-- Hiển thị từng hàng ghế -->
+        <div class="relative w-full space-y-3 sm:space-y-4 md:space-y-6">
+          <div *ngFor="let row of seatRows" class="flex items-center justify-center min-w-[700px] sm:min-w-[800px] md:min-w-[900px] lg:min-w-[1000px] xl:min-w-[1100px]">
+            <!-- Tên hàng -->
+            <div class="w-12 sm:w-16 md:w-20 flex-shrink-0 text-center">
+              <span class="theme-text-primary text-sm sm:text-lg md:text-xl lg:text-2xl font-bold">{{ row.name }}</span>
+            </div>
+
+            <!-- Ghế -->
+            <div class="flex-1 mx-4 sm:mx-6 md:mx-8 flex gap-1 sm:gap-2 md:gap-3 lg:gap-4 justify-center">
+              @for (seat of row.seats; track seat.id) {
+                <div class="relative" [ngClass]="{
+                  'w-[45px] sm:w-[55px] md:w-[65px] lg:w-[75px] xl:w-[90px]': seat?.type === 'đơn',
+                  'w-[70px] sm:w-[85px] md:w-[100px] lg:w-[115px] xl:w-[140px]': seat?.type === 'đôi'
+                }">
+                  <button
+                    [class]="getSeatClass(seat)"
+                    [disabled]="false"
+                    (click)="onSeatSelect(seat)"
+                    class="w-full h-6 sm:h-7 md:h-8 lg:h-9 xl:h-10 text-xs sm:text-sm md:text-base lg:text-lg font-bold">
+                    {{ formatSeatNumber(seat) }}
+                  </button>
+                  <!-- Nút xóa ghế -->
+                  <button
+                    *ngIf="canDeleteSeat(seat)"
+                    (click)="deleteSeatWithConfirm(seat); $event.stopPropagation();"
+                    class="seat-delete-button absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4"
+                    title="Xóa ghế {{ formatSeatNumber(seat) }}"
+                  >
+                    <svg class="w-2 h-2 sm:w-2.5 sm:h-2.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                    </svg>
+                  </button>
+                </div>
+              }
+            </div>
+
+            <!-- Nút thêm và xóa hàng bên phải -->
+            <div class="w-32 sm:w-36 md:w-40 flex gap-1 sm:gap-2 flex-shrink-0 justify-end">
+              <button
+                (click)="openAddSeatDialog(row)"
+                class="bg-blue-900 border-2 border-blue-600 hover:bg-blue-600 theme-text-primary w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 lg:w-9 lg:h-9 xl:w-10 xl:h-10 rounded transition-colors flex items-center justify-center"
+                title="Thêm ghế vào hàng {{ row.name }}"
+              >
+                <svg class="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"></path>
+                </svg>
+              </button>
+              <button
+                (click)="deleteRowWithConfirm(row)"
+                class="bg-red-800 border-2 border-[#FF0033] hover:bg-[#FF0033] theme-text-primary w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 lg:w-9 lg:h-9 xl:w-10 xl:h-10 rounded transition-colors flex items-center justify-center"
+                title="Xóa hàng {{ row.name }}"
+              >
+                <svg class="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                </svg>
+              </button>
+              <button
+                (click)="addMultipleSeats(row)"
+                [disabled]="isSavingSeat"
+                class="bg-yellow-600 border-2 border-yellow-500 hover:bg-yellow-500 theme-text-primary w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 lg:w-9 lg:h-9 xl:w-10 xl:h-10 rounded transition-colors flex items-center justify-center"
+                title="Thêm 9 ghế vào hàng {{ row.name }}"
+              >
+                <span *ngIf="!isSavingSeat">
+                  <i class="fas fa-clipboard-list text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl"></i>
+                </span>
+                <span *ngIf="isSavingSeat" class="animate-spin">
+                  <svg class="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Thêm hàng mới - Modal Dialog -->
+    <div *ngIf="showAddRowDialog" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 px-4">
+      <div class="bg-[#20212B] rounded-lg p-4 sm:p-6 w-full max-w-[400px] sm:max-w-[500px] shadow-xl">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-xl font-bold theme-text-primary">Thêm Hàng Mới</h3>
+          <button (click)="closeAddRowDialog()" class="theme-text-secondary hover:theme-text-primary">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mb-4">
+          <label for="rowName" class="block text-sm font-medium theme-text-secondary mb-2">Tên Hàng</label>
+          <select
+            [(ngModel)]="newRowName"
+            id="rowName"
+            class="bg-gray-800 theme-text-primary w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF0033] transition-all"
+          >
+            <option value="" disabled selected>Chọn tên hàng</option>
+            <option *ngFor="let row of availableRows" [value]="row" [disabled]="isRowUsed(row)">
+              Hàng {{ row }}
+            </option>
+          </select>
+        </div>
+
+        <div class="flex justify-end gap-4 mt-8">
+          <button
+            (click)="closeAddRowDialog()"
+            class="bg-gray-700 hover:bg-gray-600 theme-text-primary px-4 py-2 rounded-lg transition-colors"
+          >
+            Hủy
+          </button>
+          <button
+            [disabled]="isSavingRow || !newRowName.trim()"
+            (click)="addNewRow()"
+            class="bg-[#FF0033] hover:bg-red-700 disabled:bg-red-900 disabled:opacity-50 theme-text-primary px-4 py-2 rounded-lg transition-colors"
+          >
+            <span *ngIf="!isSavingRow">Thêm</span>
+            <span *ngIf="isSavingRow" class="flex items-center">
+              <svg class="animate-spin -ml-1 mr-2 h-4 w-4 theme-text-primary" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              Đang thêm...
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thêm ghế mới - Modal Dialog -->
+    <div *ngIf="showAddSeatDialog" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 px-4">
+      <div class="bg-[#20212B] rounded-lg p-4 sm:p-6 w-full max-w-[400px] sm:max-w-[500px] shadow-xl">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-xl font-bold theme-text-primary">Thêm Ghế Mới vào Hàng {{ currentRowForSeat?.name }}</h3>
+          <button (click)="closeAddSeatDialog()" class="theme-text-secondary hover:theme-text-primary">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mb-4">
+          <label for="seatNumber" class="block text-sm font-medium theme-text-secondary mb-2">Số Ghế</label>
+          <input
+            [(ngModel)]="newSeatNumber"
+            type="number"
+            min="1"
+            id="seatNumber"
+            class="bg-gray-800 theme-text-primary w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF0033] transition-all"
+          >
+        </div>
+
+        <div class="mb-6">
+          <label for="seatType" class="block text-sm font-medium theme-text-secondary mb-2">Loại Ghế</label>
+          <select
+            [(ngModel)]="newSeatType"
+            id="seatType"
+            class="bg-gray-800 theme-text-primary w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF0033] transition-all"
+          >
+            <option [value]="1">Ghế Đơn</option>
+            <option [value]="2">Ghế Đôi</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end gap-4 mt-8">
+          <button
+            (click)="closeAddSeatDialog()"
+            class="bg-gray-700 hover:bg-gray-600 theme-text-primary px-4 py-2 rounded-lg transition-colors"
+          >
+            Hủy
+          </button>
+          <button
+            [disabled]="isSavingSeat || newSeatNumber <= 0"
+            (click)="addNewSeat()"
+            class="bg-[#FF0033] hover:bg-red-700 disabled:bg-red-900 disabled:opacity-50 theme-text-primary px-4 py-2 rounded-lg transition-colors"
+          >
+            <span *ngIf="!isSavingSeat">Thêm</span>
+            <span *ngIf="isSavingSeat" class="flex items-center">
+              <svg class="animate-spin -ml-1 mr-2 h-4 w-4 theme-text-primary" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              Đang thêm...
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialog xác nhận xóa -->
+    <div *ngIf="showConfirmDialog" class="fixed inset-0 z-[70] flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm animate-fade-in px-4">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-xs sm:max-w-md w-full mx-2 sm:mx-4 transform animate-scale-in" (click)="$event.stopPropagation()">
+        <!-- Header -->
+        <div class="bg-[#FF0033] rounded-t-2xl p-3">
+          <div class="flex items-center">
+            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+              <svg class="w-5 h-5 text-[#FF0033]" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <h3 class="theme-text-primary text-lg font-bold tracking-wide">THÔNG BÁO</h3>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6 text-left">
+          <p class="text-gray-800 text-base mb-6">
+            {{ confirmMessage }}
+          </p>
+
+          <!-- Buttons -->
+          <div class="flex justify-center space-x-4">
+            <button
+              (click)="confirmActionExecute()"
+              [disabled]="isDeletingSeat || isDeletingRow"
+              class="slide-hover-green bg-white border-2 border-green-500 text-green-500 hover:theme-text-primary px-6 py-3 rounded-lg font-medium transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed min-w-[120px] flex items-center justify-center"
+            >
+              <span *ngIf="!isDeletingSeat && !isDeletingRow" class="flex items-center">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                Đồng ý
+              </span>
+              <span *ngIf="isDeletingSeat || isDeletingRow" class="flex items-center">
+                <svg class="animate-spin -ml-1 mr-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Đang xử lý...
+              </span>
+            </button>
+
+            <button
+              (click)="closeConfirmDialog()"
+              [disabled]="isDeletingSeat || isDeletingRow"
+              class="flex items-center justify-center px-6 py-3 bg-[#FF0033] hover:bg-red-600 disabled:bg-gray-300 theme-text-primary font-medium rounded-lg transition-all duration-300 disabled:cursor-not-allowed min-w-[120px]"
+            >
+              <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+              </svg>
+              Hủy bỏ
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+     <!-- Nút xác nhận -->
+     <div class="flex justify-end mt-8">
+      <button
+        (click)="saveAndReturn()"
+        class="bg-[#FF0033] hover:bg-red-800 disabled:bg-[#24263A] disabled:cursor-not-allowed theme-text-primary px-10 py-3 rounded-lg font-bold text-lg transition-colors"
+      >
+        <span>Xác nhận</span>
+      </button>
+    </div>
+
+<!-- Popup Chi tiết ghế -->
+<div *ngIf="selectedSeat"
+     class="fixed inset-0 z-[60] flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm animate-fade-in px-4"
+     (click)="selectedSeat = null">
+  <div class="bg-[#20212B] rounded-2xl shadow-2xl max-w-xs sm:max-w-md w-full mx-2 sm:mx-4 transform animate-scale-in"
+       (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="bg-[#FF0033] rounded-t-2xl p-4">
+      <div class="flex items-center justify-between">
+        <h3 class="theme-text-primary text-xl font-bold tracking-wide">CHI TIẾT GHẾ</h3>
+        <button
+          (click)="selectedSeat = null"
+          class="theme-text-primary hover:theme-text-primary transition-colors"
+        >
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="p-6">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between bg-[#2A2C3A] p-4 rounded-lg">
+          <span class="theme-text-secondary">Phòng:</span>
+          <span class="theme-text-primary font-medium">{{ room.name }}</span>
+        </div>
+        <div class="flex items-center justify-between bg-[#2A2C3A] p-4 rounded-lg">
+          <span class="theme-text-secondary">Hàng:</span>
+          <span class="theme-text-primary font-medium">{{ selectedSeat.row }}</span>
+        </div>
+        <div class="flex items-center justify-between bg-[#2A2C3A] p-4 rounded-lg">
+          <span class="theme-text-secondary">Số ghế:</span>
+          <span class="theme-text-primary font-medium">{{ formatSeatNumber(selectedSeat) }}</span>
+        </div>
+        <div class="flex items-center justify-between bg-[#2A2C3A] p-4 rounded-lg">
+          <span class="theme-text-secondary">Loại ghế:</span>
+          <span class="theme-text-primary font-medium">{{ selectedSeat.type === 'đơn' ? 'Ghế đơn' : 'Ghế đôi' }}</span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-end mt-8 gap-4">
+        <button
+          (click)="deleteSeatWithConfirm(selectedSeat)"
+          class="bg-[#FF0033] hover:bg-red-800 theme-text-primary px-6 py-3 rounded-lg font-medium transition-colors flex items-center"
+        >
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+          </svg>
+          Xóa ghế
+        </button>
+        <button
+          (click)="selectedSeat = null"
+          class="bg-gray-600 hover:bg-gray-700 theme-text-primary px-6 py-3 rounded-lg font-medium transition-colors"
+        >
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

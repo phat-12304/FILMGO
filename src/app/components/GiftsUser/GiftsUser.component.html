@@ -1,0 +1,208 @@
+<!-- Main Content -->
+<div class="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 max-w-[1440px] pt-16">
+  <!-- Toast Notifications Container - Fixed position at top right -->
+  <div class="fixed top-20 right-6 z-40 space-y-4 max-w-lg">
+    <!-- Avatar Update Success -->
+    <div
+      *ngIf="avatarUpdateSuccess"
+      class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-green-50 to-green-100 border-l-8 border-green-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+    >
+      <div class="flex-shrink-0">
+        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center animate-bounce">
+          <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h3 class="text-green-800 font-bold text-2xl uppercase tracking-wide mb-2">
+          CẬP NHẬT ẢNH THÀNH CÔNG!
+        </h3>
+        <p class="text-green-700 text-base font-medium">{{ avatarUpdateSuccess }}</p>
+      </div>
+      <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-green-100 rounded-full transition-colors">
+        <svg class="w-6 h-6 text-green-500 hover:text-green-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Error Message -->
+    <div
+      *ngIf="error"
+      class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-red-50 to-red-100 border-l-8 border-red-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+    >
+      <div class="flex-shrink-0">
+        <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center animate-pulse">
+          <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h3 class="text-red-800 font-bold text-2xl uppercase tracking-wide mb-2">
+          CÓ LỖI XẢY RA!
+        </h3>
+        <p class="text-red-700 text-base font-medium">{{ error }}</p>
+      </div>
+      <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-red-100 rounded-full transition-colors">
+        <svg class="w-6 h-6 text-red-500 hover:text-red-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="py-6 sm:py-8 lg:py-10 flex flex-col lg:flex-row gap-6 lg:gap-8">
+    <!-- Sidebar -->
+    <app-user-sidebar
+      [getUserData]="getUserData"
+      [isLoading]="isLoading"
+      [error]="error"
+      [avatarUpdateSuccess]="avatarUpdateSuccess"
+      [milestoneData]="milestoneData"
+      [milestones]="milestones"
+      [currentRoute]="'/gifts'"
+      (fileSelected)="onFileSelected($event)"
+      (uploadAvatar)="uploadAvatar()"
+      (resetUpload)="resetAvatarUpload()"
+      (logout)="logout()"
+    ></app-user-sidebar>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 space-y-5 sm:space-y-6 lg:space-y-8">
+      <!-- Page Title -->
+      <div class="mb-4 sm:mb-6">
+        <div class="bg-[#FF0033] inline-block px-4 sm:px-6 lg:px-8 py-2 sm:py-2.5 lg:py-3 rounded-lg">
+          <h1 class="text-base sm:text-lg lg:text-2xl font-bold text-white tracking-wide">
+            VOUCHER CỦA TÔI
+          </h1>
+        </div>
+      </div>
+
+      <!-- Gifts Content Card -->
+      <div class="table-gradient rounded-2xl p-6 shadow-2xl">
+        <!-- Loading State -->
+        <div *ngIf="isLoadingGifts" class="flex items-center justify-center py-12">
+          <div class="flex flex-col items-center space-y-4">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+            <p class="text-white text-lg">Đang tải lịch sử quà tặng...</p>
+          </div>
+        </div>
+
+        <!-- Error State -->
+        <div *ngIf="!isLoadingGifts && giftError" class="text-center py-12">
+          <div class="bg-yellow-500/20 border border-yellow-500/30 rounded-xl p-6 mb-4">
+            <svg class="mx-auto h-16 w-16 text-yellow-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <h3 class="text-xl font-bold text-yellow-400 mb-2">Thông báo</h3>
+            <p class="text-yellow-200">{{ giftError }}</p>
+          </div>
+          <button
+            (click)="loadGiftHistory()"
+            class="bg-[#FF0033] hover:bg-red-600 text-white font-bold py-2 px-6 rounded-lg transition-colors duration-300"
+          >
+            Thử lại
+          </button>
+        </div>
+
+        <!-- Gift History Content -->
+        <div *ngIf="!isLoadingGifts && !giftError && giftHistory.length > 0" class="space-y-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-2xl font-bold text-white flex items-center">
+              <svg class="w-8 h-8 mr-3 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L3.09 8.26L9 14.18V22L15 18L21 22V14.18L16.91 8.26L12 2Z"/>
+              </svg>
+              Lịch sử voucher của bạn
+            </h3>
+            <span class="bg-gradient-to-r from-[#FF0033] to-red-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
+              {{ giftHistory.length }} quà tặng
+            </span>
+          </div>
+
+          <!-- Compact Cards Grid -->
+          <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div
+              *ngFor="let gift of giftHistory; trackBy: trackByGiftId"
+              class="bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-lg rounded-xl p-4 border border-white/20 hover:border-white/40 transition-all duration-300 shadow-lg hover:shadow-xl"
+            >
+              <div class="flex items-start space-x-3">
+                <!-- Compact Image -->
+                <div class="flex-shrink-0">
+                  <img
+                    *ngIf="gift.gift_image"
+                    [src]="gift.gift_image"
+                    [alt]="gift.gift_name"
+                    class="w-12 h-12 object-cover rounded-lg border border-white/30"
+                    (error)="onImageError($event)"
+                  >
+                  <div
+                    *ngIf="!gift.gift_image"
+                    class="w-12 h-12 bg-gradient-to-br from-[#FF0033] to-red-600 rounded-lg flex items-center justify-center border border-white/30"
+                  >
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2L3.09 8.26L9 14.18V22L15 18L21 22V14.18L16.91 8.26L12 2Z"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Gift Info -->
+                <div class="flex-1 min-w-0">
+                  <h4 class="text-white font-bold text-lg leading-tight mb-1">
+                    {{ gift.gift_name || 'Quà tặng' }}
+                  </h4>
+                  <div class="mb-2">
+                    <span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs font-medium">
+                      {{ gift.status }}
+                    </span>
+                  </div>
+                  <div class="text-xs text-gray-300 space-y-1">
+                    <div class="flex justify-between">
+                      <span>Hạn sử dụng:</span>
+                      <span class="text-yellow-300">{{ gift.promotion_expiry }}</span>
+                    </div>
+                    <div class="text-center pt-2 border-t border-white/10">
+                      <span class="text-white bg-white/10 px-2 py-1 rounded text-xs">
+                        {{ formatDate(gift.sent_at) }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!isLoadingGifts && !giftError && giftHistory.length === 0" class="py-8 px-4 text-center">
+          <div class="flex flex-col items-center space-y-2">
+            <i class="fas fa-inbox text-gray-500 text-3xl"></i>
+            <span class="text-gray-400 text-lg">Bạn chưa có voucher nào</span>
+            <p class="text-gray-500 text-sm">Hãy tích điểm để nhận được những voucher hấp dẫn!</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CSS cho animations -->
+<style>
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+</style>

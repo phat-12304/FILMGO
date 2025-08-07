@@ -1,0 +1,23 @@
+.table-gradient {
+  background: linear-gradient(135deg, #282828 0%, #1C1E2D 100%);
+}
+
+/* Hover effects */
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+/* Text shadow effect for milestone text */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Progress bar style */
+.progress-bar {
+  transition: none;
+}
+
+/* Custom silver color for milestone text */
+.text-silver-400 {
+  color: #c0c0c0;
+}

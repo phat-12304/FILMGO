@@ -1,0 +1,456 @@
+<!-- Loading state - Hiển thị khi đang tải dữ liệu -->
+@if (loading) {
+  <div class="w-full bg-transparent py-20 text-center flex flex-col items-center justify-center">
+    <div class="flex items-center justify-center h-32">
+      <span class="loader-spinner"></span>
+    </div>
+    <div class="text-white text-xl mt-4">Đang tải thông tin phim...</div>
+  </div>
+}
+
+<!-- Error state - Hiển thị khi có lỗi -->
+@if (error && !loading) {
+  <div class="w-full bg-transparent py-20 text-center">
+    <div class="text-red-500 text-xl">{{ error }}</div>
+    <button (click)="retryLoad()" class="mt-4 px-4 py-2 bg-red-600 text-white rounded">
+      Thử lại
+    </button>
+  </div>
+}
+
+Movie details - Hiển thị chi tiết phim
+@if (movie && !loading && !error) {
+  <!-- Background -->
+  <div id="movie-background" class="w-full max-w-[1440px] mx-auto h-[500px] relative flex justify-center items-center">
+    <img [src]="movie.poster" [alt]="movie.name" class="absolute h-full w-full object-contain" />
+    <!-- Overlay gradient đen mờ hai bên -->
+    <div class="pointer-events-none absolute inset-0 z-10">
+      <div class="w-full h-full"
+        style="background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.3) 65%, rgba(0,0,0,1) 100%);">
+      </div>
+    </div>
+    <!-- Button icon-play ở giữa background -->
+    @if (hasTrailer(movie)) {
+      <button
+        class="z-20 absolute inset-0 m-auto w-24 h-24 bg-black bg-opacity-50 hover:bg-opacity-70 rounded-full flex items-center justify-center shadow-lg transition"
+        [attr.data-fancybox]="'trailer'" [attr.data-src]="getEmbedUrl(movie.trailer)"
+        [attr.data-caption]="'Trailer: ' + movie.name" [attr.data-type]="'iframe'" (click)="onTrailerClick($event)">
+        <img src="assets/img/icon-play-vid 1.png" alt="" class="w-12 h-12">
+      </button>
+    }
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+
+  <section class="relative text-white pb-16 pt-0 z-10">
+    <!-- Container wrapper giống header để căn chỉnh -->
+    <div class="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24">
+      <div class="flex flex-col md:flex-row gap-4 sm:gap-[80px]">
+        <!-- Poster chồng lên background -->
+        <div class="relative -mt-12 md:-mt-[138px] md:ml-[18px] flex justify-center">
+          <img [src]="movie.image" [alt]="movie.name" class="object-cover rounded shadow-lg w-[200px] h-[300px] md:w-[440px] md:h-[620px]" />
+        </div>
+
+        <!-- Thông tin phim -->
+        <div class="flex-1 mt-2 md:mt-9">
+          <h1 class="font-anton-40 uppercase mb-8">{{ movie.name }}</h1>
+          <div class="flex flex-col text-gray-300 text-base space-y-8">
+            <p class="flex items-center gap-3">
+              <img src="assets/img/clock.png" alt="" class="">
+              <span class="text-white font-lato-medium-20">{{ movie.duration }}</span>
+            </p>
+            <p class="font-lato-medium-20">
+              Quốc gia:
+              <span class="text-white font-lato-medium-20 ml-2">
+                {{ movie.nation?.name || 'Không rõ' }}
+              </span>
+            </p>
+
+            <div class="flex flex-wrap gap-3 py-2">
+              <ng-container *ngIf="movie.movie_types?.length">
+                <span *ngFor="let type of movie.movie_types"
+                  class="px-4 py-2 border-2 border-[#ff0033] rounded-full text-sm relative overflow-hidden group">
+                  <span class="relative z-10 font-lato-medium-14">{{ type.name }}</span>
+                </span>
+              </ng-container>
+            </div>
+
+            <p class="font-lato-medium-20">Đạo diễn: <span class="text-white font-lato-medium-20 ml-2">{{
+                getDirectorName(movie.id_director || 0) }}</span></p>
+            <p class="font-lato-medium-20">
+              Diễn viên:
+              <span class="text-white font-lato-medium-20 ml-2">
+                {{ getActorNamesFromMovie() }}
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- Nội dung phim -->
+      <div class="ml-[18px] mt-10 md:mt-20 max-w-[1200px]">
+        <h2 class="font-anton-40 uppercase mb-4 text-white">Nội dung phim</h2>
+        <p class="text-white text-base leading-relaxed text-justify mt-10">
+          {{ movie.description }}
+        </p>
+      </div>
+      <!-- Lịch chiếu - Hiển thị danh sách ngày chiếu -->
+      <div class="ml-[18px] mt-16 max-w-[1440px]">
+        <h2 class="font-anton-40 uppercase mb-8 text-center text-white">Lịch chiếu</h2>
+        <div class="schedule-slider mt-10 md:flex md:flex-row md:justify-center md:gap-12">
+          <ng-container *ngIf="showtimes.length; else noShowtimes">
+            <div *ngFor="let show of showtimes"
+              class="schedule-box border-2 border-white rounded-lg w-[90px] h-[56px] md:w-[207px] md:h-[114px] flex flex-col items-center justify-center cursor-pointer transition-all duration-200 hover:border-[#ff0033] hover:text-[#ff0033] mx-2 bg-transparent"
+              [class.selected-date]="selectedDate == show.date.date"
+              [class.border-[#ff0033]]="selectedDate == show.date.date"
+              [class.text-[#ff0033]]="selectedDate == show.date.date"
+              (click)="onDateSelect(show.date.date)">
+              <span class="font-bold text-base md:text-xl leading-none">{{ show.date.day_month }}</span>
+              <span class="text-xs md:text-base mt-1">{{ show.date.day_in_week }}</span>
+            </div>
+          </ng-container>
+          <ng-template #noShowtimes>
+            <div class="text-white">Chưa có lịch chiếu</div>
+          </ng-template>
+        </div>
+
+        <!-- Chọn Suất Chiếu - Hiển thị khi đã chọn ngày -->
+        <div id="booking-options" class="mt-20 max-w-[1440px] mx-auto" *ngIf="selectedDate">
+          <h2 class="font-anton-40 uppercase text-center text-white mb-8">Chọn Suất Chiếu</h2>
+          <div class="border-2 border-white rounded-lg p-8 mt-10">
+            <!-- Hiển thị thông tin ngày đã chọn -->
+            @if (getSelectedDateInfo()) {
+              <div class="text-white mb-4 font-lato-medium-18">
+                {{ getSelectedDateInfo()?.day_in_week }},
+                {{ getSelectedDateInfo()?.day_month }}
+              </div>
+            }
+            <div class="text-white mb-6 font-lato-medium-18">Khung Giờ Chiếu</div>
+
+            <!-- Loading state khi đang tải suất chiếu -->
+            @if (loadingTimes) {
+              <div class="flex justify-center items-center py-8">
+                <span class="loader-spinner"></span>
+              </div>
+            }
+            <!-- Thông báo khi không có suất chiếu -->
+            @else if (showtimeTimes.length === 0) {
+              <div class="text-white text-center py-8">Không có suất chiếu cho ngày này</div>
+            }
+            <!-- Danh sách suất chiếu -->
+            @else {
+              <div class="grid grid-cols-5 gap-6">
+                <button *ngFor="let time of showtimeTimes"
+                  class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition-all duration-200 hover:border-[#ff0033] hover:text-[#ff0033]"
+                  [class.selected-showtime]="selectedShowtime?.id == time.id"
+                  [class.border-[#ff0033]]="selectedShowtime?.id == time.id"
+                  [class.text-[#ff0033]]="selectedShowtime?.id == time.id"
+                  (click)="onShowtimeSelect(time)">
+                  {{ formatTime(time.datetime) }}
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Chọn Loại Vé và Ghế - Chỉ hiển thị khi đã chọn suất chiếu -->
+        @if (selectedShowtime) {
+          <!-- Chọn Loại Vé -->
+          <div class="mt-20 max-w-[1440px] mx-auto">
+            <h2 class="font-anton-40 uppercase text-center text-white mb-8">Chọn loại vé</h2>
+
+            <!-- Loading state khi đang tải loại vé -->
+            @if (loadingTicketTypes) {
+              <div class="flex justify-center items-center py-8">
+                <span class="loader-spinner"></span>
+              </div>
+            }
+            <!-- Thông báo khi không có loại vé -->
+            @else if (ticketTypes.length === 0) {
+              <div class="text-white text-center py-8">Không có loại vé cho suất chiếu này</div>
+            }
+            <!-- Danh sách loại vé -->
+            @else {
+              <div class="grid grid-cols-12 gap-x-8 max-w-[1440px] mx-auto mt-10 ticket-type-list">
+                <div *ngFor="let ticket of ticketTypes"
+                  class="col-span-4 border-2 border-white rounded-lg p-6 h-[171px] bg-transparent flex flex-col justify-between">
+                  <div class="flex flex-col gap-1">
+                    <span class="text-white text-lg font-bold">{{ ticket.target_group }}</span>
+                    <span class="text-[#ff0033] font-bold">{{ ticket.seat_type.toUpperCase() }}</span>
+                    <ng-container *ngIf="isMobile">
+                      <span class="text-white text-lg font-bold mt-1">{{ ticket.price.toLocaleString('vi-VN') }} VNĐ</span>
+                    </ng-container>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <ng-container *ngIf="!isMobile">
+                      <span class="text-white text-lg font-bold">{{ ticket.price.toLocaleString('vi-VN') }} VNĐ</span>
+                    </ng-container>
+                    <div class="flex items-center justify-center w-[120px] h-10 bg-zinc-800 rounded-md">
+                      <button class="w-10 h-full text-gray-400 text-2xl font-bold flex items-center justify-center rounded-l-md hover:bg-red-500 hover:text-white transition-colors duration-200" (click)="decreaseTicketQuantity(ticket)">-</button>
+                      <span class="flex-grow text-center text-white text-xl font-semibold">{{ ticket.quantity }}</span>
+                      <button class="w-10 h-full text-gray-400 text-2xl font-bold flex items-center justify-center rounded-r-md hover:bg-red-500 hover:text-white transition-colors duration-200" (click)="increaseTicketQuantity(ticket)">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- ghế -->
+          <div class="mt-20 max-w-[1440px] mx-auto relative">
+            <h2 class="font-anton-40 uppercase text-center text-white mb-8">Chọn Ghế</h2>
+
+            <!-- Loading state khi đang tải ghế -->
+            @if (loadingSeats) {
+              <div class="flex justify-center items-center py-8">
+                <span class="loader-spinner"></span>
+              </div>
+            }
+            <!-- Thông báo khi không có ghế -->
+            @else if (seatRows.length === 0) {
+              <div class="text-white text-center py-8">Không có thông tin ghế cho suất chiếu này</div>
+            }
+            <!-- Hiển thị ghế -->
+            @else {
+              <div class="relative flex justify-center">
+                <div class="relative inline-block">
+                  <img src="assets/img/img-screen.png" alt=""
+                    class="w-full max-w-[1200px] h-auto md:h-[145px] mb-2">
+                  <span class="absolute inset-0 flex items-center justify-center text-white text-lg font-bold z-10">
+                    Màn hình
+                  </span>
+                </div>
+              </div>
+
+              <!-- Danh sách hàng ghế -->
+              @for (row of seatRows; track row.id) {
+                <div class="grid grid-cols-12 gap-3 items-center mt-6">
+                  <span class="text-white text-lg font-bold text-center">{{ row.name }}</span>
+                  @if (isDoubleRow(row)) {
+                    @for (seat of row.seats; track seat.id) {
+                      <button [ngClass]="[getSeatClass(seat), 'seat-transition', seat.type === 'đôi' ? 'seat-double col-span-2' : '']"
+                        [disabled]="seat.is_booked === 'Đã đặt' || (seat.is_booked === 'Đang giữ' && !heldSeats.has(seat.id)) || seatLoading.has(seat.id)"
+                        (click)="onSeatSelect(seat)">
+                        <ng-container *ngIf="!seatLoading.has(seat.id); else loadingSeat">
+                          {{ seat.row }}{{ seat.number.toString().padStart(2, '0') }}
+                        </ng-container>
+                      </button>
+                    }
+                    <ng-container *ngFor="let _ of getRightEmptyCols(row)">
+                      <span></span>
+                    </ng-container>
+                  } @else {
+                    <span></span>
+                    @for (seat of row.seats; track seat.id) {
+                      @if (seat.type === 'đôi') {
+                        <button [ngClass]="[getSeatClass(seat), 'seat-transition', seat.type === 'đôi' ? 'seat-double col-span-2' : '']"
+                          [disabled]="seat.is_booked === 'Đã đặt' || (seat.is_booked === 'Đang giữ' && !heldSeats.has(seat.id)) || seatLoading.has(seat.id)"
+                          (click)="onSeatSelect(seat)">
+                          <ng-container *ngIf="!seatLoading.has(seat.id); else loadingSeat">
+                            {{ seat.row }}{{ seat.number.toString().padStart(2, '0') }}
+                          </ng-container>
+                        </button>
+                      } @else {
+                        <button [ngClass]="[getSeatClass(seat), 'seat-transition', seat.type === 'đôi' ? 'seat-double col-span-2' : '']"
+                          [disabled]="seat.is_booked === 'Đã đặt' || (seat.is_booked === 'Đang giữ' && !heldSeats.has(seat.id)) || seatLoading.has(seat.id)"
+                          (click)="onSeatSelect(seat)">
+                          <ng-container *ngIf="!seatLoading.has(seat.id); else loadingSeat">
+                            {{ seat.row }}{{ seat.number.toString().padStart(2, '0') }}
+                          </ng-container>
+                        </button>
+                      }
+                    }
+                    <span></span>
+                  }
+                </div>
+              }
+
+              <!-- Legend -->
+              <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 w-full max-w-xs md:max-w-none mx-auto">
+                <!-- Ghế Thường -->
+                <div class="grid grid-cols-[auto_1fr] items-center w-full">
+                  <button class="bg-white rounded-md h-6 w-10 md:h-8 md:w-20 border-2 border-transparent box-border"></button>
+                  <span class="text-white text-sm md:text-lg ml-2">Ghế Thường</span>
+                </div>
+                <!-- Ghế Đôi -->
+                <div class="grid grid-cols-[auto_1fr] items-center w-full">
+                  <button class="bg-white rounded-md h-6 w-10 md:h-8 md:w-28 border-2 border-[#ff0033] box-border"></button>
+                  <span class="text-white text-sm md:text-lg ml-2">Ghế Đôi</span>
+                </div>
+                <!-- Ghế Chọn (Đang Giữ) -->
+                <div class="grid grid-cols-[auto_1fr] items-center w-full">
+                  <button class="bg-[#ff0033] rounded-md h-6 w-10 md:h-8 md:w-20 border-2 border-transparent box-border"></button>
+                  <span class="text-white text-sm md:text-lg ml-2">Ghế Chọn</span>
+                </div>
+                <!-- Ghế Đã Đặt -->
+                <div class="grid grid-cols-[auto_1fr] items-center w-full">
+                  <button class="bg-gray-600 rounded-md h-6 w-10 md:h-8 md:w-20 border-2 border-transparent box-border"></button>
+                  <span class="text-white text-sm md:text-lg ml-2">Ghế Đã Đặt</span>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Chọn Bắp Nước - Chỉ hiển thị khi đã chọn suất chiếu -->
+          <div class="max-w-[1400px] mx-auto mt-12">
+            <h2 class="font-anton-40 uppercase text-center text-white mb-2 mt-16">Chọn Bắp Nước</h2>
+
+            <!-- Loading state -->
+            @if (loadingFoods) {
+              <div class="flex justify-center items-center py-8">
+                <span class="loader-spinner"></span>
+              </div>
+            }
+
+            <!-- Error state -->
+            @if (foodError) {
+              <div class="text-red-500 text-center py-8">{{ foodError }}</div>
+            }
+
+            <!-- Combo section -->
+            @if (!loadingFoods && !foodError) {
+              <div class="text-center text-2xl text-[#ff0033] font-bold mb-6 mt-8 md:mb-10 md:mt-10">COMBO</div>
+              <div class="overflow-x-hidden md:overflow-visible -mx-4 md:mx-0">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-x-2 gap-y-4 md:gap-x-16 md:gap-y-12 w-full min-w-0" id="hehe">
+                  @for (combo of combos; track combo.id) {
+                    <div class="flex flex-col md:flex-row gap-2 md:gap-6 items-center md:items-start p-6 md:p-0 min-h-[220px] w-full">
+                      <img [src]="combo.image" [alt]="combo.name" class="w-32 h-32 md:w-32 md:h-[140px] object-contain rounded-xl bg-white mb-2 md:mb-0 md:mr-2" />
+                      <div class="flex-1 flex flex-col items-center md:items-start justify-between h-auto md:h-[140px] w-full">
+                        <div class="w-full">
+                          <div class="text-white font-bold text-sm md:text-lg leading-tight text-center md:text-left">COMBO {{ combo.name }}</div>
+                          <div class="text-white text-sm md:text-base leading-tight mb-2 md:mb-2 text-center md:text-left">{{ combo.price.toLocaleString('vi-VN') }} VNĐ</div>
+                        </div>
+                        <div class="flex items-center justify-center w-[120px] md:w-[120px] h-10 md:h-12 bg-zinc-800 rounded-md mt-4 md:mt-0 mx-auto md:mx-0">
+                          <button class="w-12 md:w-12 h-full text-gray-400 text-xl md:text-2xl font-bold flex items-center justify-center rounded-l-md hover:bg-red-500 hover:text-white transition-colors duration-200" (click)="decreaseFoodQuantity(combo)">-</button>
+                          <span class="flex-grow text-center text-base md:text-2xl text-white font-semibold">{{ combo.quantity || 0 }}</span>
+                          <button class="w-12 md:w-12 h-full text-gray-400 text-xl md:text-2xl font-bold flex items-center justify-center rounded-r-md hover:bg-red-500 hover:text-white transition-colors duration-200" (click)="increaseFoodQuantity(combo)">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Drinks section -->
+              <div class="text-center text-2xl text-[#ff0033] font-bold mb-6 mt-8 md:mb-10 md:mt-10">ĐỒ UỐNG</div>
+              <div class="overflow-x-hidden md:overflow-visible -mx-4 md:mx-0">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-x-2 gap-y-4 md:gap-x-16 md:gap-y-12 w-full min-w-0">
+                  @for (drink of drinks; track drink.id) {
+                    <div class="flex flex-col md:flex-row gap-2 md:gap-6 items-center md:items-start p-6 md:p-0 min-h-[220px] w-full">
+                      <img [src]="drink.image" [alt]="drink.name" class="w-32 h-32 md:w-32 md:h-[140px] object-contain rounded-xl bg-white mb-2 md:mb-0 md:mr-2" />
+                      <div class="flex-1 flex flex-col items-center md:items-start justify-between h-auto md:h-[140px] w-full">
+                        <div class="w-full">
+                          <div class="text-white font-bold text-sm md:text-lg leading-tight text-center md:text-left">{{ drink.name }}</div>
+                          <div class="text-white text-sm md:text-base leading-tight mb-2 md:mb-2 text-center md:text-left">{{ drink.price.toLocaleString('vi-VN') }} VNĐ</div>
+                        </div>
+                        <div class="flex items-center justify-center w-[120px] md:w-[120px] h-10 md:h-12 bg-zinc-800 rounded-md mt-4 md:mt-0 mx-auto md:mx-0">
+                          <button class="w-12 md:w-12 h-full text-gray-400 text-xl md:text-2xl font-bold flex items-center justify-center rounded-l-md hover:bg-red-500 hover:text-white transition-colors duration-200" (click)="decreaseFoodQuantity(drink)">-</button>
+                          <span class="flex-grow text-center text-base md:text-2xl text-white font-semibold">{{ drink.quantity || 0 }}</span>
+                          <button class="w-12 md:w-12 h-full text-gray-400 text-xl md:text-2xl font-bold flex items-center justify-center rounded-r-md hover:bg-red-500 hover:text-white transition-colors duration-200" (click)="increaseFoodQuantity(drink)">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- tổng kết - UPDATED -->
+        <div
+          *ngIf="selectedShowtime"
+          #summaryBar
+          class="movie-booking-section"
+          [ngClass]="{
+            'fixed': isSummarySticky,
+            'static': !isSummarySticky
+          }"
+        >
+          <div>
+            <!-- Đường line full width, cách ra với phần trên -->
+            <div class="full-width-line h-px bg-white mb-8"></div>
+            <div class="max-w-7xl mx-auto flex items-center justify-between px-1 py-3">
+              <!-- Movie Info -->
+              <div class="flex flex-col flex-1 min-w-0 mr-4">
+                <h1 class="text-white font-anton-25 uppercase leading-tight">{{ movie.name }}</h1>
+                <div class="text-white text-sm mt-2" *ngIf="selectedShowtime">
+                  Phòng chiếu: {{ getRoomName() }}
+                  <span *ngIf="selectedSeats.length > 0">
+                    | Ghế đã đặt: {{ seatsDisplayString }}
+                  </span>
+                </div>
+              </div>
+              <!-- Booking Controls Desktop -->
+              <div class="hidden md:flex items-center gap-6 flex-shrink-0">
+                <!-- Timer - chỉ hiển thị khi có ghế đang giữ -->
+                <ng-container *ngIf="heldSeats.size > 0">
+                  <div class="flex flex-col items-center justify-center text-center w-36 h-[68px] bg-gradient-to-br from-zinc-800 to-zinc-900 border-2 border-zinc-700 rounded-lg shadow-lg transition-all"
+                    [class.!border-red-600]="holdTimeLeft <= 30"
+                    [class.animate-pulse]="holdTimeLeft <= 30">
+                    <div class="text-gray-400 text-[10px] uppercase tracking-wider">Thời gian giữ vé</div>
+                    <div class="text-white text-3xl font-mono font-bold tracking-widest">{{ formattedHoldTime }}</div>
+                  </div>
+                </ng-container>
+                <!-- Temporary Status -->
+                <div class="text-white text-center">
+                  <div class="text-sm">Tạm tính</div>
+                  <div class="text-xl font-bold">{{ totalPrice.toLocaleString('vi-VN') }} VNĐ</div>
+                </div>
+                <!-- Book Button -->
+                <button
+                  class="relative px-8 py-3 rounded text-lg uppercase font-bold overflow-hidden group border-2 border-red-500 transition-all duration-300 hover:bg-red-500 whitespace-nowrap flex-shrink-0"
+                  [disabled]="totalTicketQuantity === 0 || selectedSeats.length === 0 || isHoldingSeats"
+                  (click)="onBookTickets()">
+                  <span class="relative z-10 text-white transition-colors duration-300 whitespace-nowrap">
+                    ĐẶT VÉ
+                  </span>
+                  <span
+                    class="absolute inset-0 bg-red-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                </button>
+              </div>
+
+              <!-- Booking Controls Mobile -->
+              <div class="md:hidden flex flex-col gap-3 w-full">
+                <!-- Timer và Tạm tính ngang hàng -->
+                <div class="flex items-center gap-3">
+                  <!-- Timer - chỉ hiển thị khi có ghế đang giữ -->
+                  <ng-container *ngIf="heldSeats.size > 0">
+                    <div class="flex-1 flex flex-col items-center justify-center text-center h-[68px] bg-gradient-to-br from-zinc-800 to-zinc-900 border-2 border-zinc-700 rounded-lg shadow-lg transition-all"
+                      [class.!border-red-600]="holdTimeLeft <= 30"
+                      [class.animate-pulse]="holdTimeLeft <= 30">
+                      <div class="text-gray-400 text-[10px] uppercase tracking-wider">Thời gian giữ vé</div>
+                      <div class="text-white text-2xl font-mono font-bold tracking-widest">{{ formattedHoldTime }}</div>
+                    </div>
+                  </ng-container>
+                  <!-- Temporary Status -->
+                  <div class="flex-1 text-white text-center">
+                    <div class="text-sm">Tạm tính</div>
+                    <div class="text-xl font-bold">{{ totalPrice.toLocaleString('vi-VN') }} VNĐ</div>
+                  </div>
+                </div>
+                <!-- Book Button -->
+                <button
+                  class="w-full relative px-8 py-3 rounded text-lg uppercase font-bold overflow-hidden group border-2 border-red-500 transition-all duration-300 hover:bg-red-500"
+                  [disabled]="totalTicketQuantity === 0 || selectedSeats.length === 0 || isHoldingSeats"
+                  (click)="onBookTickets()">
+                  <span class="relative z-10 text-white transition-colors duration-300">
+                    ĐẶT VÉ
+                  </span>
+                  <span
+                    class="absolute inset-0 bg-red-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                </button>
+              </div>
+            </div>
+            <div class="full-width-line h-px bg-white"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<!-- Đặt template spinner dùng chung ở đầu file -->
+<ng-template #loadingSeat>
+  <span class="loader-spinner-seat">
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  </span>
+</ng-template>

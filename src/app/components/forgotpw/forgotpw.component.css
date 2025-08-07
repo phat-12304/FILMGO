@@ -1,0 +1,278 @@
+/* Reset and Box-Sizing */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Background */
+  .login-bg {
+    padding: 200px 0 100px;
+    background: url('https://www.gazeta.uz/sp/31337950/img/tild3938-3764-4366-b363-653864366561__img_3361.jpg') no-repeat center/cover;
+  }
+
+  /* Form Wrapper */
+  .form-wrapper {
+    max-width: 400px;
+    margin: auto;
+    background-color: rgba(0, 0, 0, 0.85);
+    padding: 30px 25px;
+    border-radius: 12px;
+    color: white;
+    font-family: 'Lato', sans-serif;
+
+  }
+
+  /* Title */
+  .welcome-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-bottom: 24px;
+  }
+  .tab-link {
+    position: relative;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    padding-bottom: 6px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .tab-link.active,
+  .tab-link.router-link-active {
+    color: #ff3c3c;
+  }
+  .tab-link.active::after,
+  .tab-link.router-link-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 3px;
+    background: #ff3c3c;
+    border-radius: 2px;
+  }
+
+  /* Form Groups */
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+  }
+  .form-group input::placeholder {
+    color: #ccc;
+  }
+
+  /* Password Toggle */
+  .password-toggle {
+    position: relative;
+  }
+  .password-toggle input {
+    padding-right: 40px;
+  }
+
+  /* Error Messages */
+  .error {
+    color: #e74c3c;
+    margin-top: 4px;
+    font-size: 0.875rem;
+  }
+
+  /* Alerts */
+  .alert-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff0f0;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+    border-radius: 6px;
+    padding: 12px 20px;
+    margin-bottom: 16px;
+    font-size: 1rem;
+    animation: fadeIn 0.3s;
+  }
+  .close-btn {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Remember / Forgot Row */
+  .row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .remember-label {
+    display: flex;
+    align-items: center;
+    color: #cbbbbb;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .remember-label input[type="checkbox"] {
+    accent-color: #d9bcbc;
+    width: 18px;
+    height: 18px;
+  }
+  .forgot-link {
+    font-size: 13px;
+    color: #cbbbbb;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .forgot-link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  /* Divider */
+  .divider {
+    text-align: center;
+    margin: 15px 0;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    position: relative;
+    width: 100%;
+    background: red;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  /* Login Link */
+  .login-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+  .login-link a {
+    color: red;
+    text-decoration: none;
+  }
+  .login-link a:hover {
+    text-decoration: underline;
+  }
+
+  /*popup*/
+  /* toàn màn hình mờ đằng sau */
+.reset-popup .popup-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 1000;
+  }
+
+  /* hộp popup chính giữa */
+  .reset-popup .popup-container {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #8c1313;
+    border-radius: 8px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+
+    text-align: center;
+    z-index: 1001;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  }
+
+  /* ba chấm động */
+  .reset-popup .popup-dots {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .reset-popup .popup-dots span {
+    width: 8px; height: 8px;
+    margin: 0 5px;
+    background: white;
+    border-radius: 50%;
+    animation: blink 1s infinite ease-in-out;
+  }
+  .reset-popup .popup-dots span:nth-child(2) { animation-delay: .2s; }
+  .reset-popup .popup-dots span:nth-child(3) { animation-delay: .4s; }
+
+  /* hiệu ứng nhấp nháy */
+  @keyframes blink {
+    0%, 80%, 100% { opacity: 0.2; }
+    40%          { opacity: 1;   }
+  }
+
+  /* tiêu đề & nội dung */
+  .reset-popup .popup-title {
+    color: #fff;
+    margin-bottom: .75rem;
+    font-size: 1.25rem;
+  }
+  .reset-popup .popup-subtitle {
+    color: #f5f5f5;
+    font-size: .95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+
+  /* nút Đóng */
+  .reset-popup .popup-btn {
+    background: #ff4d4f;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: .6rem 1.5rem;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  .reset-popup .popup-btn:hover {
+    opacity: .9;
+  }
+
+  .fa-spinner {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }

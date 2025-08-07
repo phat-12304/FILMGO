@@ -1,0 +1,113 @@
+Lỗi nhập liệu và định dạng:
+Ban đầu, trường thời lượng phim chỉ chấp nhận định dạng hh:mm:ss, nhưng bạn nhập kiểu khác.
+Trường ảnh và poster yêu cầu là file ảnh tải lên, không phải URL hay chuỗi base64.
+Hàm kiểm tra URL ban đầu quá nghiêm ngặt, không chấp nhận các URL dạng data:image/base64....
+Lỗi xóa phim (phức tạp hơn):
+Sai lệch giữa Frontend và Backend: Backend của bạn thực hiện "xóa mềm" (soft delete), tức là thay vì xóa hẳn phim khỏi cơ sở dữ liệu, nó chỉ thay đổi trạng thái phim thành "Ngừng chiếu". Frontend không nhận biết được điều này nên vẫn hiển thị phim hoặc báo lỗi ID không tồn tại khi cố gắng xóa lại.
+Không đồng bộ ID: Có sự không nhất quán trong việc sử dụng id và _id giữa HTML và TypeScript khi truyền dữ liệu để xóa.
+Lỗi cú pháp và thiếu hàm: Trong quá trình chỉnh sửa, một số lỗi cú pháp đã xảy ra trong file Movies-list.component.ts khiến các phương thức quan trọng như ngOnDestroy, retry và chính hàm oneDelete bị lỗi hoặc thiếu. Điều này ngăn cản giao diện người dùng cập nhật chính xác.
+Tóm lại, các lỗi xuất phát từ việc không đồng bộ giữa cách frontend mong đợi dữ liệu và cách backend xử lý dữ liệu, cùng với các vấn đề về cú pháp và cấu trúc code trong component.
+
+
+📝 TỔNG HỢP CÁC THAY ĐỔI ĐÃ THỰC HIỆN
+1. XỬ LÝ CHỨC NĂNG STATUS:
+❌ Gỡ bỏ: Dropdown select status dynamic
+✅ Thay thế: Hiển thị text tĩnh "Đang chiếu"
+✅ Kết quả: User không cần chọn, status tự động
+2. XỬ LÝ TÊN PHIM TIẾNG ANH:
+❌ Gỡ bỏ: Input field "Tên phim (Tiếng Anh)" khỏi UI
+❌ Gỡ bỏ: Validation required cho title
+✅ Giải pháp: Tự động gửi title = name cho API
+✅ Kết quả: User chỉ nhập 1 lần tên phim
+3. THÊM CHỨC NĂNG ĐẠO DIỄN:
+✅ Tạo: Model actors.ts và Service actors.service.ts
+✅ API: http://127.0.0.1:8000/api/actors
+✅ UI: Dropdown dynamic với loading/error states
+✅ Validation: Required field
+4. THÊM CHỨC NĂNG DIỄN VIÊN:
+❌ Từ: Input text nhập tự do
+✅ Thành: Dropdown tĩnh với 5 diễn viên nổi tiếng
+✅ Validation: Required field
+✅ Danh sách: Ngô Thanh Vân, Trấn Thành, Hari Won, Thủy Tiên, Công Phượng
+5. THÊM CHỨC NĂNG QUỐC GIA:
+✅ Tạo: Model nations.ts và Service nations.service.ts
+✅ API: http://127.0.0.1:8000/api/nations
+✅ UI: Dropdown dynamic với loading/error states
+✅ Vị trí: Dưới phần trạng thái (theo yêu cầu)
+✅ Validation: Required field
+6. SỬA LỖI VALIDATION:
+❌ Gỡ bỏ: Validators.min(0) cho độ tuổi
+❌ Gỡ bỏ: Validators.required cho title
+✅ Thêm: Required cho actors và id_nation
+✅ Sửa: Error messages cho các field mới
+7. CẢI THIỆN UX:
+✅ Loading states: Spinner cho cả actors và nations API
+✅ Error handling: Thông báo lỗi + nút "Thử lại"
+✅ CSS: Sửa lỗi CSS button disabled
+✅ Placeholder: Cải thiện placeholder cho độ tuổi
+8. CẤU TRÚC FORM CUỐI CÙNG:
+Cột trái:
+Tên phim (Tiếng Việt) ✅ Required
+Mô tả ✅ Required
+Trailer URL ✅ Required
+Đạo diễn (API) ✅ Required
+Diễn viên (Dropdown tĩnh) ✅ Required
+Cột phải:
+Độ tuổi tối thiểu ✅ Required
+Thời lượng phim ✅ Required
+Trạng thái (Tĩnh) ⚪ Auto
+Quốc gia (API) ✅ Required
+Ảnh chính ✅ Required
+Poster ✅ Required
+9. CÁC API SỬ DỤNG:
+POST http://127.0.0.1:8000/api/movies - Submit form
+GET http://127.0.0.1:8000/api/actors - Load đạo diễn
+GET http://127.0.0.1:8000/api/nations - Load quốc gia
+10. CÁC FILE ĐÃ TẠO/SỬA:
+✅ Tạo mới: models/actors.ts, services/actors.service.ts
+✅ Tạo mới: models/nations.ts, services/nations.service.ts
+✅ Sửa: Movies-add.component.ts - Logic xử lý
+✅ Sửa: Movies-add.component.html - UI template
+Đó là toàn bộ những gì chúng ta đã làm! 🎉
+
+
+🔧 Các thay đổi đã thực hiện:
+1. MoviesListComponent:
+✅ Thêm parameter forceReload vào method loadMovies()
+✅ Gọi clearCache() và loadMovies(true) ngay sau khi xóa thành công
+✅ Force reload cả khi có lỗi để đảm bảo UI sync với backend
+2. MoviesEditComponent:
+✅ Gọi clearCache() ngay sau khi update thành công
+✅ Đảm bảo cache được clear trước khi navigate về list
+3. MoviesAddComponent:
+✅ Gọi clearCache() ngay sau khi thêm phim thành công
+4. MoviesService:
+✅ Thêm clearCache() vào cả 3 methods: delete(), addMovie(), updateMovie()
+✅ Method getAllMovies() đã hỗ trợ forceReload parameter
+🎯 Kết quả:
+Xóa phim: Danh sách sẽ cập nhật ngay lập tức, phim bị xóa sẽ biến mất khỏi danh sách
+Cập nhật phim: Thông tin phim được cập nhật sẽ hiển thị ngay khi quay về danh sách
+Thêm phim: Phim mới sẽ xuất hiện trong danh sách ngay lập tức
+
+
+
+🔧 1. Fix vấn đề Refresh Data (Movies CRUD)
+MoviesListComponent:
+✅ Thêm forceReload parameter vào loadMovies()
+✅ Gọi clearCache() + loadMovies(true) ngay sau khi xóa thành công
+✅ Force reload cả khi có lỗi để sync UI với backend
+MoviesEditComponent & MoviesAddComponent:
+✅ Gọi clearCache() ngay sau khi update/add thành công
+MoviesService:
+✅ Thêm clearCache() vào methods: delete(), addMovie(), updateMovie()
+✅ Enhanced getAllMovies() với forceReload option
+Kết quả: Bây giờ danh sách phim cập nhật ngay lập tức sau khi xóa/thêm/sửa - không cần reload trang! 🚀
+🖼️ 2. Fix vấn đề Poster Preview trong Movies-edit
+Nguyên nhân:
+Form controls image và poster bị cross-contamination
+fillForm() đang pre-load ảnh cũ từ database gây conflict với file mới
+Giải pháp:
+✅ Reset form controls image và poster về rỗng khi load data
+✅ Không pre-load ảnh cũ vào form controls để tránh confusion
+✅ Enhanced debugging để track chính xác file selection process
+Kết quả: Poster preview giờ hoạt động hoàn hảo, hiển thị đúng ảnh đã chọn! 🎯

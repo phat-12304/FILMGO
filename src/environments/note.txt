@@ -1,0 +1,37 @@
+Giải thích đơn giản về environment:
+"Environment trong Angular giống như một file cấu hình chung, nơi lưu trữ các thông tin quan trọng của dự án. Ví dụ như trong dự án của em, em cần lưu URL của API để các service có thể gọi đến backend."
+Lý do tại sao em sử dụng environment:
+"Em sử dụng environment vì 2 lý do chính:
+Thứ nhất: Để tránh việc phải viết đi viết lại URL API trong nhiều file khác nhau. Nếu sau này URL thay đổi, em chỉ cần sửa ở một nơi duy nhất.
+Thứ hai: Khi deploy lên môi trường thật (production), URL API sẽ khác với lúc chạy ở local. Environment giúp em dễ dàng chuyển đổi giữa các môi trường mà không cần sửa code."
+Demo cách sử dụng trong dự án:
+"Em có thể demo cách em sử dụng environment trong dự án:
+Apply to environment....
+Lợi ích thực tế:
+"Việc sử dụng environment mang lại những lợi ích thực tế cho dự án của em:
+Code gọn gàng và dễ bảo trì hơn
+Dễ dàng chuyển đổi giữa môi trường development và production
+Giảm thiểu sai sót khi deploy dự án
+Tuân thủ best practices của Angular"
+Nếu hội đồng hỏi về kiến thức này không có trong chương trình học:
+"Em tìm hiểu thêm kiến thức này trong quá trình làm dự án vì:
+Em thấy đây là best practice được khuyến nghị trong tài liệu chính thức của Angular
+Khi tìm hiểu về cách tổ chức code chuyên nghiệp, em học được cách sử dụng environment
+Em muốn áp dụng các tiêu chuẩn tốt nhất có thể vào dự án của mình"
+Nếu được hỏi về quá trình học và áp dụng:
+"Em học cách sử dụng environment thông qua:
+Tài liệu chính thức của Angular
+Các tutorial trên mạng
+Thực hành trực tiếp trong dự án
+Tham khảo các dự án mã nguồn mở"
+Nếu được hỏi về khó khăn khi áp dụng:
+"Ban đầu em cũng gặp một số khó khăn như:
+Chưa hiểu rõ cách cấu hình environment
+Gặp lỗi khi import environment
+Nhưng sau khi tìm hiểu kỹ tài liệu và thực hành, em đã hiểu và áp dụng thành công"
+Lời khuyên khi trả lời hội đồng:
+Trả lời tự tin nhưng khiêm tốn
+Tập trung vào lý do thực tế tại sao bạn sử dụng nó
+Có thể demo code thực tế trong dự án của bạn
+Thừa nhận đây là kiến thức tự học thêm để làm dự án tốt hơn
+Nhấn mạnh việc bạn chủ động học hỏi và áp dụng các best practices

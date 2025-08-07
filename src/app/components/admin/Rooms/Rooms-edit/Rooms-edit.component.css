@@ -1,0 +1,815 @@
+/* Import theme variables */
+@import '../../../../styles/theme.css';
+
+/* Touch target accessibility */
+.touch-target-44 {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Responsive seat chart container */
+.seat-chart-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.seat-chart-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.seat-chart-container::-webkit-scrollbar-track {
+  background: #1a1c23;
+}
+
+.seat-chart-container::-webkit-scrollbar-thumb {
+  background: #FF0033;
+  border-radius: 4px;
+}
+
+.seat-chart-container::-webkit-scrollbar-thumb:hover {
+  background: #cc0029;
+}
+
+/* Hiệu ứng hover cho các nút */
+button:not([disabled]) {
+  transition: background 0.2s, color 0.2s;
+}
+
+/* button:not([disabled]):hover {
+  Chỉ đổi màu nền và màu chữ, không scale, không shadow
+  Các class button đã có màu hover riêng trong HTML
+} */
+
+/* Hiệu ứng hover cho ghế */
+.seat {
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+/* Responsive seat button improvements */
+@media (max-width: 768px) {
+  .seat {
+    font-size: 0.75rem;
+    border-radius: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .seat {
+    font-size: 0.6875rem;
+    border-radius: 2px;
+  }
+}
+
+/* Enhanced seat hover states for desktop */
+@media (hover: hover) {
+  .seat:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(255, 0, 51, 0.3);
+  }
+}
+
+/* .seat:hover {
+  Không scale, không shadow
+} */
+
+/* Hiệu ứng screen glow */
+.screen {
+  position: relative;
+}
+
+.screen:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+  height: 3px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+/* Responsive screen glow */
+@media (max-width: 768px) {
+  .screen:after {
+    height: 2px;
+    filter: blur(1px);
+  }
+}
+
+@media (max-width: 480px) {
+  .screen:after {
+    height: 1px;
+    filter: blur(0.5px);
+  }
+}
+
+/* Animation cho popup */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-in-out;
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-in-out;
+}
+
+/* Hiệu ứng slide cho nút xác nhận */
+.slide-hover-green {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-hover-green::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: #22c55e;
+  transition: left 0.3s ease;
+  z-index: 0;
+}
+
+.slide-hover-green:hover::before {
+  left: 0;
+}
+
+.slide-hover-green span,
+.slide-hover-green svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hiệu ứng slide-in cho các thông báo */
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Toast notification style */
+.slide-hover-green {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-hover-green::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: #22c55e;
+  transition: left 0.3s ease;
+  z-index: 0;
+}
+
+.slide-hover-green:hover::before {
+  left: 0;
+}
+
+.slide-hover-green span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive toast notifications */
+@media (max-width: 768px) {
+  .toast-container {
+    top: 1rem;
+    right: 1rem;
+    left: 1rem;
+    max-width: none;
+  }
+
+  .toast {
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+
+  .toast h3 {
+    font-size: 1rem;
+  }
+
+  .toast p {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .toast-container {
+    top: 0.5rem;
+    right: 0.5rem;
+    left: 0.5rem;
+  }
+
+  .toast {
+    padding: 0.75rem;
+  }
+
+  .toast h3 {
+    font-size: 0.875rem;
+  }
+
+  .toast p {
+    font-size: 0.75rem;
+  }
+}
+
+/* Hiệu ứng pulse cho các thông tin thống kê */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.stats-card:hover {
+  animation: pulse 1s infinite;
+}
+
+/* Modal responsive styles */
+@media (max-width: 768px) {
+  .modal-content {
+    margin: 1rem;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    padding: 1rem;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    margin: 0.5rem;
+    border-radius: 1rem;
+  }
+
+  .modal-header {
+    padding: 0.75rem;
+  }
+
+  .modal-body {
+    padding: 0.75rem;
+  }
+
+  .modal-title {
+    font-size: 1rem;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .seat,
+  button,
+  .modal-content {
+    transition: none;
+  }
+
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-slide-in-right {
+    animation: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .seat {
+    border-width: 2px;
+  }
+
+  button {
+    border-width: 2px;
+  }
+
+  .modal-content {
+    border: 2px solid #FF0033;
+  }
+}
+
+/* Focus styles for keyboard navigation */
+.seat:focus,
+button:focus {
+  outline: 2px solid #FF0033;
+  outline-offset: 2px;
+}
+
+.seat:focus-visible,
+button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 0, 51, 0.3);
+}
+
+/* Responsive typography */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.25rem;
+  }
+
+  h2 {
+    font-size: 1.125rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+  }
+}
+
+/* Enhanced loading spinner for mobile */
+@media (max-width: 768px) {
+  .animate-spin {
+    animation-duration: 0.8s;
+  }
+}
+
+/* Better spacing for mobile stats cards */
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .stats-card {
+    padding: 0.5rem;
+    text-align: center;
+  }
+}
+
+/* Smooth scrolling for seat chart */
+.seat-chart-container {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced button styles for mobile */
+@media (max-width: 768px) {
+  button {
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .btn-small {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+/* Responsive fixes for tablet and mobile */
+@media (max-width: 768px) {
+  /* Container adjustments */
+  .max-w-\[1200px\] {
+    max-width: 100%;
+    padding: 0 1rem;
+  }
+
+  /* Title responsive */
+  .text-4xl {
+    font-size: 2rem;
+  }
+
+  .mb-12 {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Small tablet / large mobile */
+  .max-w-\[1200px\] {
+    padding: 0 0.5rem;
+  }
+
+  .text-4xl {
+    font-size: 1.75rem;
+  }
+
+  .mb-12 {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Stats layout */
+  .flex.gap-4 {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Mobile specific fixes */
+@media (max-width: 480px) {
+  /* Container */
+  .max-w-\[1200px\] {
+    padding: 0 0.25rem;
+  }
+
+  .text-4xl {
+    font-size: 1.5rem;
+  }
+
+  .mb-12 {
+    margin-bottom: 1rem;
+  }
+
+  /* Hide scrollbar for cleaner look */
+  .overflow-x-auto {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Ensure touch targets are adequate */
+  .touch-target-44 {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+    /* Stats cards responsive */
+  .flex.gap-4 {
+    gap: 0.25rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flex.gap-4 > div {
+    text-align: center;
+    padding: 0.5rem 1rem;
+  }
+}
+
+/* Seat layout alignment fixes */
+@media (max-width: 640px) {
+  /* Ensure proper row alignment */
+  .flex.items-center.justify-center {
+    padding: 0 0.5rem;
+  }
+
+  /* Row label alignment */
+  .flex-shrink-0 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Seat container alignment */
+  .flex-1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Action buttons container */
+  .flex.gap-1 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Tighter layout for small screens */
+  .flex.items-center.justify-center {
+    padding: 0 0.25rem;
+  }
+
+  /* Reduce button X size for mobile */
+  .absolute.-top-1.-right-1 {
+    top: -2px;
+    right: -2px;
+  }
+
+  /* Ensure consistent row height */
+  .space-y-3 > * + * {
+    margin-top: 0.5rem;
+  }
+
+  /* Better button spacing */
+  .flex.gap-1 {
+    gap: 0.125rem;
+    min-width: 100px;
+  }
+
+  /* Adjust action button container */
+  .ml-2 {
+    margin-left: 0.25rem;
+  }
+}
+
+/* Fix for seat delete button (X button) - LARGER SIZE */
+.seat-delete-button {
+  position: absolute;
+  background: #dc2626;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+  color: white;
+  cursor: pointer;
+  /* Larger size for better visibility */
+  width: 20px !important;
+  height: 20px !important;
+  top: -4px !important;
+  right: -4px !important;
+}
+
+.seat-delete-button:hover {
+  background: #b91c1c;
+  transform: scale(1.1);
+}
+
+.seat-delete-button svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* Responsive sizes */
+@media (max-width: 640px) {
+  .seat-delete-button {
+    width: 18px !important;
+    height: 18px !important;
+    top: -3px !important;
+    right: -3px !important;
+  }
+
+  .seat-delete-button svg {
+    width: 10px !important;
+    height: 10px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .seat-delete-button {
+    width: 16px !important;
+    height: 16px !important;
+    top: -2px !important;
+    right: -2px !important;
+  }
+
+  .seat-delete-button svg {
+    width: 8px !important;
+    height: 8px !important;
+  }
+}
+
+/* Fix for seat delete button (X button) - LARGER SIZE */
+.seat-delete-button {
+  position: absolute;
+  background: #dc2626;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+  color: white;
+  cursor: pointer;
+  /* Larger size for better visibility */
+  width: 20px !important;
+  height: 20px !important;
+  top: -4px !important;
+  right: -4px !important;
+}
+
+.seat-delete-button svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* Responsive sizes */
+@media (max-width: 640px) {
+  .seat-delete-button {
+    width: 18px !important;
+    height: 18px !important;
+    top: -3px !important;
+    right: -3px !important;
+  }
+
+  .seat-delete-button svg {
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .seat-delete-button {
+    width: 16px !important;
+    height: 16px !important;
+    top: -2px !important;
+    right: -2px !important;
+  }
+
+  .seat-delete-button svg {
+    width: 8px !important;
+    height: 8px !important;
+  }
+}
+
+/* Mobile responsive like booktickets - ONLY affects mobile, keeps PC/laptop unchanged */
+@media (max-width: 768px) {
+  /* Title responsive for mobile */
+  .font-bold.text-4xl.uppercase.text-center {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  /* Screen image responsive for mobile */
+  .relative.flex.justify-center img {
+    max-width: 80vw !important;
+    height: 20px !important;
+    margin-bottom: 6px !important;
+  }
+  
+  /* Screen text responsive for mobile */
+  .absolute.inset-0.flex.items-center.justify-center span {
+    font-size: 0.75rem !important;
+  }
+  
+  /* Container spacing for mobile */
+  .space-y-3 {
+    gap: 0.5rem !important;
+  }
+  
+  /* Row layout - keep original structure but adjust spacing */
+  .flex.items-center.justify-center {
+    padding: 0 0.5rem !important;
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  /* Row label smaller for mobile */
+  .flex-shrink-0 {
+    width: 24px !important;
+  }
+  
+  .flex-shrink-0 span {
+    font-size: 0.875rem !important;
+  }
+  
+  /* Seat container adjustments for mobile */
+  .flex-1.mx-4 {
+    margin: 0 0.5rem !important;
+    gap: 2px !important;
+  }
+  
+  /* Seat buttons responsive for mobile - size like booktickets */
+  .flex-1 button {
+    min-width: 26px !important;
+    max-width: 26px !important;
+    width: 26px !important;
+    min-height: 26px !important;
+    max-height: 26px !important;
+    height: 26px !important;
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    padding: 0 !important;
+    margin: 1px !important;
+    line-height: 1 !important;
+    border-radius: 3px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  
+  /* Couple seats larger like booktickets */
+  .relative[class*="w-[70px]"] button,
+  .relative[class*="w-[85px]"] button,
+  .relative[class*="w-[100px]"] button,
+  .relative[class*="w-[115px]"] button,
+  .relative[class*="w-[140px]"] button {
+    min-width: 55px !important;
+    max-width: 55px !important;
+    width: 55px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    height: 24px !important;
+  }
+  
+  /* Delete button smaller for mobile */
+  .seat-delete-button {
+    width: 12px !important;
+    height: 12px !important;
+    top: -2px !important;
+    right: -2px !important;
+    font-size: 0.5rem !important;
+  }
+  
+  /* Action buttons for mobile - make visible and properly sized */
+  .flex.gap-1 button,
+  .flex.gap-2 button {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 4px !important;
+  }
+  
+  /* Action buttons container - ensure visible */
+  .w-32, .w-36, .w-40 {
+    width: auto !important;
+    min-width: 80px !important;
+    display: flex !important;
+    gap: 0.25rem !important;
+    justify-content: flex-end !important;
+  }
+  
+  /* Container padding for mobile */
+  .max-w-\[1200px\] {
+    padding: 0 0.5rem !important;
+  }
+  
+  /* Overall margin adjustments */
+  .mt-10 {
+    margin-top: 1rem !important;
+  }
+  
+  .mb-12 {
+    margin-bottom: 1rem !important;
+  }
+  
+  /* Ensure action buttons are always visible */
+  .flex-shrink-0.justify-end {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  
+  /* Fix min-width constraints that might hide content */
+  .min-w-\[700px\],
+  .min-w-\[800px\],
+  .min-w-\[900px\],
+  .min-w-\[1000px\],
+  .min-w-\[1100px\] {
+    min-width: 100% !important;
+    overflow-x: auto !important;
+  }
+}

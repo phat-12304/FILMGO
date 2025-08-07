@@ -1,0 +1,228 @@
+<header class="bg-black fixed top-0 left-0 w-full z-50">
+  <div class="responsive-movie-container">
+    <!-- Container wrapper để căn giữa và giới hạn max-width -->
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-0 lg:px-12 xl:px-16 2xl:px-24">
+      <nav class="flex items-center justify-between py-4 px-2 md:px-0 relative">
+        <!-- Logo -->
+        <div class="flex-shrink-0 pr-[17px] md:pl-0 translate-x-0 md:translate-x-[32px] pl-4 md:pl-0">
+          <a [routerLink]="['/']" routerLinkActive="router-link-active"
+            class="w-[120px] h-[36px] flex items-center justify-start text-white rounded md:w-[160px] md:h-[40px] md:justify-center">
+            <img src="assets/img/lgo-ngang-chữ.png" alt="FilmGo Logo" class="w-full h-full object-contain">
+          </a>
+        </div>
+
+
+        <!-- Hamburger button for mobile and tablet -->
+        <button (click)="showMobileMenu = !showMobileMenu"
+          class="block lg:hidden text-white text-2xl focus:outline-none ml-42 md:ml-[36rem] hamburger-tablet">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Navigation Links - Desktop only -->
+        <div class="hidden lg:flex justify-between w-full max-w-[500px] translate-x-[20px]">
+          <a [routerLink]="['/MovieList']" routerLinkActive="router-link-active"
+            class="text-white font-lato-bold-20-nav hover:opacity-80 hover:text-[#f81c2e] transition-all duration-300 max-lg:text-lg whitespace-nowrap">Phim</a>
+          <a [routerLink]="['/showschedule']" routerLinkActive="router-link-active"
+            class="text-white font-lato-bold-20-nav hover:opacity-80 hover:text-[#f81c2e] transition-all duration-300 max-lg:text-lg whitespace-nowrap">Lịch
+            chiếu</a>
+          <a [routerLink]="['/promotion']" routerLinkActive="router-link-active"
+            class="text-white font-lato-bold-20-nav hover:opacity-80 hover:text-[#f81c2e] transition-all duration-300 max-lg:text-lg whitespace-nowrap">Khuyến
+            mãi</a>
+          <a [routerLink]="['/about']" routerLinkActive="router-link-active"
+            class="text-white font-lato-bold-20-nav hover:opacity-80 hover:text-[#f81c2e] transition-all duration-300 max-lg:text-lg whitespace-nowrap">Giới
+            thiệu</a>
+        </div>
+
+        <!-- Search and Login - Desktop only -->
+        <div class="flex items-center space-x-5 max-md:space-x-3 flex-shrink-0 translate-x-[-30px]">
+          <!-- Search Form - Desktop only -->
+          <form (ngSubmit)="onSearch()" class="relative max-sm:hidden hidden lg:block">
+            <input type="text" [(ngModel)]="searchQuery" name="searchQuery" placeholder="Tìm phim..."
+              (keypress)="onSearchKeyPress($event)"
+              class="w-[180px] max-lg:w-[150px] h-[42px] rounded-full pl-4 pr-10 text-black font-lato-medium-14 focus:outline-none bg-white" />
+            <button type="submit" class="absolute right-[14px] top-[8px] text-gray-600">
+              <i class="fas fa-search text-xl"></i>
+            </button>
+          </form>
+
+
+
+          <!-- Login Button / User Info - chỉ hiện trên desktop -->
+          <button *ngIf="!user.name"
+            class="bg-[#FF0033] hover:bg-[#e6002c] text-white transition-all duration-300 cursor-pointer ml-2 sm:ml-4 w-[120px] sm:w-[180px] h-[40px] sm:h-[45px] items-center justify-center bg-[#FF0033] text-white font-bold rounded-full hover:opacity-90 space-x-2 transition-all duration-300 text-sm sm:text-base hidden lg:flex"
+            [routerLink]="'/login'">
+            <i class="fas fa-user-circle text-xl sm:text-2xl"></i>
+            <span>Đăng nhập</span>
+          </button>
+
+
+
+          <!-- Nếu đã đăng nhập - chỉ hiện trên desktop -->
+          <div *ngIf="user.name" id="user-menu-container" class="relative ml-0 hidden lg:block">
+            <button (click)="toggleUserMenu($event)" class=" text-white transition-all duration-300 cursor-pointer user-menu-button flex items-center space-x-1 text-white focus:outline-none" [title]="user.name">
+              <img
+                *ngIf="user.image"
+                [src]="user.image"
+                class="user-avatar w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover "
+                [alt]="user.name"
+                onerror="this.src='assets/img/user_default.jpg'"
+                style="margin-right: 0.15rem;"
+              >
+              <i *ngIf="!user.image" class="fas fa-user-circle text-2xl sm:text-3xl border-2 border-white rounded-full mr-1"></i>
+              <i
+                class="fas icon-rotate ml-1"
+                [ngClass]="{'active': showUserMenu, 'fa-chevron-down': !showUserMenu, 'fa-chevron-up': showUserMenu}"
+                aria-hidden="true"
+                style="font-size: 1.1rem;"
+              ></i>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div *ngIf="showUserMenu" class="user-dropdown-menu absolute right-[-8px] mt-2 w-56 bg-black bg-opacity-90 rounded-lg shadow-lg z-50 animate-fade-in border border-gray-700">
+              <div class="user-info p-2 border-b border-gray-600">
+                <div class="flex items-center">
+                  <img *ngIf="user.image" [src]="user.image" class="w-10 h-10 rounded-full object-cover border-2 border-white"
+                    [alt]="user.name" onerror="this.src='assets/img/user_default.jpg'">
+                  <i *ngIf="!user.image" class="fas fa-user-circle text-3xl text-[#FF0033]"></i>
+                  <div class="ml-3">
+                    <div class="font-bold text-sm text-white">{{ user.name }}</div>
+                    <div class="text-[11px] text-gray-300">{{ user.email }}</div>
+                  </div>
+                </div>
+              </div>
+              <ul class="py-2">
+                <li class="menu-item">
+                  <a [routerLink]="['/profile']"
+                    class="flex items-center px-4 py-2 text-white hover:bg-[#f81c2e] transition duration-200">
+                    <i class="fas fa-user-circle mr-3 w-5 text-center"></i>
+                    <span>Hồ sơ & Tài khoản</span>
+                  </a>
+                </li>
+                <li class="menu-item">
+                  <a [routerLink]="['/history']"
+                    class="flex items-center px-4 py-2 text-white hover:bg-[#f81c2e] transition duration-200">
+                    <i class="fas fa-ticket-alt mr-3 w-5 text-center"></i>
+                    <span>Lịch sử giao dịch</span>
+                  </a>
+                </li>
+                <li *ngIf="isAdmin()" class="menu-item">
+                  <a [routerLink]="['/admin']"
+                    class="flex items-center px-4 py-2 text-white hover:bg-[#f81c2e] transition duration-200">
+                    <i class="fas fa-toolbox mr-3 w-5 text-center"></i>
+                    <span>Trang quản trị viên</span>
+                  </a>
+                </li>
+                <li class="border-t border-gray-700 menu-item">
+                  <button (click)="onLogout()"
+                    class=" text-white transition-all duration-300 cursor-pointer w-full flex items-center px-4 py-2 text-white hover:bg-[#f81c2e] transition duration-200">
+                    <i class="fas fa-sign-out-alt mr-3 w-5 text-center"></i>
+                    <span>Đăng xuất</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!-- Mobile menu (drawer from right) -->
+      <div *ngIf="showMobileMenu" class="fixed inset-0 z-50 lg:hidden">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black bg-opacity-50" (click)="showMobileMenu = false"></div>
+        <!-- Drawer -->
+        <div class="absolute top-0 right-0 h-full w-full bg-gradient-to-b from-gray-900 to-black shadow-2xl flex flex-col animate-fade-in mobile-menu-drawer">
+          <!-- Header with logo and close button -->
+          <div class="flex items-center justify-between p-6 border-b border-gray-700 mobile-menu-header">
+            <div class="flex items-center">
+              <img src="assets/img/lgo-ngang-chữ.png" alt="FilmGo Logo" class="h-8 w-auto">
+            </div>
+            <button (click)="showMobileMenu = false" class="text-white text-2xl focus:outline-none hover:text-red-500 transition-colors">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <!-- Search bar -->
+          <div class="p-4 border-b border-gray-700 mobile-search-section">
+            <form (ngSubmit)="onSearch()" class="relative">
+              <input type="text" [(ngModel)]="searchQuery" name="searchQueryMobile" placeholder="Tìm phim..."
+                (keypress)="onSearchKeyPress($event)"
+                class="w-full h-[45px] rounded-full pl-5 pr-12 text-black font-medium focus:outline-none bg-white shadow-lg mobile-search-input" />
+              <button type="submit" class="absolute right-3 top-2.5 text-gray-600 hover:text-red-500 transition-colors">
+                <i class="fas fa-search text-lg"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Navigation menu -->
+          <nav class="flex-1 p-4 mobile-nav-section">
+            <div class="space-y-2">
+              <a [routerLink]="['/MovieList']" routerLinkActive="router-link-active"
+                 (click)="closeMobileMenu()"
+                 class="mobile-menu-item flex items-center px-4 py-3 text-white text-lg font-semibold rounded-lg hover:bg-red-600 hover:text-white transition-all duration-200">
+                <i class="fas fa-film mr-3 text-red-500"></i>
+                <span>Phim</span>
+              </a>
+              <a [routerLink]="['/showschedule']" routerLinkActive="router-link-active"
+                 (click)="closeMobileMenu()"
+                 class="mobile-menu-item flex items-center px-4 py-3 text-white text-lg font-semibold rounded-lg hover:bg-red-600 hover:text-white transition-all duration-200">
+                <i class="fas fa-calendar-alt mr-3 text-red-500"></i>
+                <span>Lịch chiếu</span>
+              </a>
+              <a [routerLink]="['/promotion']" routerLinkActive="router-link-active"
+                 (click)="closeMobileMenu()"
+                 class="mobile-menu-item flex items-center px-4 py-3 text-white text-lg font-semibold rounded-lg hover:bg-red-600 hover:text-white transition-all duration-200">
+                <i class="fas fa-gift mr-3 text-red-500"></i>
+                <span>Khuyến mãi</span>
+              </a>
+              <a [routerLink]="['/about']" routerLinkActive="router-link-active"
+                 (click)="closeMobileMenu()"
+                 class="mobile-menu-item flex items-center px-4 py-3 text-white text-lg font-semibold rounded-lg hover:bg-red-600 hover:text-white transition-all duration-200">
+                <i class="fas fa-info-circle mr-3 text-red-500"></i>
+                <span>Giới thiệu</span>
+              </a>
+            </div>
+          </nav>
+
+          <!-- User section -->
+          <div class="p-4 border-t border-gray-700 mobile-user-section">
+            <div *ngIf="user.name" class="mb-4">
+              <div class="flex items-center px-4 py-3 bg-gray-800 rounded-lg mobile-user-info">
+                <img *ngIf="user.image" [src]="user.image" class="w-10 h-10 rounded-full object-cover border-2 border-red-500"
+                     [alt]="user.name" onerror="this.src='assets/img/user_default.jpg'">
+                <i *ngIf="!user.image" class="fas fa-user-circle text-3xl text-red-500"></i>
+                <div class="ml-3">
+                  <div class="font-bold text-white">{{ user.name }}</div>
+                  <div class="text-sm text-gray-400">{{ user.email }}</div>
+                </div>
+              </div>
+            </div>
+
+            <button *ngIf="user.name"
+              class="w-full py-3 text-lg font-bold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-all duration-300 flex items-center justify-center mobile-button"
+              (click)="onLogout()">
+              <i class="fas fa-sign-out-alt mr-2"></i>
+              <span>Đăng xuất</span>
+            </button>
+            <button *ngIf="!user.name"
+              class="w-full py-3 text-lg font-bold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-all duration-300 flex items-center justify-center mobile-button"
+              [routerLink]="'/login'"
+              (click)="closeMobileMenu()">
+              <i class="fas fa-user-circle mr-2"></i>
+              <span>Đăng nhập</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Logout Confirmation Dialog -->
+<app-delete-confirmation
+  [showPopup]="showLogoutConfirm"
+  [itemName]="user?.name || 'tài khoản'"
+  [isDeleting]="isLoggingOut"
+  title="XÁC NHẬN ĐĂNG XUẤT"
+  message="Bạn có chắc chắn muốn đăng xuất khỏi"
+  (confirm)="onLogoutConfirm()"
+  (cancel)="onLogoutCancel()">
+</app-delete-confirmation>

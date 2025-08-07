@@ -1,0 +1,116 @@
+/* Import theme variables */
+@import '../../../../styles/theme.css';
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.form-input {
+  background-color: #20212B;
+  border: 1px solid #3a3b4a;
+  color: white;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #FF0033;
+}
+
+.form-select {
+  background-color: #20212B;
+  border: 1px solid #3a3b4a;
+  color: white;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #FF0033;
+}
+
+.upload-area {
+  border: 2px dashed #3a3b4a;
+  transition: border-color 0.3s ease;
+}
+
+.upload-area:hover {
+  border-color: #FF0033;
+}
+
+/* Custom styling for Single Select */
+select:not([multiple]) {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  background-color: #24263A !important;
+  color: white !important;
+  border: 1px solid #6b7280 !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 1rem !important;
+  transition: all 0.2s;
+}
+
+select:not([multiple]):focus {
+  border-color: #FF0033 !important;
+  box-shadow: 0 0 0 1.5px #FF0033 !important;
+  outline: none !important;
+  background-color: #24263A !important;
+}
+
+/* CKEditor Light Theme Override */
+::ng-deep .ck-editor__editable {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+::ng-deep .ck-editor__editable p {
+  color: #000000 !important;
+}
+
+::ng-deep .ck-editor__editable * {
+  color: #000000 !important;
+}
+
+::ng-deep .ck-editor__main {
+  background-color: #ffffff !important;
+}
+
+::ng-deep .ck-content {
+  color: #000000 !important;
+}
+
+/* Ensure all text in CKEditor is black */
+::ng-deep .ck-editor__editable_inline {
+  color: #000000 !important;
+}
+
+::ng-deep .ck-editor__editable_inline p,
+::ng-deep .ck-editor__editable_inline h1,
+::ng-deep .ck-editor__editable_inline h2,
+::ng-deep .ck-editor__editable_inline h3,
+::ng-deep .ck-editor__editable_inline h4,
+::ng-deep .ck-editor__editable_inline h5,
+::ng-deep .ck-editor__editable_inline h6,
+::ng-deep .ck-editor__editable_inline span,
+::ng-deep .ck-editor__editable_inline div,
+::ng-deep .ck-editor__editable_inline li,
+::ng-deep .ck-editor__editable_inline strong,
+::ng-deep .ck-editor__editable_inline em,
+::ng-deep .ck-editor__editable_inline u {
+  color: #000000 !important;
+}

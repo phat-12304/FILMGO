@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FilmGo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Lato:wght@500;600;700;900&family=Montserrat:wght@700&display=swap"
+    rel="stylesheet" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+
+<body>
+  <header class="bg-black fixed top-0 left-0 w-full z-50">
+    <div class="responsive-movie-container">
+      <!-- Container wrapper để căn giữa và giới hạn max-width -->
+      <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24">
+        <nav class="flex items-center justify-between py-4">
+          <!-- Logo -->
+          <div class="flex-shrink-0 translate-x-[18px]">
+            <a [routerLink]="['/']" routerLinkActive="router-link-active"
+              class="w-[160px] h-[40px] flex items-center justify-center text-white font-bold rounded">
+              <img src="./lgo-ngang-chữ.png" alt="FilmGo Logo" class="w-full h-full object-contain">
+            </a>
+          </div>
+
+          <!-- Navigation Links - Căn giữa với khoảng cách hợp lý -->
+          <div class="flex justify-between w-full max-w-[500px] translate-x-[20px] max-md:hidden">
+            <a href="#"
+              class="text-white font-lato-bold-20-nav hover:opacity-80 hover:text-[#f81c2e] transition-all duration-300 max-lg:text-lg whitespace-nowrap">Phim</a>
+            <a href="#"
+              class="text-white font-lato-bold-20-nav hover:opacity-80 hover:text-[#f81c2e] transition-all duration-300 max-lg:text-lg whitespace-nowrap">Lịch
+              chiếu</a>
+            <a href="#"
+              class="text-white font-lato-bold-20-nav hover:opacity-80 hover:text-[#f81c2e] transition-all duration-300 max-lg:text-lg whitespace-nowrap">Khuyến
+              mãi</a>
+            <a href="#"
+              class="text-white font-lato-bold-20-nav hover:opacity-80 hover:text-[#f81c2e] transition-all duration-300 max-lg:text-lg whitespace-nowrap">Giới
+              thiệu</a>
+          </div>
+
+
+          <!-- Search and Login -->
+          <div class="flex items-center space-x-5 max-md:space-x-3 flex-shrink-0">
+            <!-- Search Form -->
+            <form (ngSubmit)="onSearch()" class="relative max-sm:hidden">
+              <input type="text" [(ngModel)]="searchQuery" name="searchQuery" placeholder="Tìm phim..."
+                (keypress)="onSearchKeyPress($event)"
+                class="w-[180px] max-lg:w-[150px] h-[42px] rounded-full pl-4 pr-10 text-black font-lato-medium-14 focus:outline-none bg-white" />
+              <button type="submit" class="absolute right-[14px] top-[8px] text-gray-600">
+                <i class="fas fa-search text-xl"></i>
+              </button>
+            </form>
+
+            <!-- Search Icon for Mobile -->
+            <button class="sm:hidden text-white text-xl">
+              <i class="fas fa-search text-xl leading-[1.65rem]"></i>
+            </button>
+
+            <!-- Login Button -->
+            <button
+              class="w-[180px] max-lg:w-[160px] max-md:w-[140px] max-sm:w-[120px] h-[45px] max-sm:h-[40px] flex items-center justify-center bg-[#f81c2e] text-white font-lato-bold-25-nav rounded-full hover:opacity-90 space-x-2">
+              <i class="fas fa-user-circle text-3xl max-sm:text-2xl -ml-2"></i>
+              <span class="text-lg max-lg:text-base max-sm:text-sm font-montserrat-bold-20" [routerLink]="'/login'">
+                Đăng nhập</span>
+            </button>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white text-xl ml-2">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Background -->
+  <div class="w-full max-w-[1440px] mx-auto h-[600px] relative flex justify-center items-center">
+    <img src="./conan-28-dai-dien-e1740715024411.jpeg" alt="Background" class="absolute h-full w-full object-contain" />
+    <!-- Overlay gradient đen mờ hai bên -->
+    <div class="pointer-events-none absolute inset-0 z-10">
+      <div class="w-full h-full"
+        style="background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.3) 35%, rgba(0,0,0,0.3) 65%, rgba(0,0,0,1) 100%);">
+      </div>
+    </div>
+    <!-- Button icon-play ở giữa background -->
+    <button
+      class="z-20 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-40 rounded-full p-6 flex items-center justify-center shadow-lg transition">
+      <img src="./icon-play-vid 1.png" alt="" class="w-12 h-12">
+    </button>
+    <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+  </div>
+
+  <!-- Nội dung - Aligned with header logo -->
+  <section class="relative text-white pb-16 pt-0 z-10">
+    <!-- Container wrapper giống header để căn chỉnh -->
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24">
+      <div class="flex flex-col md:flex-row gap-[80px] items-start">
+        <!-- Poster chồng lên background -->
+        <div class="relative -mt-[138px] ml-[18px]">
+          <img src="./bang-dan-quai-kien.png" alt="Poster" class="w-[384px] h-[551px] object-cover rounded shadow-lg" />
+
+        </div>
+
+        <!-- Thông tin phim -->
+        <div class="flex-1 mt-12">
+          <h1 class="font-anton-40 uppercase mb-8">CONAN MOVIE 28</h1>
+          <div class="flex flex-col text-gray-300 text-base space-y-8">
+            <p class="flex items-center gap-3">
+              <img src="./clock.png" alt="" class="">
+              <span class="text-white font-lato-medium-20 ">1 giờ 15 phút</span>
+            </p>
+            <p class="font-lato-medium-20">Quốc gia: <span class="text-white font-lato-medium-20 ml-2">Nhật Bản</span>
+            </p>
+
+            <div class="flex flex-wrap gap-3 py-2">
+              <span class="px-4 py-2 border-2 border-[#ff0033] rounded-full text-sm relative overflow-hidden group">
+                <span class="relative z-10 font-lato-medium-14">Hành động</span>
+                <span
+                  class="absolute inset-0 bg-[#ff0033] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+              </span>
+              <span class="px-4 py-2 border-2 border-[#ff0033] rounded-full text-sm relative overflow-hidden group">
+                <span class="relative z-10 font-lato-medium-14">Hoạt hình</span>
+                <span
+                  class="absolute inset-0 bg-[#ff0033] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+              </span>
+              <span class="px-4 py-2 border-2 border-[#ff0033] rounded-full text-sm relative overflow-hidden group">
+                <span class="relative z-10 font-lato-medium-14">Viễn tưởng</span>
+                <span
+                  class="absolute inset-0 bg-[#ff0033] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+              </span>
+            </div>
+
+            <p class="font-lato-medium-20">Đạo diễn: <span class="text-white font-lato-medium-20 ml-2">Takeharu
+                Sakurai</span></p>
+            <p class="font-lato-medium-20">Diễn viên: <span class="text-white font-lato-medium-20 ml-2">Wasabi Mizuta,
+                Megumi Ōhara, Yumi Kakazu</span></p>
+          </div>
+        </div>
+      </div>
+      <!-- Nội dung phim -->
+      <div class="ml-[18px] mt-20 max-w-[1440px]">
+        <h2 class="font-anton-40 uppercase mb-4 text-white">Nội dung phim</h2>
+        <p class="text-white text-base leading-relaxed text-justify mt-10">
+          <span class="font-lato-medium-20">Conan Movie 28: Hồi Ức Độc Nhãn</span> là bộ phim thứ 28 trong loạt phim
+          điện ảnh nổi tiếng Thám tử lừng danh Conan, đồng thời đánh dấu lần đầu tiên nhân vật Thanh tra Yamato Kansuke
+          giữ vai trò trung tâm trong một vụ án ly kỳ. Bối cảnh phim diễn ra tại vùng núi tuyết phủ tỉnh Nagano – nơi
+          một vụ lở tuyết bí ẩn xảy ra và để lại nhiều câu hỏi chưa có lời đáp. Tại đây, Yamato – một cảnh sát từng mất
+          một bên mắt trong một sự kiện đau thương – bất ngờ nhận được những manh mối từ quá khứ quay trở lại, kéo theo
+          ký ức mơ hồ về một âm mưu đã bị chôn vùi từ lâu.
+        </p>
+      </div>
+      <!-- Lịch chiếu -->
+      <div class="ml-[18px] mt-16 max-w-[1440px]">
+        <h2 class="font-anton-40 uppercase mb-8 text-center text-white">Lịch chiếu</h2>
+        <div class="flex justify-center gap-12 mt-10">
+          <div
+            class="schedule-box border-2 border-white rounded-lg w-[207px] h-[114px] flex items-center justify-center cursor-pointer transition-all duration-200"
+            data-index="0">
+            <div class="font-anton-25 text-xl text-center">14/12<br><span class="text-lg font-anton-25">Thứ 4</span>
+            </div>
+          </div>
+          <div
+            class="schedule-box border-2 border-white rounded-lg w-[207px] h-[114px] flex items-center justify-center cursor-pointer transition-all duration-200"
+            data-index="1">
+            <div class="font-anton-25 text-xl text-center">17/12<br><span class="text-lg font-anton-25">Thứ 7</span>
+            </div>
+          </div>
+          <div
+            class="schedule-box border-2 border-white rounded-lg w-[207px] h-[114px] flex items-center justify-center cursor-pointer transition-all duration-200"
+            data-index="2">
+            <div class="font-anton-25 text-xl text-center">20/12<br><span class="text-lg font-anton-25">Thứ 2</span>
+            </div>
+          </div>
+          <div
+            class="schedule-box border-2 border-white rounded-lg w-[207px] h-[114px] flex items-center justify-center cursor-pointer transition-all duration-200"
+            data-index="3">
+            <div class="font-anton-25 text-xl text-center">22/12<br><span class="text-lg font-anton-25">Thứ 4</span>
+            </div>
+          </div>
+          <div
+            class="schedule-box border-2 border-white rounded-lg w-[207px] h-[114px] flex items-center justify-center cursor-pointer transition-all duration-200"
+            data-index="4">
+            <div class="font-anton-25 text-xl text-center">24/12<br><span class="text-lg font-anton-25">Thứ 6</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chọn Suất Chiếu -->
+        <div class="mt-20 max-w-[1440px] mx-auto">
+          <h2 class="font-anton-40 uppercase text-center text-white mb-8">Chọn Suất Chiếu</h2>
+          <div class="border-2 border-white rounded-lg p-8 mt-10">
+            <div class="text-white mb-4 font-lato-medium-18">Thứ Tư, 14/12/2025</div>
+            <div class="text-white mb-6 font-lato-medium-18">Khung Giờ Chiếu</div>
+            <div class="grid grid-cols-5 gap-6">
+              <button
+                class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition hover:border-[#ff0033] hover:text-[#ff0033]">18:40</button>
+              <button
+                class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition hover:border-[#ff0033] hover:text-[#ff0033]">18:40</button>
+              <button
+                class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition hover:border-[#ff0033] hover:text-[#ff0033]">18:40</button>
+              <button
+                class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition hover:border-[#ff0033] hover:text-[#ff0033]">18:40</button>
+              <button
+                class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition hover:border-[#ff0033] hover:text-[#ff0033]">18:40</button>
+              <button
+                class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition hover:border-[#ff0033] hover:text-[#ff0033]">18:40</button>
+              <button
+                class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition hover:border-[#ff0033] hover:text-[#ff0033]">18:40</button>
+              <button
+                class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition hover:border-[#ff0033] hover:text-[#ff0033]">18:40</button>
+              <button
+                class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition hover:border-[#ff0033] hover:text-[#ff0033]">18:40</button>
+              <button
+                class="border-2 border-white rounded-md py-2 text-white text-lg w-full transition hover:border-[#ff0033] hover:text-[#ff0033]">18:40</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chọn Loại Vé -->
+        <div class="mt-20 max-w-[1440px] mx-auto">
+          <h2 class="font-anton-40 uppercase text-center text-white mb-8">Chọn loại vé</h2>
+          <div class="flex flex-wrap justify-between space-x-8 max-w-[1440px] mx-auto mt-10">
+            <!-- Box 1 -->
+            <div
+              class="border-2 border-white rounded-lg p-6 w-[382px] h-[171px] bg-[#181818] flex flex-col justify-between">
+              <div class="flex flex-col gap-1">
+                <span class="text-white text-lg font-bold">NGƯỜI LỚN</span>
+                <span class="text-[#ff0033] font-bold">ĐƠN</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-white text-lg font-bold">75,000 VNĐ</span>
+                <div class="flex items-center justify-between w-[127px] h-[39px] bg-[#94A3B8] rounded-xl px-4">
+                  <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2">-</button>
+                  <span class="text-2xl ">0</span>
+                  <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box 2 -->
+            <div
+              class="border-2 border-white rounded-lg p-6 w-[382px] h-[171px] bg-[#181818] flex flex-col justify-between">
+              <div class="flex flex-col gap-1">
+                <span class="text-white text-lg font-bold">HSSV-NGƯỜI CAO TUỔI</span>
+                <span class="text-[#ff0033] font-bold">ĐƠN</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-white text-lg font-bold">45,000 VNĐ</span>
+                <div class="flex items-center justify-between w-[127px] h-[39px] bg-[#94A3B8] rounded-xl px-4">
+                  <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2">-</button>
+                  <span class="text-2xl ">0</span>
+                  <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box 3 -->
+            <div
+              class="border-2 border-white rounded-lg p-6 w-[382px] h-[171px] bg-[#181818] flex flex-col justify-between">
+              <div class="flex flex-col gap-1">
+                <span class="text-white text-lg font-bold">NGƯỜI LỚN</span>
+                <span class="text-[#ff0033] font-bold">ĐÔI</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-white text-lg font-bold">155,000 VNĐ</span>
+                <div class="flex items-center justify-between w-[127px] h-[39px] bg-[#94A3B8] rounded-xl px-4">
+                  <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2">-</button>
+                  <span class="text-2xl">0</span>
+                  <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ghế -->
+          <div class="mt-20 max-w-[1440px] mx-auto relative">
+            <h2 class="font-anton-40 uppercase text-center text-white mb-8">Chọn Ghế</h2>
+            <div class="relative flex flex-col items-center">
+              <!-- Text Màn hình căn giữa trên ảnh -->
+              <span class="absolute top-[60px] left-1/2 -translate-x-1/2 text-white text-lg font-bold z-10">Màn
+                hình</span>
+              <img src="./img-screen.png" alt="" class="w-[1200px] h-[145px] mb-2">
+            </div>
+
+            <!-- Hàng A -->
+            <div class="grid grid-cols-12 gap-3 items-center mt-8">
+              <span class="text-white text-lg font-bold text-center">A</span>
+              <span></span>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">A01</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">A02</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">A03</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">A04</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">A05</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">A06</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">A07</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">A08</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">A09</button>
+              <span></span>
+            </div>
+            <!-- Hàng B (có khoảng cách phía trên) -->
+            <div class="grid grid-cols-12 gap-3 items-center mt-6">
+              <span class="text-white text-lg font-bold text-center">B</span>
+              <span></span>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">B01</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">B02</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">B03</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">B04</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">B05</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">B06</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">B07</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">B08</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">B09</button>
+              <span></span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center mt-6">
+              <span class="text-white text-lg font-bold text-center">C</span>
+              <span></span>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">C01</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">C02</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">C03</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">C04</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">C05</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">C06</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">C07</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">C08</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">C09</button>
+              <span></span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center mt-6">
+              <span class="text-white text-lg font-bold text-center">D</span>
+              <span></span>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">D01</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">D02</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">D03</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">D04</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">D05</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">D06</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">D07</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">D08</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">D09</button>
+              <span></span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center mt-6">
+              <span class="text-white text-lg font-bold text-center">E</span>
+              <span></span>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">E01</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">E02</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">E03</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">E04</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">E05</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">E06</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">E07</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">E08</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">E09</button>
+              <span></span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center mt-6">
+              <span class="text-white text-lg font-bold text-center">F</span>
+              <span></span>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">F01</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">F02</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">F03</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">F04</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">F05</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">F06</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">F07</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">F08</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">F09</button>
+              <span></span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center mt-6">
+              <span class="text-white text-lg font-bold text-center">G</span>
+              <span></span>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">G01</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">G02</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">G03</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">G04</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">G05</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">G06</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">G07</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">G08</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md h-10">G09</button>
+              <span></span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-center mt-6">
+              <span class="text-white text-lg font-bold text-center">H</span>
+              <span></span>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md  h-10">H01</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md  h-10">H02</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md  h-10">H03</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md  h-10">H04</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md  h-10">H05</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md  h-10">H06</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md  h-10">H07</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md  h-10">H08</button>
+              <button class="bg-white text-[#ff0033] font-bold rounded-md  h-10">H09</button>
+              <span></span>
+            </div>
+
+            <!-- Hàng ghế I -->
+            <div class="grid grid-cols-12 gap-3 items-center mt-6">
+              <span class="text-white text-lg font-bold text-center">I</span>
+              <button
+                class="bg-white text-[#ff0033] font-bold rounded-md h-10 col-span-2 flex items-center justify-center border-2 border-[#ff0033] hover:bg-[#ff0033] hover:text-white transition-colors">
+                I01
+              </button>
+              <button
+                class="bg-white text-[#ff0033] font-bold rounded-md h-10 col-span-2 flex items-center justify-center border-2 border-[#ff0033] hover:bg-[#ff0033] hover:text-white transition-colors">
+                I02
+              </button>
+              <button
+                class="bg-white text-[#ff0033] font-bold rounded-md h-10 col-span-2 flex items-center justify-center border-2 border-[#ff0033] hover:bg-[#ff0033] hover:text-white transition-colors">
+                I03
+              </button>
+              <button
+                class="bg-white text-[#ff0033] font-bold rounded-md h-10 col-span-2 flex items-center justify-center border-2 border-[#ff0033] hover:bg-[#ff0033] hover:text-white transition-colors">
+                I04
+              </button>
+              <button
+                class="bg-white text-[#ff0033] font-bold rounded-md h-10 col-span-2 flex items-center justify-center border-2 border-[#ff0033] hover:bg-[#ff0033] hover:text-white transition-colors">
+                I05
+              </button>
+            </div>
+
+            <!-- Legend - 12 Column Grid Layout -->
+            <div class="mt-8 grid grid-cols-12 gap-8 items-center">
+              <!-- Ghế Thường -->
+              <div class="col-span-3 flex items-center gap-4">
+                <button class="bg-white rounded-md h-8 w-20"></button>
+                <span class="text-white text-lg">Ghế Thường</span>
+              </div>
+              <!-- Ghế Đôi -->
+              <div class="col-span-3 flex items-center gap-4 justify-center">
+                <button class="bg-white rounded-md h-8 w-28 border-2 border-[#ff0033]"></button>
+                <span class="text-white text-lg">Ghế Đôi</span>
+              </div>
+
+              <!-- Ghế Chọn -->
+              <div class="col-span-3 flex items-center gap-4 justify-center">
+                <button class="bg-[#ff0033] rounded-md h-8 w-20"></button>
+                <span class="text-white text-lg">Ghế Chọn</span>
+              </div>
+              <!-- Ghế Đã Đặt -->
+              <div class="col-span-3 flex items-center gap-4 justify-end">
+                <button class="bg-gray-600 rounded-md h-8 w-20"></button>
+                <span class="text-white text-lg">Ghế Đã Đặt</span>
+              </div>
+            </div>
+
+            <div class="max-w-[1400px] mx-auto mt-12">
+              <h2 class="font-anton-40 uppercase text-center text-white mb-2 mt-16">Chọn Bắp Nước</h2>
+              <div class="text-center text-2xl text-[#ff0033] font-bold mb-10 mt-10">COMBO 2 NGĂN</div>
+              <div class="grid grid-cols-3 gap-x-16 gap-y-12">
+                <!-- Combo 1 -->
+                <div class="flex gap-6 items-start">
+                  <img src="./CNS035_COMBO_GAU.png" alt="Combo Gấu"
+                    class="w-32 h-[140px] object-contain rounded-xl bg-white" />
+                  <div class="flex-1 flex flex-col justify-between h-[140px]">
+                    <div>
+                      <div class="text-white font-bold text-lg">COMBO GẤU</div>
+                      <div class="text-white text-base leading-tight mb-2">1 Coke 32oz + 1 Bắp 2 Ngăn<br>64OZ Phô Mai +
+                        Caramel<br>119,000 VNĐ</div>
+                    </div>
+                    <div class="flex items-center justify-between w-[127px] h-[39px] bg-[#94A3B8] rounded-xl px-4">
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, -1)">-</button>
+                      <span class="text-2xl quantity">0</span>
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, 1)">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Combo 2 -->
+                <div class="flex gap-6 items-start">
+                  <img src="./CNS035_COMBO_GAU.png" alt="Combo Có Gấu"
+                    class="w-32 h-[140px] object-contain rounded-xl bg-white" />
+                  <div class="flex-1 flex flex-col justify-between h-[140px]">
+                    <div>
+                      <div class="text-white font-bold text-lg">COMBO CÓ GẤU</div>
+                      <div class="text-white text-base leading-tight mb-2">2 Coke 32oz + 1 Bắp 2 Ngăn<br>64OZ Phô Mai +
+                        Caramel<br>129,000 VNĐ</div>
+                    </div>
+                    <div class="flex items-center justify-between w-[127px] h-[39px] bg-[#94A3B8] rounded-xl px-4">
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, -1)">-</button>
+                      <span class="text-2xl quantity">0</span>
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, 1)">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Combo 3 -->
+                <div class="flex gap-6 items-start">
+                  <img src="./CNS035_COMBO_GAU.png" alt="Combo Nhà Gấu"
+                    class="w-32 h-[140px] object-contain rounded-xl bg-white" />
+                  <div class="flex-1 flex flex-col justify-between h-[140px]">
+                    <div>
+                      <div class="text-white font-bold text-lg">COMBO NHÀ GẤU</div>
+                      <div class="text-white text-base leading-tight mb-2">4 Coke 22oz + 2 Bắp 2 Ngăn<br>64OZ Phô Mai +
+                        Caramel<br>259,000 VNĐ</div>
+                    </div>
+                    <div class="flex items-center justify-between w-[127px] h-[39px] bg-[#94A3B8] rounded-xl px-4">
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, -1)">-</button>
+                      <span class="text-2xl quantity">0</span>
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, 1)">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Đồ uống 1 -->
+                <div class="flex gap-6 items-start">
+                  <img src="./coca.png" alt="Sprite 32oz" class="w-32 h-[140px] object-contain rounded-xl bg-white" />
+                  <div class="flex-1 flex flex-col justify-between h-[140px]">
+                    <div>
+                      <div class="text-white font-bold text-lg">Sprite 32oz</div>
+                      <div class="text-white text-base leading-tight mb-2">37,000 VNĐ</div>
+                    </div>
+                    <div class="flex items-center justify-between w-[127px] h-[39px] bg-[#94A3B8] rounded-xl px-4">
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, -1)">-</button>
+                      <span class="text-2xl quantity">0</span>
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, 1)">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Đồ uống 2 -->
+                <div class="flex gap-6 items-start">
+                  <img src="./coca.png" alt="Coke Zero 32oz"
+                    class="w-32 h-[140px] object-contain rounded-xl bg-white" />
+                  <div class="flex-1 flex flex-col justify-between h-[140px]">
+                    <div>
+                      <div class="text-white font-bold text-lg">Coke Zero 32oz</div>
+                      <div class="text-white text-base leading-tight mb-2">37,000 VNĐ</div>
+                    </div>
+                    <div class="flex items-center justify-between w-[127px] h-[39px] bg-[#94A3B8] rounded-xl px-4">
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, -1)">-</button>
+                      <span class="text-2xl quantity">0</span>
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, 1)">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Đồ uống 3 -->
+                <div class="flex gap-6 items-start">
+                  <img src="./coca.png" alt="Coke 32oz" class="w-32 h-[140px] object-contain rounded-xl bg-white" />
+                  <div class="flex-1 flex flex-col justify-between h-[140px]">
+                    <div>
+                      <div class="text-white font-bold text-lg">Coke 32oz</div>
+                      <div class="text-white text-base leading-tight mb-2">37,000 VNĐ</div>
+                    </div>
+                    <div class="flex items-center justify-between w-[127px] h-[39px] bg-[#94A3B8] rounded-xl px-4">
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, -1)">-</button>
+                      <span class="text-2xl quantity">0</span>
+                      <button class="text-xl font-bold focus:outline-none hover:bg-gray-400 rounded px-2"
+                        onclick="updateQuantity(this, 1)">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Đường line full width, cách ra với phần trên -->
+
+          <!-- Movie booking section -->
+          <div class="w-screen h-px bg-white my-8 relative left-1/2 -translate-x-1/2"></div>
+          <div class="max-w-7xl mx-auto flex items-center justify-between p-4">
+            <!-- Movie Info -->
+            <div class="flex flex-col">
+              <h1 class="text-white text-xl font-bold uppercase">CONAN MOVIE 28: HỘI ỨC ĐỘC NHÃN</h1>
+              <p class="text-white text-lg">FlimGo</p>
+            </div>
+            <!-- Booking Controls -->
+            <div class="flex items-center gap-6">
+              <!-- Timer -->
+              <div class="border-2 border-red-500 px-4 py-2 rounded">
+                <div class="text-white text-sm">Thời gian giữ vé:</div>
+                <div class="text-white text-xl font-bold text-center">05:00</div>
+              </div>
+              <!-- Temporary Status -->
+              <div class="text-white">
+                <div class="text-sm">Tạm tính</div>
+                <div class="text-xl font-bold">129,000VNĐ</div>
+              </div>
+              <!-- Book Button -->
+              <button
+                class="relative px-8 py-3 rounded text-lg uppercase font-bold overflow-hidden group border-2 border-[#ff0033] transition-all duration-300">
+                <span class="relative z-10 text-white transition-colors duration-300">
+                  ĐẶT VÉ
+                </span>
+                <span
+                  class="absolute inset-0 bg-[#ff0033] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+              </button>
+            </div>
+          </div>
+          <div class="w-screen h-px bg-white my-8 relative left-1/2 -translate-x-1/2"></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+</body>
+</div>
+<script>
+  // Hiệu ứng chọn box lịch chiếu
+  document.querySelectorAll('.schedule-box').forEach(box => {
+    box.addEventListener('click', function () {
+      document.querySelectorAll('.schedule-box').forEach(b => {
+        b.classList.remove('border-[#ff0033]');
+        b.classList.add('border-white');
+        b.querySelector('div').classList.remove('text-[#ff0033]');
+        b.querySelector('div').classList.add('text-white');
+      });
+      this.classList.remove('border-white');
+      this.classList.add('border-[#ff0033]');
+      this.querySelector('div').classList.remove('text-white');
+      this.querySelector('div').classList.add('text-[#ff0033]');
+    });
+  });
+  // Mặc định chọn box đầu tiên
+  const firstBox = document.querySelector('.schedule-box');
+  if (firstBox) firstBox.click();
+</script>
+
+</html>

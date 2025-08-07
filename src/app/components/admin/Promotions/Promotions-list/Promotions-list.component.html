@@ -1,0 +1,352 @@
+
+
+
+<!-- Popup chi tiết khuyến mãi - Modal overlay -->
+<div *ngIf="selectedPromotion" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm animate-fade-in" (click)="selectedPromotion = null">
+  <div class="bg-[#2E303E] rounded-2xl shadow-2xl max-w-4xl w-full mx-4 transform animate-scale-in" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="bg-[#FF0033] rounded-t-2xl p-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <div class="w-12 h-12 flex items-center justify-center mr-4">
+            <svg class="w-10 h-10 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5 2a2 2 0 00-2 2v14l3.5-2 3.5 2 3.5-2 3.5 2V4a2 2 0 00-2-2H5zm2.5 3a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm6.207.293a1 1 0 00-1.414 0l-6 6a1 1 0 101.414 1.414l6-6a1 1 0 000-1.414zM12.5 10a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" clip-rule="evenodd"></path>
+            </svg>
+          </div>
+          <h3 class="theme-text-primary text-xl font-bold tracking-wide">CHI TIẾT KHUYẾN MÃI</h3>
+        </div>
+        <button
+          (click)="selectedPromotion = null"
+          class="theme-text-primary hover:theme-text-primary transition-colors"
+        >
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Content -->
+    <div class="p-8 text-left">
+      <!-- Promotion Image Section -->
+      <div class="flex justify-center mb-6">
+        <div class="relative block w-60 h-40 rounded-lg overflow-hidden border-4 border-gray-200">
+          <img
+            [src]="selectedPromotion.image"
+            [alt]="selectedPromotion.name"
+            class="w-full h-full object-cover transition-transform hover:scale-105"
+            (error)="onImageError($event)"
+          >
+        </div>
+      </div>
+      <!-- Promotion Information -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Basic Info -->
+        <div class="space-y-4">
+          <div>
+            <label class="block theme-text-primary font-medium text-sm mb-1">Tên khuyến mãi:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedPromotion.name }}</p>
+          </div>
+          <div>
+            <label class="block theme-text-primary font-medium text-sm mb-1">Giá trị:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ formatValue(selectedPromotion) }}</p>
+          </div>
+          <div>
+            <label class="block theme-text-primary font-medium text-sm mb-1">Loại khuyến mãi:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedPromotion.type === 'percent' ? 'Giảm theo phần trăm' : 'Giảm theo số tiền' }}</p>
+          </div>
+        </div>
+        <!-- Additional Info -->
+        <div class="space-y-4">
+          <div *ngIf="selectedPromotion.start_date">
+            <label class="block theme-text-primary font-medium text-sm mb-1">Ngày bắt đầu:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedPromotion.start_date }}</p>
+          </div>
+          <div *ngIf="selectedPromotion.end_date">
+            <label class="block theme-text-primary font-medium text-sm mb-1">Ngày kết thúc:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedPromotion.end_date }}</p>
+          </div>
+          <div *ngIf="selectedPromotion.created_at">
+            <label class="block theme-text-primary font-medium text-sm mb-1">Ngày tạo:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedPromotion.created_at }}</p>
+          </div>
+        </div>
+      </div>
+      <!-- Content/Description -->
+      <div *ngIf="selectedPromotion.content" class="mt-6">
+        <label class="block theme-text-primary font-medium text-sm mb-1">Mô tả:</label>
+        <p class="theme-text-primary bg-[#383a4a] p-3 rounded theme-border">{{ selectedPromotion.content }}</p>
+      </div>
+      <!-- Buttons -->
+      <div class="flex justify-center mt-6">
+        <button
+          (click)="selectedPromotion = null"
+          class="flex items-center justify-center px-6 py-3 bg-[#FF0033] hover:bg-red-600 theme-text-primary font-medium rounded-lg transition-all duration-300 min-w-[120px]"
+        >
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+          </svg>
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notifications Container - Fixed position at top right -->
+<div class="fixed top-6 right-6 z-40 space-y-4 max-w-lg">
+  <!-- Error Message -->
+  <div
+    *ngIf="error"
+    class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-red-50 to-red-100 border-l-8 border-red-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+  >
+    <div class="flex-shrink-0">
+      <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center animate-pulse">
+        <svg class="w-7 h-7 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h3 class="text-red-800 font-bold text-2xl uppercase tracking-wide mb-2">
+        LỖI!
+      </h3>
+      <p class="text-red-700 text-base font-medium">{{ error }}</p>
+    </div>
+    <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-red-100 rounded-full transition-colors">
+      <svg class="w-6 h-6 text-red-500 hover:text-red-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Loading state -->
+<app-admin-loading-screen *ngIf="isLoading"></app-admin-loading-screen>
+
+<div *ngIf="hasError" class="flex justify-center items-center h-64">
+  <div class="text-red-500 text-center">
+    <i class="fas fa-exclamation-triangle text-2xl"></i>
+    <p class="mt-2">Có lỗi xảy ra!</p>
+    <button class="mt-4 bg-red-600 theme-text-primary px-4 py-2 rounded" (click)="retry()">
+      Thử lại
+    </button>
+  </div>
+</div>
+
+<!-- Content Area -->
+<div class="flex-1">
+  <!-- Add Promotion Button -->
+  <div class="mb-6 px-6">
+    <button [routerLink]="['/admin/promotions-add']" routerLinkActive="router-link-active" class="bg-[#FF0033] hover:bg-red-800 theme-text-primary px-10 py-3 rounded-lg font-bold text-lg transition-colors">
+      Thêm mới
+    </button>
+  </div>
+
+  <!-- Promotion Table - Desktop & Tablet View -->
+  <div class="table-view">
+    <div class="bg-[#20212B] rounded-lg overflow-hidden table-container">
+      <table class="w-full">
+        <thead class="bg-[#24263A]">
+          <tr>
+            <th class="px-6 py-4 text-left"></th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">STT</th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">Hình</th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">Tên khuyến mãi</th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">Giá trị</th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">Mô tả</th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-700">
+          <tr *ngFor="let promotion of promotions;index as i" class="hover:bg-[#24263A] transition-colors">
+            <td class="px-6 py-4"></td>
+            <td class="px-4 py-4 theme-text-primary">{{getItemIndex(i)}}</td>
+            <td class="px-4 py-4">
+              <a
+                [href]="promotion.image"
+                data-fancybox="promotion-images"
+                class="block relative w-20 h-13 overflow-hidden rounded object-cover hover:opacity-90 transition-opacity"
+              >
+                <img
+                  [src]="promotion.image"
+                  [alt]="promotion.name"
+                  class="w-20 h-13 rounded object-cover transition-transform hover:scale-105"
+                  (error)="onImageError($event)"
+                >
+                <div class="absolute inset-0  bg-opacity-0 hover:bg-opacity-20 transition-opacity flex items-center justify-center">
+                  <svg class="w-8 h-8 theme-text-primary opacity-0 hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                  </svg>
+                </div>
+              </a>
+            </td>
+            <td class="px-4 py-4 theme-text-primary">{{promotion.name}}</td>
+            <td class="px-4 py-4">
+              <span class="px-3 py-1 bg-green-600 bg-opacity-20 text-green-400 rounded-full text-sm font-medium border border-green-600">
+                {{formatValue(promotion)}}
+              </span>
+            </td>
+            <td class="px-4 py-4 theme-text-primary max-w-xs truncate" [title]="promotion.content">{{promotion.content}}</td>
+            <td class="px-4 py-4">
+              <div class="flex space-x-4">
+                <button [routerLink]="['/admin/promotions-edit', promotion.id]" routerLinkActive="router-link-active" class="bg-blue-900 border-2 border-blue-600 hover:bg-blue-600 theme-text-primary p-2 rounded transition-colors">
+                  <i class="fas fa-edit shadow-5"></i>
+                </button>
+                <button
+                  *ngIf="promotion.id != null"
+                  (click)="viewPromotionDetail(promotion.id!)"
+                  class="bg-yellow-600 border-2 border-yellow-500 hover:bg-yellow-500 theme-text-primary p-2 rounded transition-colors"
+                  title="Xem chi tiết khuyến mãi"
+                >
+                  <i class="fas fa-eye shadow-5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Promotion Cards - Mobile View -->
+  <div class="card-view relative">
+    <div *ngFor="let promotion of promotions; index as i" class="promotion-card animate-fade-in">
+      <div class="promotion-card-image">
+        <a [href]="promotion.image" data-fancybox="promotion-images-mobile">
+          <img [src]="promotion.image" [alt]="promotion.name" (error)="onImageError($event)">
+          <div class="promotion-card-overlay">
+            <svg class="w-8 h-8 theme-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+            </svg>
+          </div>
+        </a>
+      </div>
+      <div class="promotion-card-content">
+        <div class="flex justify-between items-center mb-2">
+          <span class="theme-text-primary text-xs font-medium bg-gray-700 rounded-full px-2 py-1">
+            #{{getItemIndex(i)}}
+          </span>
+          <span class="px-3 py-1 bg-green-600 bg-opacity-20 text-green-400 rounded-full text-xs font-medium border border-green-600 promotion-card-value">
+            {{formatValue(promotion)}}
+          </span>
+        </div>
+        <h3 class="promotion-card-title theme-text-primary">{{promotion.name}}</h3>
+        <p class="theme-text-secondary text-sm mt-2 mb-3">{{promotion.content}}</p>
+        <div class="promotion-card-actions">
+          <button
+            [routerLink]="['/admin/promotions-edit', promotion.id]"
+            routerLinkActive="router-link-active"
+            class="bg-blue-900 border-2 border-blue-600 hover:bg-blue-600 theme-text-primary py-2 px-3 rounded transition-colors mr-2 flex items-center justify-center"
+          >
+            <i class="fas fa-edit mr-2"></i>
+            Sửa
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll To Bottom Button - Only visible on tablet and mobile -->
+    <button
+      *ngIf="showScrollButton"
+      (click)="scrollToBottom()"
+      class="fixed bottom-6 right-6 bg-[#FF0033] hover:bg-red-700 theme-text-primary rounded-full p-3 shadow-lg transition-all duration-300 z-30 animate-bounce"
+      aria-label="Cuộn xuống cuối trang"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Thông tin hiển thị khuyến mãi và Pagination -->
+  <div *ngIf="!isLoading && promotions.length > 0" class="mt-8 px-6">
+    <!-- Thông tin hiển thị -->
+    <div class="text-center theme-text-secondary text-sm mb-6">
+      {{ getDisplayInfo() }}
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="flex flex-wrap justify-center items-center gap-2">
+      <!-- First Page Button -->
+      <button
+        *ngIf="currentPage > 1"
+        (click)="goToFirstPage()"
+        [disabled]="isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang đầu"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Previous Page Button -->
+      <button
+        (click)="goToPreviousPage()"
+        [disabled]="currentPage <= 1 || isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang trước"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Start Ellipsis -->
+      <span *ngIf="shouldShowStartEllipsis()" class="px-2.5 py-2 theme-text-secondary">...</span>
+
+      <!-- Page Numbers -->
+      <button
+        *ngFor="let page of getPageNumbers()"
+        (click)="goToPage(page)"
+        [disabled]="isLoadingPagination"
+        [class.bg-[#FF0033]]="page === currentPage"
+        [class.bg-[#24263A]]="page !== currentPage"
+        class="px-2.5 py-2 hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors min-w-[36px] flex items-center justify-center"
+      >
+        <span *ngIf="page !== currentPage || !isLoadingPagination">{{ page }}</span>
+        <div *ngIf="page === currentPage && isLoadingPagination" class="w-4 h-4">
+          <svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </div>
+      </button>
+
+      <!-- End Ellipsis -->
+      <span *ngIf="shouldShowEndEllipsis()" class="px-2.5 py-2 theme-text-secondary">...</span>
+
+      <!-- Next Page Button -->
+      <button
+        (click)="goToNextPage()"
+        [disabled]="currentPage >= totalPages || isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang tiếp"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+
+      <!-- Last Page Button -->
+      <button
+        *ngIf="currentPage < totalPages"
+        (click)="goToLastPage()"
+        [disabled]="isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang cuối"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Pagination Summary -->
+    <div class="lg:hidden mt-4 text-center">
+      <span class="theme-text-secondary text-sm">
+        Trang {{ currentPage }} / {{ totalPages }}
+      </span>
+    </div>
+  </div>
+</div>

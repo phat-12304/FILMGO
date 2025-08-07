@@ -1,0 +1,122 @@
+<!-- Popup xác nhận xóa -->
+<div *ngIf="showConfirmPopup" class="fixed inset-0 z-50 flex items-center justify-center  bg-opacity-60 backdrop-blur-sm animate-fade-in" (click)="cancelDelete()">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 transform animate-scale-in" (click)="$event.stopPropagation()">
+    <div class="bg-[#FF0033] rounded-t-2xl p-3">
+      <h3 class="theme-text-primary text-lg font-bold tracking-wide">THÔNG BÁO</h3>
+    </div>
+    <div class="p-6 text-left">
+      <p class="text-gray-800 text-base mb-6">
+        Bạn có chắc muốn xóa đơn hàng <span class="font-bold text-red-600">#{{orderToDelete?.ticket_id}}</span> không?
+      </p>
+      <div class="flex justify-center space-x-4 confirm-buttons">
+        <button (click)="confirmDelete()" [disabled]="isDeleting" class="slide-hover-green bg-white border-2 border-green-500 text-green-500 hover:theme-text-primary px-6 py-3 rounded-lg">
+          <span *ngIf="!isDeleting">Đồng ý</span>
+          <span *ngIf="isDeleting">Đang xóa...</span>
+        </button>
+        <button (click)="cancelDelete()" class="bg-[#FF0033] hover:bg-red-600 theme-text-primary px-6 py-3 rounded-lg">Hủy bỏ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Thông báo -->
+<div class="fixed top-6 right-6 z-40 space-y-4 max-w-lg">
+  <div *ngIf="deleteSuccess" class="bg-green-100 border-l-8 border-green-500 p-4 rounded shadow animate-slide-in-right">
+    <p class="text-green-700 font-bold">XÓA THÀNH CÔNG</p>
+    <p>{{ deleteSuccess }}</p>
+  </div>
+  <div *ngIf="error" class="bg-red-100 border-l-8 border-red-500 p-4 rounded shadow animate-slide-in-right">
+    <p class="text-red-700 font-bold">LỖI</p>
+    <p>{{ error }}</p>
+  </div>
+</div>
+
+<!-- Loading / Error -->
+<div *ngIf="isLoading" class="text-center py-10 theme-text-primary">Đang tải đơn hàng...</div>
+<div *ngIf="hasError" class="text-center text-red-500">Lỗi khi tải dữ liệu!</div>
+
+<!-- Bảng đơn hàng -->
+<div class="table-view px-4">
+  <div class="table-container">
+    <table class="w-full">
+      <thead class="bg-[#24263A]">
+        <tr>
+          <th class="px-4 py-5 text-center theme-text-primary">STT</th>
+          <th class="px-4 py-5 text-left theme-text-primary">Họ và tên</th>
+          <th class="px-4 py-5 text-left theme-text-primary">Email</th>
+          <th class="px-4 py-5 text-left theme-text-primary">SĐT</th>
+          <th class="px-4 py-3 text-center theme-text-primary">Thao tác</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-gray-700">
+        <ng-container *ngFor="let order of orders; index as i">
+          <!-- Hàng chính -->
+          <tr class="hover:bg-[#2c2e3e] theme-text-primary">
+            <td class="px-4 py-5 text-center">{{ i + 1 }}</td>
+            <td class="px-4 py-5 text-left align-middle">{{ order.user?.name }}</td>
+            <td class="px-4 py-5 text-left align-middle">{{ order.user?.email }}</td>
+            <td class="px-4 py-5 text-left align-middle">{{ order.user?.phone }}</td>
+            <td class="px-4 py-5 text-center">
+              <div class="inline-flex items-center gap-2">
+                <button (click)="openDetailPopup(order)" class="bg-blue-700 hover:bg-blue-800 theme-text-primary px-3 py-1 rounded text-sm flex items-center gap-1">
+                  <i class="fas fa-eye"></i>
+                  <span>Chi tiết</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+
+
+        </ng-container>
+      </tbody>
+    </table>
+
+<div class="mt-6 text-center">
+  <div class="inline-flex items-center gap-2 mx-auto">
+    <button class="p-2 theme-text-secondary hover:theme-text-primary hover:bg-[#24263A] rounded transition-colors">
+      <i class="fas fa-chevron-left"></i>
+  </button>
+  <button class="px-3 py-2 bg-[#FF0033] theme-text-primary rounded font-medium">1</button>
+  <button class="px-3 py-2 theme-text-secondary hover:theme-text-primary hover:bg-[#24263A] rounded transition-colors">2</button>
+  <button class="px-3 py-2 theme-text-secondary hover:theme-text-primary hover:bg-[#24263A] rounded transition-colors">3</button>
+  <span class="px-3 py-2 theme-text-secondary">...</span>
+  <button class="p-2 theme-text-secondary hover:theme-text-primary hover:bg-[#24263A] rounded transition-colors">
+      <i class="fas fa-chevron-right"></i>
+  </button>
+  </div>
+</div>
+
+<!-- Popup chi tiết đơn hàng -->
+<div *ngIf="showDetailPopup" class="fixed inset-0 z-50 flex items-center justify-center  bg-opacity-60 backdrop-blur-sm" (click)="closeDetailPopup()">
+  <div class="bg-white rounded-lg w-full max-w-md mx-4" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="bg-[#FF0033] theme-text-primary px-5 py-4 rounded-t-lg flex items-center gap-2">
+
+      <h2 class="text-lg font-bold">CHI TIẾT ĐƠN HÀNG</h2>
+    </div>
+
+    <!-- Nội dung -->
+    <div class="px-6 py-5 text-gray-800 text-base space-y-2">
+      <p><strong>Mã đơn:</strong> {{ selectedOrder?.ticket_id }}</p>
+      <p><strong>Tên khách:</strong> {{ selectedOrder?.user?.name }}</p>
+      <p><strong>Email:</strong> {{ selectedOrder?.user?.email }}</p>
+      <p><strong>SĐT:</strong> {{ selectedOrder?.user?.phone }}</p>
+      <p><strong>Tổng tiền:</strong> {{ selectedOrder?.total | currency:'VND' }}</p>
+      <p><strong>Thanh toán:</strong> {{ selectedOrder?.is_paid ? 'Đã thanh toán' : 'Chưa thanh toán' }}</p>
+      <p><strong>Trạng thái sử dụng:</strong> {{ selectedOrder?.is_used ? 'Đã sử dụng' : 'Chưa sử dụng' }}</p>
+      <p><strong>Điểm:</strong> {{ selectedOrder?.point }}</p>
+      <p><strong>Thời gian:</strong> {{ selectedOrder?.datetime | date:'dd/MM/yyyy, HH:mm' }}</p>
+    </div>
+
+    <!-- Nút -->
+    <div class="px-6 py-4 flex justify-center gap-4">
+      <button (click)="closeDetailPopup()" class="bg-[#FF0033] theme-text-primary px-5 py-2 rounded-lg font-medium hover:bg-red-600 transition">
+        x Đóng
+      </button>
+    </div>
+  </div>
+</div>
+
+

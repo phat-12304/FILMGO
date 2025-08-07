@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán vé</title>
+  <style>
+   
+
+    /* 2. WRAPPER CHUNG */
+    .wrapper {
+      max-width: 950px;
+      margin: 50px auto;
+      display: flex;
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    /* 3. PANEL TRÁI */
+    .panel-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .voucher-box,
+    .payment-box {
+      background: rgba(30,27,41,0.85);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 24px;
+      color: #fff;
+    }
+
+    .voucher-box h3,
+    .payment-box h3 {
+      text-align: center;
+      margin: 0 0 16px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .voucher-box .input-group {
+      display: flex;
+      gap: 8px;
+    }
+    .voucher-box .input-group input {
+      flex: 1;
+      padding: 10px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 4px;
+      color: #fff;
+    }
+    .voucher-box .input-group button {
+      padding: 0 16px;
+      background: #e50914;
+      border: none;
+      border-radius: 4px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .voucher-box .note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: #e50914;
+    }
+
+    .voucher-box .dropdown {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .voucher-box .dropdown svg { fill: #fff; }
+
+    .payment-box .methods {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+    .payment-box .methods label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .payment-box .methods input { accent-color: #e50914; }
+    .payment-box .methods img { height: 40px; }
+
+    /* 4. PANEL PHẢI */
+    .panel-right {
+      width: 380px;
+      background: #fff;
+      border: 2px solid #008cff;
+      border-radius: 8px;
+      padding: 24px;
+      box-sizing: border-box;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Mức độ giữ ghế */
+    .hold-time {
+      font-size: 14px;
+      color: #e50914;
+    }
+
+    /* Container cho poster và text info bên phải */
+    .poster-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .poster-info .poster {
+      width: 150px;
+      border-radius: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .poster-info .text-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      margin-top: 60px;
+     
+    }
+    .text-block .title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+    .text-block .sub-seat {
+      font-size: 14px;
+    }
+
+    .info {
+      font-size: 13px;
+      color: #555;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .prices .item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      margin: 8px 0;
+    }
+    .prices .total {
+      font-weight: bold;
+      border-top: 1px solid #ddd;
+      padding-top: 8px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .actions button {
+      flex: 1;
+      padding: 10px 0;
+      font-size: 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      background: #fff;
+      transition: background 0.2s;
+    }
+    .actions .back:hover { background: #f5f5f5; }
+    .actions .pay {
+      border-color: #e50914;
+      color: #e50914;
+      font-weight: bold;
+    }
+    .actions .pay:hover { background: #ffe5e5; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="panel-left">
+      <div class="voucher-box">
+        <h3>KHUYẾN MÃI</h3>
+        <div class="input-group">
+          <input type="text" placeholder="Mã khuyến mãi">
+          <button type="button">ÁP DỤNG</button>
+        </div>
+        <p class="note">Lưu ý: có thể áp dụng nhiều vouchers vào 1 lần thanh toán</p>
+        <div class="dropdown">
+          <span>Voucher của bạn</span>
+          <svg width="12" height="8" viewBox="0 0 12 8"><path d="M6 8L0 0h12L6 8z"/></svg>
+        </div>
+      </div>
+      <div class="payment-box">
+        <h3>PHƯƠNG THỨC THANH TOÁN</h3>
+        <div class="methods">
+          <label><input type="radio" name="pay"><img src="https://seeklogo.com/images/M/momo-logo-ED8A3A0DF2-seeklogo.com.png" alt="MoMo"></label>
+          <label><input type="radio" name="pay"><img src="https://vinadesign.vn/uploads/images/2023/05/vnpay-logo-vinadesign-25-12-57-55.jpg" alt="VNPay"></label>
+        </div>
+      </div>
+    </div>
+    <div class="panel-right">
+      
+      <div class="poster-info">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.TvJTf3vI3JrSoq0_3GHzvAHaLE?rs=1&pid=ImgDetMain" alt="Quantumania" class="poster">
+        <div class="text-block"><div class="hold-time">Thời gian giữ ghế: <strong>5:00</strong></div>
+          <h2 class="title">QUANTUMANIA</h2>
+          <div class="sub-seat">3D Phụ đề – <span class="seat">B22</span></div>
+        </div>
+      </div>
+      <div class="info">Film Go Quận 1 – RAP 2<br>Suất: 00:01 – Thứ Bảy, 22/07/2025</div>
+      <div class="prices">
+        <div class="item"><span>1x Người Lớn – Member</span><span>85.000VND</span></div>
+        <div class="item"><span>Ghế: B22</span></div>
+        <div class="item total"><span>Tổng cộng</span><span>85.000VND</span></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="back">⟵ QUAY LẠI</button>
+        <button type="button" class="pay">THANH TOÁN</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

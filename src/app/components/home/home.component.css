@@ -1,0 +1,915 @@
+
+/* ===== ENHANCED HERO SLIDER - ULTRA SMOOTH TRANSITIONS ===== */
+
+/* Hero Slider Container - Optimized for performance */
+.hero-slider-wrapper {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background: #000; /* Fallback background */
+}
+
+.hero-slider {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ===== SLICK SLIDER - ENHANCED PERFORMANCE ===== */
+.hero-slick-slider {
+  width: 100%;
+  height: 100%;
+  will-change: transform; /* Optimize for animations */
+}
+
+.hero-slide-item {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  outline: none;
+  overflow: hidden; /* Prevent content overflow during transitions */
+}
+
+.hero-slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: translateZ(0); /* Force GPU acceleration */
+  backface-visibility: hidden; /* Prevent flickering */
+  transition: transform 2s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Subtle zoom effect */
+}
+
+/* Subtle zoom effect on active slide */
+.slick-active .hero-slide-item img {
+  transform: translateZ(0) scale(1.02);
+}
+
+/* ===== ENHANCED OVERLAY WITH SMOOTH GRADIENT ===== */
+.hero-slide-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.7) 25%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.3) 75%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.8s ease-out;
+}
+
+/* ===== ULTRA SMOOTH CONTENT ANIMATIONS - ALIGNED WITH SECTIONS ===== */
+/* ===== ENHANCED HERO SLIDER - ULTRA SMOOTH TRANSITIONS ===== */
+
+/* Hero Slider Container - Optimized for performance */
+.hero-slider-wrapper {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background: #000; /* Fallback background */
+}
+
+.hero-slider {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ===== SLICK SLIDER - ENHANCED PERFORMANCE ===== */
+.hero-slick-slider {
+  width: 100%;
+  height: 100%;
+  will-change: transform; /* Optimize for animations */
+}
+
+.hero-slide-item {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  outline: none;
+  overflow: hidden; /* Prevent content overflow during transitions */
+}
+
+.hero-slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: translateZ(0); /* Force GPU acceleration */
+  backface-visibility: hidden; /* Prevent flickering */
+  transition: transform 2s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Subtle zoom effect */
+}
+
+/* Subtle zoom effect on active slide */
+.slick-active .hero-slide-item img {
+  transform: translateZ(0) scale(1.02);
+}
+
+/* ===== ENHANCED OVERLAY WITH SMOOTH GRADIENT ===== */
+.hero-slide-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.7) 25%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.3) 75%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.8s ease-out;
+}
+
+/* ===== ULTRA SMOOTH CONTENT ANIMATIONS - ALIGNED WITH SECTIONS ===== */
+.hero-slide-content {
+  position: absolute;
+  top: 50%;
+  left: 60px; /* Dịch chuyển sang phải 18px */
+  right: 0;
+  transform: translateY(-50%) translateZ(0); /* GPU acceleration */
+  z-index: 2;
+  color: white;
+
+  /* Use same container system as movie sections */
+  width: calc(100% - 60px); /* Điều chỉnh width để bù trừ việc dịch chuyển */
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 1rem; /* px-4 */
+  padding-right: 1rem; /* px-4 */
+
+  display: flex;
+  align-items: center;
+
+  /* Enhanced transition properties */
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hero-slide-content > div {
+  max-width: 550px;
+  width: 100%;
+}
+
+/* ===== ENHANCED CONTENT VISIBILITY WITH STAGGERED ANIMATIONS ===== */
+.slick-slide:not(.slick-active) .hero-slide-content {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) translateX(-100px) translateZ(0);
+}
+
+.slick-slide.slick-active .hero-slide-content {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0) translateZ(0);
+  transition-delay: 0.3s; /* Delay for smoother entrance */
+}
+
+/* ===== INDIVIDUAL ELEMENT ANIMATIONS ===== */
+.hero-slide-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+
+  opacity: 0;
+  transform: translateX(-80px) translateZ(0);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, opacity;
+}
+
+.hero-slide-genre {
+  font-size: 1.2rem;
+  color: #ff6b35;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+
+  opacity: 0;
+  transform: translateX(-80px) translateZ(0);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, opacity;
+}
+
+.hero-slide-description {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  color: #e0e0e0;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9);
+
+  opacity: 0;
+  transform: translateX(-80px) translateZ(0);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, opacity;
+}
+
+.hero-slide-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  opacity: 0;
+  transform: translateX(-80px) translateZ(0);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform, opacity;
+}
+
+/* ===== SMOOTH STAGGERED ENTRANCE ANIMATIONS ===== */
+.slick-active .hero-slide-title {
+  opacity: 1;
+  transform: translateX(0) translateZ(0);
+  transition-delay: 0.5s;
+}
+
+.slick-active .hero-slide-genre {
+  opacity: 1;
+  transform: translateX(0) translateZ(0);
+  transition-delay: 0.7s;
+}
+
+.slick-active .hero-slide-description {
+  opacity: 1;
+  transform: translateX(0) translateZ(0);
+  transition-delay: 0.9s;
+}
+
+.slick-active .hero-slide-buttons {
+  opacity: 1;
+  transform: translateX(0) translateZ(0);
+  transition-delay: 1.1s;
+}
+
+/* ===== ENHANCED BUTTON STYLES ===== */
+.hero-ticket-btn {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #ff0033, #ff0033);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 6px 20px rgba(255, 0, 51, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.hero-ticket-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.hero-ticket-btn:hover::before {
+  left: 100%;
+}
+
+.hero-ticket-btn:hover {
+  transform: translateY(-3px) translateZ(0);
+  box-shadow: 0 8px 25px rgba(255, 0, 51, 0.6);
+  background: linear-gradient(135deg, #ff0033, #ff0033);
+}
+
+/* ===== ENHANCED DOTS WITH SMOOTH ANIMATIONS ===== */
+.hero-dots-container {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(0);
+  z-index: 15;
+  display: flex;
+  gap: 16px;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+}
+
+.hero-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  will-change: transform, background-color;
+}
+
+.hero-dot:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(1.1) translateZ(0);
+}
+
+.hero-dot.active {
+  background: #ff0033;
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.3) translateZ(0);
+  box-shadow: 0 0 15px rgba(255, 0, 51, 0.6);
+}
+
+.hero-dot.clicked {
+  transform: scale(0.9) translateZ(0);
+}
+
+/* Enhanced shimmer effect */
+.hero-dot.active::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -100%;
+  width: 100%;
+  height: calc(100% + 4px);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: smoothShimmer 4s infinite;
+}
+
+.hero-dot.paused::before {
+  animation-play-state: paused;
+}
+
+/* ===== SLICK SLIDER OVERRIDES - PERFORMANCE OPTIMIZED ===== */
+.hero-slick-slider .slick-list {
+  height: 100vh;
+  overflow: hidden;
+  transform: translateZ(0); /* GPU acceleration */
+}
+
+.hero-slick-slider .slick-track {
+  height: 100vh;
+  display: flex;
+  align-items: stretch;
+  transform: translateZ(0); /* GPU acceleration */
+}
+
+.hero-slick-slider .slick-slide {
+  height: 100vh;
+  outline: none;
+  /* Enhanced transition for fade effect */
+  transition: opacity 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity;
+  transform: translateZ(0);
+}
+
+.hero-slick-slider .slick-slide > div {
+  height: 100%;
+}
+
+/* Hide default slick elements */
+.hero-slick-slider .slick-dots,
+.hero-slick-slider .slick-prev,
+.hero-slick-slider .slick-next {
+  display: none !important;
+}
+
+/* ===== ENHANCED ANIMATIONS ===== */
+@keyframes smoothShimmer {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes smoothPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 0, 51, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(255, 0, 51, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 0, 51, 0);
+  }
+}
+
+.hero-dot.active {
+  animation: smoothPulse 4s infinite;
+}
+
+/* ===== PAUSE STATE ANIMATIONS ===== */
+.hero-slide-content.paused {
+  animation-play-state: paused;
+}
+
+.hero-slide-content.paused * {
+  animation-play-state: paused;
+}
+
+/* ===== TRANSITION STATE CLASSES ===== */
+.hero-slide-item.transitioning-out {
+  z-index: 1;
+}
+
+.hero-slide-item.transitioning-in {
+  z-index: 2;
+}
+
+/* ===== RESPONSIVE DESIGN - ALIGNED WITH SECTIONS ===== */
+/* Small screens (sm) */
+@media (min-width: 640px) {
+  .hero-slide-content {
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem; /* px-6 */
+  }
+}
+
+/* Medium screens (md) */
+@media (min-width: 768px) {
+  .hero-slide-content {
+    padding-left: 2rem; /* px-8 */
+    padding-right: 2rem; /* px-8 */
+  }
+
+  .hero-slide-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-slide-genre {
+    font-size: 1rem;
+  }
+
+  .hero-slide-description {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .hero-dots-container {
+    bottom: 30px;
+    gap: 12px;
+    padding: 10px 20px;
+  }
+
+  .hero-dot {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Large screens (lg) */
+@media (min-width: 1024px) {
+  .hero-slide-content {
+    padding-left: 3rem; /* px-12 */
+    padding-right: 3rem; /* px-12 */
+  }
+
+  .hero-slide-title {
+    font-size: 3rem;
+  }
+}
+
+/* Extra large screens (xl) */
+@media (min-width: 1280px) {
+  .hero-slide-content {
+    padding-left: 4rem; /* px-16 */
+    padding-right: 4rem; /* px-16 */
+  }
+
+  .hero-slide-title {
+    font-size: 3.5rem;
+  }
+}
+
+/* 2XL screens */
+@media (min-width: 1536px) {
+  .hero-slide-content {
+    padding-left: 6rem; /* px-24 */
+    padding-right: 6rem; /* px-24 */
+  }
+}
+
+/* Mobile specific adjustments */
+@media (max-width: 480px) {
+  .hero-slide-title {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero-slide-genre {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+  }
+
+  .hero-slide-description {
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-ticket-btn {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+  }
+
+  .hero-dots-container {
+    bottom: 25px;
+    gap: 10px;
+    padding: 8px 16px;
+  }
+
+  .hero-dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hero-slider-wrapper,
+.hero-slider,
+.hero-slick-slider,
+.hero-slide-item {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* ===== FULL OVERLAY ON SLIDER WITH CENTER LIGHT ===== */
+.hero-slider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(0, 0, 0, 0.3) 40%,
+      rgba(0, 0, 0, 0.7) 85%,
+      rgba(0, 0, 0, 0.85) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===== HERO SLIDER NAVIGATION BUTTONS ===== */
+
+/* Custom Navigation Buttons for Hero Slider */
+.hero-prev-btn,
+.hero-next-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) translateZ(0);
+  z-index: 20;
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(255, 0, 51, 0.8);
+  border-radius: 50%;
+  color: #ff0033;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  backdrop-filter: blur(10px);
+  opacity: 0.9;
+  will-change: transform, background-color, border-color;
+}
+
+.hero-prev-btn {
+  left: 30px;
+}
+
+.hero-next-btn {
+  right: 30px;
+}
+
+.hero-prev-btn:hover,
+.hero-next-btn:hover {
+  background: rgba(255, 0, 51, 0.3);
+  color: white;
+  transform: translateY(-50%) scale(1.1) translateZ(0);
+  border-color: #ff0033;
+  opacity: 1;
+  box-shadow: 0 8px 25px rgba(255, 0, 51, 0.4);
+}
+
+.hero-prev-btn:active,
+.hero-next-btn:active {
+  transform: translateY(-50%) scale(0.95) translateZ(0);
+}
+
+/* Icon styling */
+.hero-prev-btn i,
+.hero-next-btn i {
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+/* ===== RESPONSIVE DESIGN FOR HERO NAVIGATION ===== */
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+  .hero-prev-btn,
+  .hero-next-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+
+  .hero-prev-btn {
+    left: 20px;
+  }
+
+  .hero-next-btn {
+    right: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .hero-prev-btn,
+  .hero-next-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  .hero-prev-btn {
+    left: 15px;
+  }
+
+  .hero-next-btn {
+    right: 15px;
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 480px) {
+  .hero-prev-btn,
+  .hero-next-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 0.9rem;
+  }
+
+  .hero-prev-btn {
+    left: 10px;
+  }
+
+  .hero-next-btn {
+    right: 10px;
+  }
+}
+
+/* ===== ENHANCED VISIBILITY ===== */
+.hero-prev-btn::before,
+.hero-next-btn::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  background: radial-gradient(circle, rgba(255, 0, 51, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.hero-prev-btn:hover::before,
+.hero-next-btn:hover::before {
+  opacity: 1;
+}
+
+/* ===== ANIMATION STATES ===== */
+.hero-prev-btn.clicked,
+.hero-next-btn.clicked {
+  transform: translateY(-50%) scale(0.9) translateZ(0);
+}
+
+/* ===== FADE IN ANIMATION ===== */
+@keyframes heroNavFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.8) translateZ(0);
+  }
+  to {
+    opacity: 0.9;
+    transform: translateY(-50%) scale(1) translateZ(0);
+  }
+}
+
+.hero-prev-btn,
+.hero-next-btn {
+  animation: heroNavFadeIn 0.6s ease-out 1s both;
+}
+
+/* ===== ENSURE VISIBILITY ON HERO SLIDER ===== */
+.hero-slider .hero-prev-btn,
+.hero-slider .hero-next-btn {
+  display: flex !important;
+  visibility: visible !important;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #141414;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255, 0, 51, 0.3);
+  border-radius: 50%;
+  border-top-color: #ff0033;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  #nowNextBtnMobile, #nowPrevBtnMobile {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  #comingPrevBtnMobile, #comingNextBtnMobile {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  #NextBtnsMobile, #PrevBtnsMobile {
+    display: none !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .promotion-img-wrapper {
+    border: 2px solid #ff0033 !important;
+    border-radius: 8px !important;
+    box-sizing: border-box;
+    width: 169px !important;
+    height: 102px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 4px !important;
+    display: inline-block !important;
+    vertical-align: top;
+  }
+  .promotion-slider-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+}
+
+.promotion-img-wrapper {
+  border: 2px solid #ff0033 !important;
+  border-radius: 8px !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 639px) {
+  .promotion-img-wrapper {
+    width: 169px !important;
+    height: 102px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 4px !important;
+    display: inline-block !important;
+    vertical-align: top;
+    border-radius: 8px !important;
+  }
+  .promotion-slider-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+}
+
+/* Hiệu ứng phóng to ảnh poster phim khi hover card */
+.border-2.border-red-600:hover img {
+  transform: scale(1.05);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  z-index: 1;
+}
+
+/* ==== FIX BUTTON JUMP ON HOVER - CHỈ ÁP DỤNG NÚT ĐẶT VÉ, TÌM HIỂU THÊM, KHÔNG ẢNH HƯỞNG NÚT XEM TRAILER ==== */
+button[routerLink],
+button.slide-hover,
+button.slide-hover.group {
+  border: 2px solid #fff;
+  box-sizing: border-box;
+  transition: border-color 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+button[routerLink]:hover,
+button.slide-hover:hover,
+button.slide-hover.group:hover {
+  border-color: #ff0033;
+}
+
+/* Đảm bảo các nút trong flex không bị lệch khi hover */
+.flex-col.sm\:flex-row.justify-between.items-center.mt-auto.gap-2 > * {
+  box-sizing: border-box;
+}
+
+/* ===== RESPONSIVE BUTTONS FOR TABLET (768px - 1024px) ===== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Thu nhỏ các nút trong movie cards trên tablet */
+  .flex-col.sm\:flex-row.justify-between.items-center.mt-auto.gap-2 button {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    min-width: auto !important;
+    max-width: 120px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Thu nhỏ icon trong nút */
+  .flex-col.sm\:flex-row.justify-between.items-center.mt-auto.gap-2 button i {
+    font-size: 0.875rem !important;
+    margin-right: 0.25rem !important;
+  }
+
+  /* Thu nhỏ khoảng cách giữa các nút */
+  .flex-col.sm\:flex-row.justify-between.items-center.mt-auto.gap-2 {
+    gap: 0.5rem !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  /* Đảm bảo container có đủ không gian cho 2 nút */
+  .flex-col.sm\:flex-row.justify-between.items-center.mt-auto.gap-2 {
+    flex-direction: row !important;
+    width: 100% !important;
+  }
+
+  /* Đảm bảo mỗi nút có width bằng nhau */
+  .flex-col.sm\:flex-row.justify-between.items-center.mt-auto.gap-2 button {
+    flex: 1 !important;
+    max-width: calc(50% - 0.25rem) !important;
+  }
+}

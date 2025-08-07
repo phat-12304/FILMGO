@@ -1,0 +1,395 @@
+<!-- Loading Overlay -->
+@if (loadingNow || loadingSoon) {
+  <app-loading-screen></app-loading-screen>
+}
+
+<!-- Enhanced Hero Slider HTML Template with Slick -->
+<app-slider [slides]="sliderItems" />
+
+<!-- Loading state -->
+@if (loadingNow || loadingSoon) {
+<div class="w-full bg-[#141414] py-20 text-center">
+  <div class="text-white text-xl">Đang tải phim...</div>
+</div>
+}
+
+<!-- Error state -->
+@if (errorNow || errorSoon) {
+<div class="w-full bg-[#141414] py-20 text-center">
+  <div class="text-red-500 text-xl">{{ errorNow || errorSoon }}</div>
+  <button (click)="loadNowShowingMovies(); loadComingSoonMovies()" class="mt-4 px-4 py-2 bg-red-600 text-white rounded">
+    Thử lại
+  </button>
+</div>
+}
+
+<!-- Movies sections - only show when not loading -->
+@if (!loadingNow && !loadingSoon && !errorNow && !errorSoon) {
+
+<!-- PHIM ĐANG CHIẾU - RESPONSIVE OPTIMIZED -->
+@if (nowShowingMovies.length > 0) {
+<section class="w-full py-6 sm:py-8 lg:py-10 mt-2 sm:mt-6" data-aos="fade-up">
+  <!-- Container chính với responsive margins -->
+  <div class="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 max-w-[1440px]">
+
+    <!-- Tiêu đề responsive -->
+    <div class="text-center mb-6 sm:mb-8 lg:mb-10">
+      <h1 class="text-white text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-anton-40 uppercase tracking-wide">
+        PHIM ĐANG CHIẾU
+      </h1>
+    </div>
+
+    <!-- Wrapper chứa nút và danh sách phim -->
+    <div class="relative">
+      <!-- Desktop Navigation Buttons - Hidden on mobile/tablet -->
+      <button class="absolute -left-16 xl:-left-20 2xl:-left-24 top-1/2 -translate-y-1/2 z-30
+                     w-12 h-12 xl:w-14 xl:h-14 bg-black/60 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-lg xl:text-xl
+                     opacity-90 hover:opacity-100 shadow-lg
+                     hidden lg:flex" id="nowPrevBtn">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <button class="absolute -right-16 xl:-right-20 2xl:-right-24 top-1/2 -translate-y-1/2 z-30
+                     w-12 h-12 xl:w-14 xl:h-14 bg-black/60 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-lg xl:text-xl
+                     opacity-90 hover:opacity-100 shadow-lg
+                     hidden lg:flex" id="nowNextBtn">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <!-- Mobile/Tablet Navigation Buttons -->
+      <button class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30
+                     w-8 h-8 sm:w-10 sm:h-10 bg-black/80 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-sm sm:text-lg
+                     opacity-90 hover:opacity-100 shadow-lg
+                     lg:hidden" id="nowPrevBtnMobile">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <button class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30
+                     w-8 h-8 sm:w-10 sm:h-10 bg-black/80 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-sm sm:text-lg
+                     opacity-90 hover:opacity-100 shadow-lg
+                     lg:hidden" id="nowNextBtnMobile">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <!-- Container wrapper responsive -->
+      <div class="w-full max-w-full px-0 sm:px-2 lg:px-4 xl:px-6">
+        <!-- Danh sách phim với Slick Slider -->
+        <div class="movie-slider now-showing-slider mx-auto">
+          <!-- Lặp qua danh sách phim từ API -->
+          @for (movie of nowShowingMovies; track getMovieId(movie)) {
+          <div class="cursor-pointer px-1 sm:px-2">
+            <!-- Movie Card responsive -->
+            <div class="border-2 border-red-600 rounded-md overflow-hidden mx-auto
+                        w-full max-w-[200px] sm:max-w-[240px] md:max-w-[260px] lg:max-w-[280px] xl:max-w-[300px]
+                        transition-transform duration-300 hover:shadow-lg hover:shadow-red-600/20"
+                 (click)="goToBookTickets(movie)">
+              <img [src]="getMovieImage(movie)" [alt]="getMovieTitle(movie)" class="w-full h-[300px] sm:h-[360px] md:h-[390px] lg:h-[420px] xl:h-[450px]
+                          object-cover transition-transform duration-300 group-hover:scale-105 cursor-pointer" />
+            </div>
+
+            <!-- Movie Info Container responsive -->
+            <div class="flex flex-col min-h-[120px] sm:min-h-[140px] lg:min-h-[160px] w-full max-w-[200px] sm:max-w-[240px] md:max-w-[260px] lg:max-w-[280px] xl:max-w-[300px] mx-auto py-2 movie-info-mobile-fix">
+              <!-- Movie Title -->
+              <div class="flex-grow flex items-start mb-2 sm:mb-3">
+                <h2 class="line-clamp-2 uppercase text-center font-bold
+                           text-sm sm:text-base lg:text-lg xl:text-xl
+                           text-white mt-3 sm:mt-4 w-full leading-tight cursor-pointer hover:text-red-600 transition-colors duration-300"
+                    (click)="goToBookTickets(movie)">
+                  {{ getMovieTitle(movie) }}
+                </h2>
+              </div>
+
+              <!-- Action Buttons Container responsive -->
+              <div class="flex flex-col sm:flex-row justify-between items-center mt-auto gap-2">
+                <!-- Trailer Button -->
+                <div class="flex items-center space-x-1 text-xs sm:text-sm font-semibold
+                           text-white hover:text-red-600 cursor-pointer transition-colors duration-300">
+                  @if (hasTrailer(movie)) {
+                  <button [attr.data-fancybox]="'trailer-' + getMovieId(movie)"
+                    [attr.data-src]="getEmbedUrl(getMovieTrailer(movie))"
+                    [attr.data-caption]="'Trailer: ' + getMovieTitle(movie)" [attr.data-type]="'iframe'"
+                    (click)="onTrailerClick(movie, $event)" class="flex items-center space-x-1 text-white hover:text-red-600
+                                 transition-colors duration-300 bg-transparent border-none cursor-pointer
+                                 py-1">
+                    <img src="assets/img/icon-play-vid 1.png" alt="Play icon" class="w-6 h-6 sm:w-7 sm:h-7">
+                    <span class="font-bold text-xs sm:text-sm whitespace-nowrap">Xem Trailer</span>
+                  </button>
+                  } @else {
+                  <div class="flex items-center space-x-1 text-gray-500 cursor-not-allowed py-1">
+                    <img src="assets/img/icon-play-vid 1.png" alt="Play icon" class="w-3 h-3 sm:w-4 sm:h-4 opacity-50">
+                    <span class="font-bold text-xs sm:text-sm whitespace-nowrap">Không có trailer</span>
+                  </div>
+                  }
+                </div>
+
+                <!-- Book Ticket Button responsive -->
+                <button class="slide-hover relative overflow-hidden group px-2 sm:px-3 py-1.5 sm:py-2 border border-white rounded-md
+                               text-white font-bold text-xs sm:text-sm transition-all duration-500
+                               group-hover:border-[#ff0033] hover:border-[#ff0033]
+                               hover:border-2
+                               hover:shadow-lg
+                               hover:scale-105
+                               hover:z-20
+                               focus:outline-none
+                               flex-shrink-0 w-full sm:w-auto"
+                        [routerLink]="['/booktickets', getMovieSlug(movie)]">
+                  <span class="flex items-center justify-center space-x-1">
+                    <i class="fas fa-ticket-alt text-xs"></i>
+                    <span class="whitespace-nowrap">ĐẶT VÉ</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- View More Button responsive -->
+    <div class="flex justify-center mt-6 sm:mt-8 lg:mt-10">
+      <button (click)="navigateToNowShowing()" class="slide-hover relative overflow-hidden group px-6 sm:px-8 py-2.5 sm:py-3 border border-white rounded-md
+                     text-white font-bold text-base sm:text-lg transition-all duration-500
+                     hover:border-red-600 group-hover:border-red-600">
+        <span>XEM THÊM</span>
+      </button>
+    </div>
+  </div>
+</section>
+}
+
+<!-- PHIM SẮP CHIẾU - RESPONSIVE OPTIMIZED -->
+@if (comingSoonMovies.length > 0) {
+<section class="w-full py-6 sm:py-8 lg:py-10 mt-6 sm:mt-8" data-aos="fade-up">
+  <!-- Container chính với responsive margins -->
+  <div class="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 max-w-[1440px]">
+
+    <!-- Tiêu đề responsive -->
+    <div class="text-center mb-6 sm:mb-8 lg:mb-10">
+      <h1 class="text-white text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-anton-40 uppercase tracking-wide">
+        PHIM SẮP CHIẾU
+      </h1>
+    </div>
+
+    <!-- Wrapper chứa nút và danh sách phim -->
+    <div class="relative">
+      <!-- Desktop Navigation Buttons -->
+      <button class="absolute -left-16 xl:-left-20 2xl:-left-24 top-1/2 -translate-y-1/2 z-30
+                     w-12 h-12 xl:w-14 xl:h-14 bg-black/60 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-lg xl:text-xl
+                     opacity-90 hover:opacity-100 shadow-lg
+                     hidden lg:flex" id="comingPrevBtn">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <button class="absolute -right-16 xl:-right-20 2xl:-right-24 top-1/2 -translate-y-1/2 z-30
+                     w-12 h-12 xl:w-14 xl:h-14 bg-black/60 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-lg xl:text-xl
+                     opacity-90 hover:opacity-100 shadow-lg
+                     hidden lg:flex" id="comingNextBtn">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <!-- Mobile/Tablet Navigation Buttons -->
+      <button class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30
+                     w-8 h-8 sm:w-10 sm:h-10 bg-black/80 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-sm sm:text-lg
+                     opacity-90 hover:opacity-100 shadow-lg
+                     lg:hidden" id="comingPrevBtnMobile">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <button class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30
+                     w-8 h-8 sm:w-10 sm:h-10 bg-black/80 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-sm sm:text-lg
+                     opacity-90 hover:opacity-100 shadow-lg
+                     lg:hidden" id="comingNextBtnMobile">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <!-- Container wrapper responsive -->
+      <div class="w-full max-w-full px-0 sm:px-2 lg:px-4 xl:px-6">
+        <!-- Danh sách phim với Slick Slider -->
+        <div class="movie-slider coming-soon-slider mx-auto">
+          <!-- Lặp qua danh sách phim từ API -->
+          @for (movie of comingSoonMovies; track getMovieId(movie)) {
+          <div class="cursor-pointer px-1 sm:px-2">
+            <!-- Movie Card responsive -->
+            <div class="border-2 border-red-600 rounded-md overflow-hidden mx-auto
+                        w-full max-w-[200px] sm:max-w-[240px] md:max-w-[260px] lg:max-w-[280px] xl:max-w-[300px]
+                        transition-transform duration-300 hover:shadow-lg hover:shadow-red-600/20"
+                 (click)="goToComingSoonDetails(movie)">
+              <img [src]="getMovieImage(movie)" [alt]="getMovieTitle(movie)" class="w-full h-[300px] sm:h-[360px] md:h-[390px] lg:h-[420px] xl:h-[450px]
+                          object-cover transition-transform duration-300 group-hover:scale-105 cursor-pointer" />
+            </div>
+
+            <!-- Movie Info Container responsive -->
+            <div class="flex flex-col min-h-[120px] sm:min-h-[140px] lg:min-h-[160px] w-full max-w-[200px] sm:max-w-[240px] md:max-w-[260px] lg:max-w-[280px] xl:max-w-[300px] mx-auto py-2 movie-info-mobile-fix">
+              <!-- Movie Title -->
+              <div class="flex-grow flex items-start mb-2 sm:mb-3">
+                <h2 class="line-clamp-2 uppercase text-center font-bold
+                           text-sm sm:text-base lg:text-lg xl:text-xl
+                           text-white mt-3 sm:mt-4 w-full leading-tight cursor-pointer hover:text-red-600 transition-colors duration-300"
+                    (click)="goToComingSoonDetails(movie)">
+                  {{ getMovieTitle(movie) }}
+                </h2>
+              </div>
+
+              <!-- Action Buttons Container responsive -->
+              <div class="flex flex-col sm:flex-row justify-between items-center mt-auto gap-2">
+                <!-- Trailer Button -->
+                <div class="flex items-center space-x-1 text-xs sm:text-sm font-semibold
+                           text-white hover:text-red-600 cursor-pointer transition-colors duration-300">
+                  @if (hasTrailer(movie)) {
+                  <a [href]="getEmbedUrl(getMovieTrailer(movie))" [attr.data-fancybox]="getMovieId(movie)"
+                    [attr.data-caption]="'Trailer: ' + getMovieTitle(movie)" (click)="onTrailerClick(movie, $event)"
+                    class="flex items-center space-x-1 text-white hover:text-red-600
+                            transition-colors duration-300 py-1">
+                    <img src="assets/img/icon-play-vid 1.png" alt="Play icon" class="w-6 h-6 sm:w-7 sm:h-7">
+                    <span class="font-bold text-xs sm:text-sm whitespace-nowrap">Xem Trailer</span>
+                  </a>
+                  } @else {
+                  <div class="flex items-center space-x-1 text-gray-500 cursor-not-allowed py-1">
+                    <img src="assets/img/icon-play-vid 1.png" alt="Play icon" class="w-3 h-3 sm:w-4 sm:h-4 opacity-50">
+                    <span class="font-bold text-xs sm:text-sm whitespace-nowrap">Không có trailer</span>
+                  </div>
+                  }
+                </div>
+
+                <!-- Learn More Button responsive -->
+                <button class="slide-hover relative overflow-hidden group px-2 sm:px-3 py-1.5 sm:py-2 border border-white rounded-md
+                               text-white font-bold text-xs sm:text-sm transition-all duration-500
+                               group-hover:border-[#ff0033] hover:border-[#ff0033]
+                               hover:border-2
+                               hover:shadow-lg
+                               hover:scale-105
+                               hover:z-20
+                               focus:outline-none
+                               flex-shrink-0 w-full sm:w-auto"
+                        (click)="goToComingSoonDetails(movie)">
+                  <span class="flex items-center justify-center">
+                    <span class="whitespace-nowrap">TÌM HIỂU THÊM</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- View More Button responsive -->
+    <div class="flex justify-center mt-6 sm:mt-8 lg:mt-10">
+      <button (click)="navigateToComingSoon()" class="slide-hover relative overflow-hidden group px-6 sm:px-8 py-2.5 sm:py-3 border border-white rounded-md
+                     text-white font-bold text-base sm:text-lg transition-all duration-500
+                     hover:border-red-600 group-hover:border-red-600">
+        <span>XEM THÊM</span>
+      </button>
+    </div>
+  </div>
+</section>
+}
+} <!-- End of !loading && !error condition -->
+
+<!-- KHUYẾN MÃI Section - RESPONSIVE OPTIMIZED -->
+<section class="w-full py-6 sm:py-8 lg:py-10 mt-6 sm:mt-8" data-aos="fade-up">
+  <!-- Container chính với responsive margins -->
+  <div class="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 max-w-[1440px]">
+
+    <!-- Tiêu đề responsive -->
+    <div class="text-center mb-6 sm:mb-8 lg:mb-10">
+      <h1 class="text-white text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-anton-40 uppercase tracking-wide">
+        KHUYẾN MÃI
+      </h1>
+    </div>
+
+    <!-- Wrapper chứa nút và danh sách khuyến mãi -->
+    <div class="relative">
+      <!-- Desktop Navigation Buttons - Hidden on mobile/tablet -->
+      <button class="absolute -left-16 xl:-left-20 2xl:-left-24 top-1/2 -translate-y-1/2 z-30
+                     w-12 h-12 xl:w-14 xl:h-14 bg-black/60 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-lg xl:text-xl
+                     opacity-90 hover:opacity-100 shadow-lg
+                     hidden lg:flex" id="PrevBtns">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <button class="absolute -right-16 xl:-right-20 2xl:-right-24 top-1/2 -translate-y-1/2 z-30
+                     w-12 h-12 xl:w-14 xl:h-14 bg-black/60 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-lg xl:text-xl
+                     opacity-90 hover:opacity-100 shadow-lg
+                     hidden lg:flex" id="NextBtns">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <!-- Mobile/Tablet Navigation Buttons -->
+      <button class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30
+                     w-8 h-8 sm:w-10 sm:h-10 bg-black/80 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-sm sm:text-lg
+                     opacity-90 hover:opacity-100 shadow-lg
+                     lg:hidden" id="PrevBtnsMobile">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <button class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30
+                     w-8 h-8 sm:w-10 sm:h-10 bg-black/80 rounded-full border-2 border-red-600/80
+                     text-red-600 backdrop-blur-sm transition-all duration-300 ease-out
+                     hover:bg-red-600/30 hover:text-white hover:scale-110 hover:border-red-600
+                     flex items-center justify-center text-sm sm:text-lg
+                     opacity-90 hover:opacity-100 shadow-lg
+                     lg:hidden" id="NextBtnsMobile">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <!-- Container wrapper responsive -->
+      <div class="w-full max-w-full px-0 sm:px-2 lg:px-4 xl:px-6">
+        <!-- Danh sách khuyến mãi với Slick Slider -->
+        <div class="movie-slider coming-soon-sliders mx-auto">
+          @for (promotion of promotions; track promotion.id) {
+          <div class="group cursor-pointer px-1 sm:px-2" (click)="navigateToPromotion()">
+            <div class="border-2 border-red-600 rounded-md overflow-hidden mx-auto transition-transform duration-300 hover:shadow-lg hover:shadow-red-600/20">
+              <img [src]="promotion.image" [alt]="promotion.name" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 promotion-slider-img" />
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- View More Button responsive -->
+    <div class="flex justify-center mt-6 sm:mt-8 lg:mt-10">
+      <button (click)="navigateToPromotion()" class="slide-hover relative overflow-hidden group px-6 sm:px-8 py-2.5 sm:py-3 border border-white rounded-md
+                     text-white font-bold text-base sm:text-lg transition-all duration-500
+                     hover:border-red-600 group-hover:border-red-600">
+        <span>XEM THÊM KHUYẾN MÃI</span>
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,106 @@
+<!-- Toast Notifications -->
+<div class="fixed top-6 right-6 z-50 space-y-4">
+  <!-- Success Message -->
+  <div *ngIf="successMessage"
+       class="bg-green-500 theme-text-primary px-6 py-4 rounded-lg shadow-lg flex items-center space-x-3 animate-slide-in-right">
+    <svg class="w-6 h-6 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+    </svg>
+    <span>{{ successMessage }}</span>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage"
+       class="bg-red-500 theme-text-primary px-6 py-4 rounded-lg shadow-lg flex items-center space-x-3 animate-slide-in-right">
+    <svg class="w-6 h-6 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+      <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+    </svg>
+    <span>{{ errorMessage }}</span>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="min-h-screen theme-bg-primary theme-text-primary p-6">
+  <!-- Header -->
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold theme-text-primary mb-2">⚙️ Cài đặt hệ thống</h1>
+      <p class="theme-text-secondary">Quản lý và tùy chỉnh các cài đặt cho hệ thống quản trị</p>
+    </div>
+
+    <!-- Settings Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
+
+      <!-- Theme Settings -->
+      <div class="theme-bg-card rounded-lg p-6 border theme-border">
+        <div class="flex items-center space-x-3 mb-4">
+          <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 theme-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+            </svg>
+          </div>
+          <h2 class="text-xl font-semibold theme-text-primary">Giao diện</h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Dark/Light Mode Toggle -->
+          <div class="flex items-center justify-between p-4 theme-bg-primary rounded-lg border theme-border">
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center">
+                <svg class="w-5 h-5 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-medium theme-text-primary">Chế độ {{ isDarkMode ? 'tối' : 'sáng' }}</h3>
+                <p class="text-xs theme-text-secondary">Chuyển đổi giữa chế độ sáng và tối</p>
+              </div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" [(ngModel)]="isDarkMode" (change)="toggleDarkMode()" class="sr-only">
+              <div class="w-11 h-6 bg-gray-600 rounded-full peer peer-focus:ring-4 peer-focus:ring-blue-300 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#FF0033]"></div>
+            </label>
+          </div>
+
+          <!-- Language Selection -->
+          <div class="p-4 theme-bg-primary rounded-lg border theme-border">
+            <label class="block text-sm font-medium theme-text-primary mb-2">Ngôn ngữ</label>
+            <select [(ngModel)]="selectedLanguage" (change)="saveSettings()" class="theme-select w-full p-2 rounded-lg focus:border-[#FF0033] focus:outline-none">
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification Settings -->
+      <div class="theme-bg-card rounded-lg p-6 border theme-border">
+        <div class="flex items-center space-x-3 mb-4">
+          <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 theme-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4 19h6v-2H4v2zM20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h9v-2H4V8l8 5 8-5v5h2V6c0-1.1-.9-2-2-2zm-8 7L4 6h16l-8 5z"></path>
+            </svg>
+          </div>
+          <h2 class="text-xl font-semibold theme-text-primary">Thông báo</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-3 theme-bg-primary rounded-lg border theme-border">
+            <span class="text-sm theme-text-primary">📧 Email thông báo</span>
+            <input type="checkbox" [(ngModel)]="emailNotifications" (change)="saveSettings()" class="theme-checkbox w-4 h-4 rounded focus:ring-[#FF0033]">
+          </div>
+
+          <div class="flex items-center justify-between p-3 theme-bg-primary rounded-lg border theme-border">
+            <span class="text-sm theme-text-primary">🔔 Push notifications</span>
+            <input type="checkbox" [(ngModel)]="pushNotifications" (change)="saveSettings()" class="theme-checkbox w-4 h-4 rounded focus:ring-[#FF0033]">
+          </div>
+
+          <div class="flex items-center justify-between p-3 theme-bg-primary rounded-lg border theme-border">
+            <span class="text-sm theme-text-primary">📱 SMS thông báo</span>
+            <input type="checkbox" [(ngModel)]="smsNotifications" (change)="saveSettings()" class="theme-checkbox w-4 h-4 rounded focus:ring-[#FF0033]">
+          </div>
+        </div>
+      </div>
+    </div>

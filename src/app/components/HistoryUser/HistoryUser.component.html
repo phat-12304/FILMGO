@@ -1,0 +1,731 @@
+<!-- Main Content -->
+<div class="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 max-w-[1440px] pt-16">
+  <!-- Toast Notifications Container - Fixed position at top right -->
+  <div class="fixed top-20 right-6 z-40 space-y-4 max-w-lg">
+    <!-- Avatar Update Success -->
+    <div
+      *ngIf="avatarUpdateSuccess"
+      class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-green-50 to-green-100 border-l-8 border-green-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+    >
+      <div class="flex-shrink-0">
+        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center animate-bounce">
+          <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h3 class="text-green-800 font-bold text-2xl uppercase tracking-wide mb-2">
+          CẬP NHẬT ẢNH THÀNH CÔNG!
+        </h3>
+        <p class="text-green-700 text-base font-medium">{{ avatarUpdateSuccess }}</p>
+      </div>
+      <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-green-100 rounded-full transition-colors">
+        <svg class="w-6 h-6 text-green-500 hover:text-green-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Error Message -->
+    <div
+      *ngIf="error"
+      class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-red-50 to-red-100 border-l-8 border-red-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+    >
+      <div class="flex-shrink-0">
+        <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center animate-pulse">
+          <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h3 class="text-red-800 font-bold text-2xl uppercase tracking-wide mb-2">
+          CÓ LỖI XẢY RA!
+        </h3>
+        <p class="text-red-700 text-base font-medium">{{ error }}</p>
+      </div>
+      <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-red-100 rounded-full transition-colors">
+        <svg class="w-6 h-6 text-red-500 hover:text-red-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="py-6 sm:py-8 lg:py-10 flex flex-col lg:flex-row gap-6 lg:gap-8">
+    <!-- Sidebar -->
+    <app-user-sidebar
+      [getUserData]="getUserData"
+      [isLoading]="isLoading"
+      [error]="error"
+      [avatarUpdateSuccess]="avatarUpdateSuccess"
+      [milestoneData]="milestoneData"
+      [milestones]="milestones"
+      [currentRoute]="'/history'"
+      (fileSelected)="onFileSelected($event)"
+      (uploadAvatar)="uploadAvatar()"
+      (resetUpload)="resetAvatarUpload()"
+      (logout)="logout()"
+    ></app-user-sidebar>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 space-y-5 sm:space-y-6 lg:space-y-8">
+      <!-- Page Title -->
+      <div class="mb-4 sm:mb-6">
+        <div class="bg-[#FF0033] inline-block px-4 sm:px-6 lg:px-8 py-2 sm:py-2.5 lg:py-3 rounded-lg">
+          <h1 class="text-base sm:text-lg lg:text-2xl font-bold text-white tracking-wide">
+            LỊCH SỬ MUA VÉ
+          </h1>
+        </div>
+      </div>
+
+      <!-- Purchase History Card -->
+      <div class="table-gradient rounded-2xl p-6 shadow-2xl">
+        <!-- Table Section - Chỉ hiển thị trên desktop -->
+        <div class="hidden lg:block overflow-x-auto">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="border-b ">
+                <th class="py-4 px-4 text-white font-bold text-base uppercase tracking-wider w-[10%]">ID</th>
+                <th class="py-4 px-4 text-white font-bold text-base uppercase tracking-wider w-[15%]">Loại giao dịch</th>
+                <th class="py-4 px-4 text-white font-bold text-base uppercase tracking-wider w-[20%]">Ngày giao dịch</th>
+                <th class="py-4 px-4 text-white font-bold text-base uppercase tracking-wider w-[20%]">Tổng tiền</th>
+                <th class="py-4 px-4 text-white font-bold text-base uppercase tracking-wider w-[15%]">Điểm thưởng</th>
+                <th class="py-4 px-4 text-white font-bold text-base uppercase tracking-wider w-[20%] text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-700">
+              <!-- Loading State -->
+              <tr *ngIf="isLoadingTickets">
+                <td colspan="6" class="py-8 px-4 text-center">
+                  <div class="flex items-center justify-center space-x-2">
+                    <i class="fas fa-spinner fa-spin text-[#FF0033] text-xl"></i>
+                    <span class="text-gray-300">Đang tải lịch sử giao dịch...</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Error State -->
+              <tr *ngIf="!isLoadingTickets && ticketError">
+                <td colspan="6" class="py-8 px-4 text-center">
+                  <div class="flex flex-col items-center space-y-2">
+                    <i class="fas fa-exclamation-triangle text-red-500 text-2xl"></i>
+                    <span class="text-red-400">{{ ticketError }}</span>
+                    <button
+                      (click)="retry()"
+                      class="mt-2 px-4 py-2 bg-[#FF0033] text-white rounded-lg hover:bg-red-700 transition-colors"
+                    >
+                      Thử lại
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Empty State -->
+              <tr *ngIf="!isLoadingTickets && !ticketError && ticketHistory.length === 0">
+                <td colspan="6" class="py-8 px-4 text-center">
+                  <div class="flex flex-col items-center space-y-2">
+                    <i class="fas fa-inbox text-gray-500 text-3xl"></i>
+                    <span class="text-gray-400 text-lg">Bạn chưa có lịch sử giao dịch nào</span>
+                    <p class="text-gray-500 text-sm">Hãy đặt vé xem phim để có lịch sử tại đây!</p>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Data Rows -->
+              <tr
+                *ngFor="let ticket of ticketHistory; let i = index"
+                class="hover:bg-[#24263A] transition-colors duration-200"
+              >
+                <td class="py-4 px-4 text-white font-medium w-[10%]">
+                  <span class="font-bold">{{ i + 1 }}</span>
+                </td>
+                <td class="py-4 px-4 text-gray-300 font-medium w-[15%]">
+                  <span class="px-2 py-1 rounded text-sm font-medium min-w-[80px] inline-block text-center" [class]="getTypeColorClasses(ticket.type)">
+                    {{ getTypeText(ticket.type) }}
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-white font-medium w-[20%]">{{ ticket.datetime | date:'dd/MM/yyyy' }}</td>
+                <td class="py-4 px-4 text-green-500 font-bold w-[20%]">{{ ticket.total | number }} VNĐ</td>
+                <td class="py-4 px-4 text-[#FF0033] font-bold w-[15%]">
+                  +{{ ticket.point }} điểm
+                </td>
+                <td class="w-[20%] text-center">
+                  <button
+                    class="font-bold btn btn-info btn-sm me-2 text-white relative"
+                    (click)="openTicketDetail(ticket)"
+                    [title]="getDetailButtonTooltip(ticket)"
+                  >
+
+                    <span class="inline-flex items-center group">
+                      <i class="fas fa-eye text-blue-500 mr-1"></i>
+                      <span class="text-blue-500 group-hover:underline cursor-pointer">Chi tiết</span>
+                    </span>
+                    <!-- Badge thông báo khi status là "Đã gửi" -->
+                    <span
+                      *ngIf="isTicketSent(ticket)"
+                      class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 border-2 border-white rounded-full flex items-center justify-center shadow-lg z-10"
+                      title="Bạn cần đánh giá vé này!"
+                    >
+                      <i class="fas fa-exclamation text-xs text-white"></i>
+                    </span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile & Tablet Card View - Chỉ hiển thị trên mobile và tablet -->
+        <div class="lg:hidden">
+          <!-- Loading State -->
+          <div *ngIf="isLoadingTickets" class="py-8 px-4 text-center">
+            <div class="flex items-center justify-center space-x-2">
+              <i class="fas fa-spinner fa-spin text-[#FF0033] text-xl"></i>
+              <span class="text-gray-300">Đang tải lịch sử giao dịch...</span>
+            </div>
+          </div>
+
+          <!-- Error State -->
+          <div *ngIf="!isLoadingTickets && ticketError" class="py-8 px-4 text-center">
+            <div class="flex flex-col items-center space-y-2">
+              <i class="fas fa-exclamation-triangle text-red-500 text-2xl"></i>
+              <span class="text-red-400">{{ ticketError }}</span>
+              <button
+                (click)="retry()"
+                class="mt-2 px-4 py-2 bg-[#FF0033] text-white rounded-lg hover:bg-red-700 transition-colors"
+              >
+                Thử lại
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div *ngIf="!isLoadingTickets && !ticketError && ticketHistory.length === 0" class="py-8 px-4 text-center">
+            <div class="flex flex-col items-center space-y-2">
+              <i class="fas fa-inbox text-gray-500 text-3xl"></i>
+              <span class="text-gray-400 text-lg">Bạn chưa có lịch sử giao dịch nào</span>
+              <p class="text-gray-500 text-sm">Hãy đặt vé xem phim để có lịch sử tại đây!</p>
+            </div>
+          </div>
+
+          <!-- Data Cards -->
+          <div *ngIf="!isLoadingTickets && !ticketError && ticketHistory.length > 0" class="space-y-4">
+            <div
+              *ngFor="let ticket of ticketHistory; let i = index"
+              class="bg-[#24263A] bg-opacity-60 rounded-xl p-4 shadow-md border border-gray-700 hover:border-[#FF0033] transition-all duration-200"
+            >
+              <div class="flex justify-between items-start mb-3">
+                <span class="text-white font-bold text-lg">#{{ i + 1 }}</span>
+                <span class="px-2 py-1 rounded text-sm font-medium min-w-[80px] inline-block text-center" [class]="getTypeColorClasses(ticket.type)">
+                  {{ getTypeText(ticket.type) }}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <div class="text-gray-400 text-sm">Ngày:</div>
+                <div class="text-white text-sm font-medium">{{ ticket.datetime | date:'dd/MM/yyyy' }}</div>
+
+                <div class="text-gray-400 text-sm">Tổng tiền:</div>
+                <div class="text-green-500 font-bold text-sm">{{ ticket.total | number }} VNĐ</div>
+
+                <div class="text-gray-400 text-sm">Điểm thưởng:</div>
+                <div class="text-[#FF0033] font-bold text-sm">+{{ ticket.point }} điểm</div>
+              </div>
+
+              <div class="flex justify-end mt-3">
+                <button
+                  class="px-3 py-1.5 bg-blue-900 bg-opacity-30 text-blue-400 rounded-lg hover:bg-opacity-50 transition-all duration-200 text-sm font-medium flex items-center relative"
+                  (click)="openTicketDetail(ticket)"
+                >
+                  <i class="fas fa-eye mr-1.5"></i>
+                  Chi tiết
+                  <!-- Badge thông báo khi status là "Đã gửi" -->
+                  <span
+                    *ngIf="isTicketSent(ticket)"
+                    class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 border-2 border-white rounded-full flex items-center justify-center shadow-lg z-10"
+                    title="Bạn cần đánh giá vé này!"
+                  >
+                    <i class="fas fa-exclamation text-xs text-white"></i>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+<div
+  *ngIf="showPopup"
+  class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black bg-opacity-50 backdrop-blur-sm transition-all duration-300 ease-out"
+  [class.animate-fade-in]="showPopup"
+  (click)="onPopupOverlayClick($event)"
+>
+  <div
+    class="relative w-full max-w-lg bg-white rounded-xl shadow-2xl transform transition-all duration-300 ease-out max-h-[90vh] sm:max-h-[85vh] overflow-hidden"
+    [class.animate-scale-up]="showPopup"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Header -->
+    <div class="flex items-center justify-between p-3 sm:p-4 border-b border-gray-200 bg-[#FF0033]">
+      <h2 class="text-base sm:text-xl font-bold text-white flex items-center">
+        <i class="fas fa-ticket-alt mr-2 text-sm sm:text-lg"></i>
+        Chi tiết vé giao dịch
+      </h2>
+      <button
+        (click)="closeTicketPopup()"
+        class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-white hover:bg-white hover:bg-opacity-20 rounded-full transition-all duration-200 group"
+      >
+        <i class="fas fa-times text-base sm:text-lg group-hover:rotate-90 transition-transform duration-200"></i>
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="p-3 sm:p-4 overflow-y-auto max-h-[calc(90vh-110px)] sm:max-h-[calc(85vh-120px)] bg-gray-50">
+      <!-- Loading State -->
+      <div *ngIf="isLoadingPopup" class="flex flex-col items-center justify-center py-6 sm:py-8 space-y-4">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 border-4 border-[#FF0033] border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-gray-600 font-medium text-sm sm:text-base">Đang tải chi tiết giao dịch...</p>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="!isLoadingPopup && popupError" class="flex flex-col items-center justify-center py-6 sm:py-8 space-y-4">
+        <i class="fas fa-exclamation-triangle text-red-500 text-2xl sm:text-3xl"></i>
+        <p class="text-red-600 font-medium text-center text-sm sm:text-base">{{ popupError }}</p>
+        <button
+          (click)="retryTicketDetail()"
+          class="px-3 py-1.5 sm:px-4 sm:py-2 bg-[#FF0033] text-white rounded-lg hover:bg-red-600 transition-colors text-sm"
+        >
+          Thử lại
+        </button>
+      </div>
+
+      <!-- Content State -->
+      <div *ngIf="!isLoadingPopup && !popupError && ticketDetail" class="space-y-3">
+        <!-- Thông báo cảnh báo khi dữ liệu không đầy đủ -->
+        <div *ngIf="ticketDetail.movie_name === 'Chi tiết không khả dụng'" class="bg-yellow-50 border-l-4 border-yellow-400 p-3 mb-4">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <i class="fas fa-exclamation-triangle text-yellow-400 text-sm"></i>
+            </div>
+            <div class="ml-3">
+              <p class="text-xs text-yellow-700">
+                <strong>Lưu ý:</strong> Không thể tải đầy đủ thông tin chi tiết vé do lỗi kỹ thuật. Chỉ hiển thị thông tin cơ bản.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Mã vé -->
+        <div class="flex justify-between items-center p-2.5 sm:p-3 bg-white rounded-lg shadow-sm border border-gray-100">
+          <span class="text-gray-600 font-medium text-xs sm:text-sm">Mã vé:</span>
+          <span class="text-gray-900 font-bold text-sm sm:text-base">{{formatTicketId(ticketDetail?.id_ticket || ticketDetail?.id_ticket_food)}}</span>
+        </div>
+
+        <!-- Tên phim (chỉ hiển thị với vé phim) -->
+        <div *ngIf="selectedTicket?.type === 'ticket_movie' && ticketDetail?.movie_name" class="flex justify-between items-center p-2.5 sm:p-3 bg-white rounded-lg shadow-sm border border-gray-100">
+          <span class="text-gray-600 font-medium text-xs sm:text-sm">Tên phim:</span>
+          <span class="text-[#FF0033] font-bold text-sm sm:text-base">{{capitalizeWords(ticketDetail.movie_name)}}</span>
+        </div>
+
+        <!-- Ngày giao dịch -->
+        <div class="flex justify-between items-center p-2.5 sm:p-3 bg-white rounded-lg shadow-sm border border-gray-100">
+          <span class="text-gray-600 font-medium text-xs sm:text-sm">{{selectedTicket?.type === 'ticket_movie' ? 'Ngày chiếu' : 'Ngày mua'}}:</span>
+          <span class="text-gray-900 font-semibold text-sm sm:text-base">{{ticketDetail?.datetime | date:'dd/MM/yyyy HH:mm'}}</span>
+        </div>
+
+        <!-- Phòng chiếu (chỉ hiển thị với vé phim) -->
+        <div *ngIf="selectedTicket?.type === 'ticket_movie' && ticketDetail?.room_name" class="flex justify-between items-center p-2.5 sm:p-3 bg-white rounded-lg shadow-sm border border-gray-100">
+          <span class="text-gray-600 font-medium text-xs sm:text-sm">Phòng chiếu:</span>
+          <span class="text-gray-900 font-semibold text-sm sm:text-base">{{ticketDetail.room_name}}</span>
+        </div>
+
+        <!-- Ghế ngồi (chỉ hiển thị với vé phim) -->
+        <div *ngIf="selectedTicket?.type === 'ticket_movie' && ticketDetail?.seats?.length > 0" class="p-2.5 sm:p-3 bg-white rounded-lg shadow-sm border border-gray-100">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-gray-600 font-medium text-xs sm:text-sm">Ghế ngồi:</span>
+            <span class="text-gray-500 text-xs">(Tổng: {{ ticketDetail.seats.length }} ghế)</span>
+          </div>
+
+          <!-- Danh sách ghế với giá theo hàng ngang -->
+          <div class="mb-2 text-gray-800 font-semibold text-sm sm:text-base">
+            <ng-container *ngFor="let seat of ticketDetail.seats; let last = last">
+              {{ seat?.row_name }}{{ seat?.seat_number }} → <span class="text-green-600">{{ formatCurrency(parseInt(seat?.seat_price)) }}</span><span *ngIf="!last">, </span>
+            </ng-container>
+          </div>
+
+          <div class="flex justify-end items-center mt-2">
+            <span class="text-gray-700 font-semibold mr-2 text-xs sm:text-sm">Tổng tiền ghế:</span>
+            <span class="text-[#FF0033] font-bold text-sm sm:text-base">{{ formatCurrency(parseInt(ticketDetail.total_seat_price)) }}</span>
+          </div>
+        </div>
+
+        <!-- Đồ ăn & thức uống -->
+        <div *ngIf="ticketDetail?.foods?.length > 0" class="p-2.5 sm:p-3 bg-white rounded-lg shadow-sm border border-gray-100">
+          <div class="flex justify-between items-start">
+            <span class="text-gray-600 font-medium text-xs sm:text-sm">Đồ ăn & thức uống:</span>
+            <div class="text-right space-y-1 sm:space-y-2">
+              <div *ngFor="let food of ticketDetail.foods" class="text-gray-900 font-semibold text-xs sm:text-sm">
+                <div class="flex justify-between items-center min-w-[150px] sm:min-w-[200px]">
+                  <span>{{capitalizeWords(food?.food_name)}}</span>
+                  <span class="ml-2 sm:ml-4">x{{food?.quantity || 0}}</span>
+                </div>
+                <div class="text-green-600 text-xs">
+                  {{formatCurrency(food?.unit_price || food?.price)}} → <strong>{{formatCurrency(parseInt(food?.subtotal))}}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gray-300 my-3 sm:my-4"></div>
+
+        <!-- Form Đánh Giá - Chỉ hiển thị khi status là "Đã gửi" và chưa đánh giá -->
+        <div *ngIf="selectedTicket?.type === 'ticket_movie' && ticketDetail && (ticketDetail.status === 'Đã gửi' || (ticketDetail.status === 'Đã đánh giá' && isRated))" class="mb-4 sm:mb-6">
+          <!-- Thông báo đánh giá - Chỉ hiển thị khi chưa đánh giá và status là "Đã gửi" -->
+          <div *ngIf="!isRated && ticketDetail.status === 'Đã gửi'" class="bg-red-50 border-l-4 border-red-500 p-3 sm:p-4 mb-3 sm:mb-4">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <i class="fas fa-bell text-red-500 text-sm sm:text-base"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-xs sm:text-sm text-red-700">
+                  Bạn đã xem phim xong! Hãy đánh giá trải nghiệm của bạn để nhận thêm điểm thưởng.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thông báo đánh giá thành công - Chỉ hiển thị khi vừa đánh giá xong -->
+          <div *ngIf="ratingSuccess && !isRated" class="bg-green-50 border-l-4 border-green-500 p-3 sm:p-4 mb-3 sm:mb-4">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <i class="fas fa-check-circle text-green-500 text-sm sm:text-base"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-xs sm:text-sm text-green-700">
+                  {{ ratingSuccess }}
+                </p>
+                <div class="mt-2 flex items-center">
+                  <div class="flex">
+                    <ng-container *ngFor="let star of [1,2,3,4,5]">
+                      <i class="fas fa-star text-sm sm:text-base" [ngClass]="{'text-yellow-400': star <= submittedRating, 'text-gray-300': star > submittedRating}"></i>
+                    </ng-container>
+                  </div>
+                  <span class="ml-2 text-xs sm:text-sm text-gray-600">Đánh giá của bạn</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form đánh giá -->
+          <div class="bg-white rounded-xl shadow-lg p-3 sm:p-5 border border-gray-200">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-base sm:text-lg text-gray-700 flex items-center">
+                <i class="fas fa-star text-yellow-400 mr-2 text-sm sm:text-base"></i> Đánh giá trải nghiệm
+              </h3>
+              <button
+                *ngIf="!isRated && ticketDetail.status === 'Đã gửi'"
+                class="px-3 py-1 sm:px-4 sm:py-1.5 bg-[#FF0033] text-white rounded-lg font-semibold hover:bg-red-600 transition-colors flex items-center space-x-1 sm:space-x-2 disabled:opacity-50 disabled:cursor-not-allowed text-xs sm:text-sm"
+                (click)="submitRating()"
+                [disabled]="isSubmittingRating"
+              >
+                <div *ngIf="!isSubmittingRating" class="flex items-center space-x-1">
+                  <i class="fas fa-paper-plane text-xs"></i>
+                  <span>Gửi</span>
+                </div>
+                <div *ngIf="isSubmittingRating" class="flex items-center space-x-1">
+                  <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <span>Đang gửi...</span>
+                </div>
+              </button>
+              <span *ngIf="isRated || ticketDetail.status === 'Đã đánh giá'" class="text-green-600 text-xs sm:text-sm font-medium flex items-center">
+                <i class="fas fa-check-circle mr-1"></i> Đã đánh giá
+              </span>
+            </div>
+
+            <!-- Hiển thị sao đánh giá -->
+            <div class="flex items-center mb-3" (mouseleave)="onStarLeave()">
+              <ng-container *ngFor="let star of [1,2,3,4,5]; let i = index">
+                <div class="relative group">
+                  <i
+                    class="fas fa-star text-xl sm:text-3xl transition-colors duration-150 cursor-pointer"
+                    [ngClass]="{
+                      'text-yellow-400': (isRated && star <= submittedRating) || (!isRated && (hoverRating >= star || ratingValue >= star)),
+                      'text-gray-300': (isRated && star > submittedRating) || (!isRated && hoverRating < star && ratingValue < star),
+                      'cursor-pointer': !isRated && ticketDetail.status === 'Đã gửi',
+                      'cursor-default': isRated || ticketDetail.status === 'Đã đánh giá'
+                    }"
+                    (click)="setRating(star)"
+                    (mouseenter)="onStarHover(star)"
+                    [title]="starTooltips[i]"
+                  ></i>
+
+                  <!-- Tooltip -->
+                  <div
+                    *ngIf="!isRated && ticketDetail.status === 'Đã gửi'"
+                    class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 sm:px-3 py-1 bg-gray-800 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-150 whitespace-nowrap z-10"
+                  >
+                    {{ starTooltips[i] }}
+                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <!-- Hiển thị text mô tả khi hover -->
+              <div *ngIf="!isRated && hoverRating > 0" class="ml-2 sm:ml-4 text-xs sm:text-sm text-gray-600 font-medium transition-opacity duration-150">
+                {{ starTooltips[hoverRating - 1] }}
+              </div>
+            </div>
+
+            <!-- Nội dung đánh giá - Hiển thị khi chưa đánh giá -->
+            <div *ngIf="!isRated && ticketDetail.status === 'Đã gửi'">
+              <textarea
+                [(ngModel)]="ratingContent"
+                (input)="saveDraft()"
+                rows="3"
+                class="w-full border border-gray-300 rounded-lg p-2 sm:p-3 focus:outline-none focus:ring-2 focus:ring-[#FF0033] focus:border-[#FF0033] transition-colors duration-150 resize-none text-xs sm:text-sm"
+                placeholder="Chia sẻ trải nghiệm của bạn về bộ phim này..."
+                [disabled]="isSubmittingRating"
+              ></textarea>
+
+              <!-- Character counter -->
+              <div class="flex justify-between items-center mt-2 text-xs text-gray-500">
+                <span class="text-xs">Đánh giá của bạn sẽ giúp chúng tôi cải thiện dịch vụ</span>
+                <span>{{ ratingContent.length }}/500</span>
+              </div>
+            </div>
+
+            <!-- Hiển thị nội dung đã đánh giá -->
+            <div *ngIf="isRated || ticketDetail.status === 'Đã đánh giá'" class="bg-gray-50 rounded-lg p-2 sm:p-3 border border-gray-200">
+              <p class="text-gray-700 italic text-xs sm:text-sm">{{ ratingContent }}</p>
+            </div>
+
+            <div *ngIf="ratingError" class="text-red-500 mt-2 text-xs sm:text-sm flex items-center">
+              <i class="fas fa-exclamation-circle mr-2"></i>
+              {{ ratingError }}
+            </div>
+          </div>
+        </div>
+
+        <!-- QR Code (chỉ hiển thị với vé phim) -->
+        <div *ngIf="selectedTicket?.type === 'ticket_movie' && ticketDetail?.qr_code" class="text-center my-4 sm:my-6 bg-white rounded-xl shadow-lg p-3 sm:p-5 border border-gray-200">
+          <h3 class="text-gray-600 mb-2 sm:mb-3 text-sm sm:text-base">Mã QR vé</h3>
+          <div class="inline-block border-2 border-gray-200 rounded-lg p-2 bg-white">
+            <img [src]="ticketDetail.qr_code" alt="QR Code" class="w-24 h-24 sm:w-32 sm:h-32 mx-auto">
+          </div>
+          <p class="text-gray-500 text-xs sm:text-sm mt-2">Xuất trình mã QR khi đi đến quầy soát vé</p>
+        </div>
+
+        <!-- Khuyến mãi (chỉ hiển thị với vé phim có promotion) -->
+        <div *ngIf="selectedTicket?.type === 'ticket_movie' && ticketDetail?.promotion?.value && ticketDetail?.promotion?.value > 0" class="bg-green-50 border border-green-200 rounded-lg p-2.5 sm:p-3">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-green-700 font-medium flex items-center text-sm sm:text-base min-w-[120px] sm:min-w-[150px]">
+              <i class="fas fa-tag mr-1 sm:mr-2 text-green-600"></i>
+              Khuyến mãi áp dụng:
+            </span>
+            <span class="text-green-600 font-bold text-sm sm:text-base min-w-[120px] sm:min-w-[150px] text-right">-{{formatCurrency(parseInt(ticketDetail?.promotion?.value))}}</span>
+          </div>
+
+          <!-- Hiển thị giá gốc và giá sau giảm -->
+          <div class="space-y-1 text-sm sm:text-base">
+            <div class="flex justify-between items-center">
+              <span class="text-gray-600 min-w-[120px] sm:min-w-[150px]">Tổng tiền gốc:</span>
+              <span class="text-gray-500 line-through text-sm sm:text-base min-w-[120px] sm:min-w-[150px] text-right">{{formatCurrency(parseInt(ticketDetail?.pre_total))}}</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tổng tiền -->
+        <div class="flex justify-between items-center p-2.5 sm:p-3 bg-red-50 border border-red-200 rounded-lg">
+          <span class="text-red-700 font-medium flex items-center text-xs sm:text-sm">
+            <i class="fas fa-money-bill-wave mr-1 sm:mr-2 text-red-600"></i>
+            Tổng tiền thanh toán:
+          </span>
+          <span class="text-[#FF0033] font-bold text-base sm:text-xl">{{formatCurrency(parseInt(ticketDetail?.all_total))}}</span>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="flex justify-end space-x-2 p-3 sm:p-4 border-t border-gray-200 bg-white">
+      <button
+        (click)="closeTicketPopup()"
+        class="px-3 py-1.5 sm:px-4 sm:py-2 bg-gray-500 hover:bg-gray-600 text-white font-medium rounded-lg transition-all duration-200 flex items-center space-x-1 text-xs sm:text-sm"
+      >
+        <i class="fas fa-times text-xs sm:text-sm"></i>
+        <span>Đóng</span>
+      </button>
+      <button
+        (click)="printTicket()"
+        class="px-3 py-1.5 sm:px-4 sm:py-2 bg-[#FF0033] hover:bg-red-600 text-white font-medium rounded-lg transition-all duration-200 flex items-center space-x-1 shadow-md hover:shadow-lg text-xs sm:text-sm"
+      >
+        <i class="fas fa-print text-xs sm:text-sm"></i>
+        <span>In vé</span>
+      </button>
+    </div>
+  </div>
+</div>
+                <!-- Thông tin hiển thị giao dịch và Pagination -->
+        <div *ngIf="!isLoadingTickets && !ticketError && ticketHistory.length > 0" class="mt-6 sm:mt-8">
+          <!-- Thông tin hiển thị -->
+          <div class="text-center text-gray-400 text-xs sm:text-sm mb-4 sm:mb-6">
+            {{ getDisplayInfo() }}
+          </div>
+
+          <!-- Pagination Controls -->
+          <div class="flex flex-wrap justify-center items-center gap-1 sm:gap-2">
+            <!-- First Page Button - Ẩn trên mobile -->
+            <button
+              *ngIf="currentPage > 1"
+              (click)="goToFirstPage()"
+              [disabled]="isLoadingPagination"
+              class="hidden sm:flex px-2 py-1.5 sm:px-2.5 sm:py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded transition-colors items-center"
+              title="Trang đầu"
+            >
+              <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path>
+              </svg>
+            </button>
+
+            <!-- Previous Page Button -->
+            <button
+              (click)="goToPreviousPage()"
+              [disabled]="currentPage <= 1 || isLoadingPagination"
+              class="px-2 py-1.5 sm:px-2.5 sm:py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded transition-colors flex items-center"
+              title="Trang trước"
+            >
+              <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+
+            <!-- Start Ellipsis -->
+            <span *ngIf="shouldShowStartEllipsis()" class="px-2 py-1.5 sm:px-2.5 sm:py-2 text-gray-400">...</span>
+
+            <!-- Page Numbers -->
+            <button
+              *ngFor="let page of getPageNumbers()"
+              (click)="goToPage(page)"
+              [disabled]="isLoadingPagination"
+              [class.bg-[#FF0033]]="page === currentPage"
+              [class.bg-[#24263A]]="page !== currentPage"
+              class="px-2 py-1.5 sm:px-2.5 sm:py-2 hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded transition-colors min-w-[28px] sm:min-w-[36px] flex items-center justify-center text-xs sm:text-sm"
+            >
+              <span *ngIf="page !== currentPage || !isLoadingPagination">{{ page }}</span>
+              <div *ngIf="page === currentPage && isLoadingPagination" class="w-3 h-3 sm:w-4 sm:h-4">
+                <svg class="animate-spin w-3 h-3 sm:w-4 sm:h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              </div>
+            </button>
+
+            <!-- End Ellipsis -->
+            <span *ngIf="shouldShowEndEllipsis()" class="px-2 py-1.5 sm:px-2.5 sm:py-2 text-gray-400">...</span>
+
+            <!-- Next Page Button -->
+            <button
+              (click)="goToNextPage()"
+              [disabled]="currentPage >= totalPages || isLoadingPagination"
+              class="px-2 py-1.5 sm:px-2.5 sm:py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded transition-colors flex items-center"
+              title="Trang tiếp"
+            >
+              <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+
+            <!-- Last Page Button - Ẩn trên mobile -->
+            <button
+              *ngIf="currentPage < totalPages"
+              (click)="goToLastPage()"
+              [disabled]="isLoadingPagination"
+              class="hidden sm:flex px-2 py-1.5 sm:px-2.5 sm:py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded transition-colors items-center"
+              title="Trang cuối"
+            >
+              <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Mobile Pagination Summary -->
+          <div class="mt-3 text-center">
+            <span class="text-gray-400 text-xs sm:text-sm">
+              Trang {{ currentPage }} / {{ totalPages }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CSS cho animations -->
+<style>
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Popup Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-up {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-scale-up {
+  animation: scale-up 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Hover effects */
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+/* Text shadow effect for milestone text */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Progress bar style */
+.progress-bar {
+  transition: none;
+}
+
+/* Custom silver color for milestone text */
+.text-silver-400 {
+  color: #c0c0c0;
+}
+</style>

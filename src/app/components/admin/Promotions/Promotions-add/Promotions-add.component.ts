@@ -1,0 +1,427 @@
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectorRef, AfterViewInit, OnDestroy } from '@angular/core';
+import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
+import { RouterModule, Router } from '@angular/router';
+import { PromotionsService } from '../../../../services/promotions.service';
+import { Promotion } from '../../../../models/promotions';
+import { MoviesService } from '../../../../services/movies.service';
+import { Movies } from '../../../../models/movies';
+
+declare var ClassicEditor: any;
+
+@Component({
+  selector: 'app-promotions-add',
+  standalone: true,
+  templateUrl: './Promotions-add.component.html',
+  styleUrls: ['./Promotions-add.component.css'],
+  imports: [RouterModule, ReactiveFormsModule, CommonModule]
+})
+export class PromotionsAddComponent implements OnInit, AfterViewInit, OnDestroy {
+  promotionForm!: FormGroup;
+  selectedFile: File | null = null;
+  isSubmitting = false;
+  movies: Movies[] = [];
+  applyAllMovies: boolean = false;
+  contentEditor: any;
+  contentBlogEditor: any;
+
+  // Toast notification states
+  addSuccess: string | null = null;
+  error: string | null = null;
+
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private router: Router,
+    private promotionsService: PromotionsService,
+    private moviesService: MoviesService
+  ) {
+    this.promotionForm = new FormGroup({
+      'name': new FormControl('', [Validators.required]),
+      'value': new FormControl('', [Validators.required, Validators.min(0)]),
+      'unit': new FormControl('%', [Validators.required]),
+      'content': new FormControl('', [Validators.required]),
+      'content_blog': new FormControl('', [Validators.required]),
+      'code': new FormControl('', [Validators.required]),
+      'image': new FormControl('', [Validators.required]),
+      'id_movie': new FormControl('', [Validators.required]),
+      'expiry_date': new FormControl('', [Validators.required]),
+      'min_order': new FormControl(0, [Validators.required, Validators.min(0)])
+    });
+  }
+
+  ngOnInit() {
+    this.moviesService.getAllMovies().subscribe({
+      next: (movies) => {
+        this.movies = movies;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        this.error = 'Không thể tải danh sách phim!';
+      }
+    });
+  }
+
+  ngAfterViewInit() {
+    this.initContentBlogEditor();
+  }
+
+  ngOnDestroy() {
+    if (this.contentBlogEditor) {
+      this.contentBlogEditor.destroy()
+        .catch((error: any) => console.error('Error destroying CKEditor blog:', error));
+    }
+  }
+
+  // Không cần CKEditor cho mô tả nữa - đã chuyển thành textarea thông thường
+
+  private initContentBlogEditor() {
+    ClassicEditor
+      .create(document.querySelector('#content-blog-editor'), {
+        placeholder: 'Nhập nội dung blog khuyến mãi...',
+        toolbar: {
+          items: [
+            'heading', '|',
+            'bold', 'italic', 'underline', '|',
+            'link', '|',
+            'bulletedList', 'numberedList', '|',
+            'blockQuote', 'insertTable', '|',
+            'undo', 'redo'
+          ]
+        },
+        language: 'vi'
+      })
+      .then((editor: any) => {
+        this.contentBlogEditor = editor;
+        
+        // Sync with form control
+        editor.model.document.on('change:data', () => {
+          const data = editor.getData();
+          this.promotionForm.get('content_blog')?.setValue(data);
+          this.promotionForm.get('content_blog')?.markAsTouched();
+        });
+
+        // Apply dark theme styling to match the form
+        const editorElement = editor.ui.view.editable.element;
+        if (editorElement) {
+          editorElement.style.backgroundColor = '#24263A';
+          editorElement.style.color = '#ffffff !important';
+          editorElement.style.border = '1px solid #374151';
+          editorElement.style.minHeight = '150px';
+          editorElement.style.borderRadius = '0.5rem';
+        }
+
+        // Add CSS to override CKEditor's default styles for dark theme
+        const style = document.createElement('style');
+        style.innerHTML = `
+          .ck-editor__editable {
+            background-color: #24263A !important;
+            color: #ffffff !important;
+          }
+          .ck-editor__editable p {
+            color: #ffffff !important;
+          }
+          .ck-editor__editable h1,
+          .ck-editor__editable h2,
+          .ck-editor__editable h3,
+          .ck-editor__editable h4,
+          .ck-editor__editable h5,
+          .ck-editor__editable h6 {
+            color: #ffffff !important;
+          }
+          .ck-editor__editable strong,
+          .ck-editor__editable b {
+            color: #ffffff !important;
+          }
+          .ck-editor__editable em,
+          .ck-editor__editable i {
+            color: #ffffff !important;
+          }
+          .ck-editor__editable u {
+            color: #ffffff !important;
+          }
+          .ck-editor__editable li {
+            color: #ffffff !important;
+          }
+          .ck-editor__editable a {
+            color: #60a5fa !important;
+          }
+          .ck-editor__editable blockquote {
+            color: #ffffff !important;
+            border-left: 4px solid #FF0033 !important;
+          }
+          .ck-editor__editable * {
+            color: #ffffff !important;
+          }
+          .ck-editor__main {
+            background-color: #24263A !important;
+          }
+          .ck-toolbar {
+            background-color: #1a1b26 !important;
+            border-color: #374151 !important;
+          }
+          .ck-toolbar .ck-button {
+            color: #ffffff !important;
+          }
+          .ck-toolbar .ck-button:hover {
+            background-color: #374151 !important;
+          }
+          .ck-toolbar .ck-button.ck-on {
+            background-color: #FF0033 !important;
+            color: #ffffff !important;
+          }
+          .ck-dropdown__panel {
+            background-color: #1a1b26 !important;
+            border-color: #374151 !important;
+          }
+          .ck-list__item {
+            color: #ffffff !important;
+          }
+          .ck-list__item:hover {
+            background-color: #374151 !important;
+          }
+          .ck-heading-dropdown .ck-dropdown__panel {
+            background-color: #1a1b26 !important;
+            border: 1px solid #374151 !important;
+            box-shadow: none !important;
+          }
+          .ck-heading-dropdown .ck-list__item {
+            background-color: #1a1b26 !important;
+            color: #ffffff !important;
+            border: none !important;
+            box-shadow: none !important;
+          }
+          .ck-heading-dropdown .ck-list__item:hover {
+            background-color: #374151 !important;
+            border: none !important;
+            box-shadow: none !important;
+          }
+          .ck-heading-dropdown .ck-list__item.ck-on {
+            background-color: #FF0033 !important;
+            color: #ffffff !important;
+            border: none !important;
+            box-shadow: none !important;
+          }
+          .ck-dropdown__button {
+            background-color: transparent !important;
+            color: #ffffff !important;
+            border: none !important;
+            box-shadow: none !important;
+          }
+          .ck-dropdown__button:hover {
+            background-color: #374151 !important;
+            border: none !important;
+            box-shadow: none !important;
+          }
+          .ck-dropdown__button:focus {
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+          }
+        `;
+        document.head.appendChild(style);
+      })
+      .catch((error: any) => {
+        console.error('Error creating CKEditor blog:', error);
+        this.error = 'Không thể khởi tạo trình soạn thảo blog!';
+      });
+  }
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      // Kiểm tra kích thước file (5MB)
+      const maxSize = 5 * 1024 * 1024;
+      if (file.size > maxSize) {
+        this.error = 'File quá lớn! Vui lòng chọn file nhỏ hơn 5MB.';
+        event.target.value = '';
+        return;
+      }
+
+      // Kiểm tra định dạng file
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'image/webp'];
+      if (!allowedTypes.includes(file.type)) {
+        this.error = 'Định dạng file không hỗ trợ! Vui lòng chọn file JPEG, PNG, JPG, GIF hoặc WEBP.';
+        event.target.value = '';
+        return;
+      }
+
+      this.selectedFile = file;
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.promotionForm.get('image')?.setValue(e.target.result);
+        this.cdr.detectChanges();
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  onSubmit() {
+    // Kiểm tra validation cơ bản
+    if (this.promotionForm.invalid) {
+      this.markAllFieldsAsTouched();
+      this.error = 'Vui lòng điền đầy đủ thông tin bắt buộc!';
+      return;
+    }
+
+    // Kiểm tra id_movie chỉ khi không áp dụng cho tất cả phim
+    if (!this.applyAllMovies) {
+      const idMovieValue = this.promotionForm.get('id_movie')?.value;
+      if (!idMovieValue || idMovieValue === '') {
+        this.error = 'Vui lòng chọn phim áp dụng hoặc chọn áp dụng cho toàn bộ phim!';
+        return;
+      }
+    }
+
+    // Kiểm tra file đã được chọn
+    if (!this.selectedFile) {
+      this.error = 'Vui lòng chọn hình ảnh khuyến mãi!';
+      return;
+    }
+
+    // Clear previous messages
+    this.clearMessages();
+    this.isSubmitting = true;
+    const formData = new FormData();
+
+    formData.append('name', this.promotionForm.get('name')?.value);
+    formData.append('value', this.promotionForm.get('value')?.value);
+    formData.append('unit', this.promotionForm.get('unit')?.value);
+    formData.append('content', this.promotionForm.get('content')?.value);
+    formData.append('content_blog', this.contentBlogEditor ? this.contentBlogEditor.getData() : this.promotionForm.get('content_blog')?.value);
+    formData.append('code', this.promotionForm.get('code')?.value);
+    
+    // Xử lý id_movie: không gửi trường này nếu applyAllMovies = true
+    if (!this.applyAllMovies) {
+      const idMovieValue = this.promotionForm.get('id_movie')?.value;
+      if (idMovieValue && idMovieValue !== '') {
+        formData.append('id_movie', idMovieValue);
+      }
+    }
+    // Nếu applyAllMovies = true, hoàn toàn không gửi trường id_movie
+    
+    formData.append('expiry_date', this.promotionForm.get('expiry_date')?.value);
+    formData.append('min_order', this.promotionForm.get('min_order')?.value);
+
+    if (this.selectedFile) {
+      formData.append('image', this.selectedFile);
+    }
+
+    // Debug FormData
+    console.log('=== FormData being sent ===');
+    console.log('applyAllMovies:', this.applyAllMovies);
+    formData.forEach((value, key) => {
+      console.log(`${key}:`, value);
+    });
+    console.log('=== End FormData ===');
+
+    this.promotionsService.addPromotion(formData).subscribe({
+      next: (response) => {
+        console.log('Thêm khuyến mãi thành công:', response);
+
+        // Clear cache ngay sau khi thêm khuyến mãi thành công
+        this.promotionsService.clearCache();
+        console.log('🗑️ Đã clear cache sau khi thêm khuyến mãi thành công');
+
+        this.addSuccess = `Thêm khuyến mãi "${this.promotionForm.get('name')?.value}" thành công!`;
+        this.isSubmitting = false;
+
+        // Auto hide success message after 4 seconds
+        setTimeout(() => {
+          this.addSuccess = null;
+        }, 4000);
+
+        // Navigate to list after 2 seconds
+        setTimeout(() => {
+          this.router.navigate(['/admin/promotions-list']);
+        }, 2000);
+      },
+      error: (error) => {
+        console.error('Lỗi khi thêm khuyến mãi:', error);
+        this.isSubmitting = false;
+
+        let errorMessage = 'Có lỗi xảy ra khi thêm khuyến mãi!';
+
+        if (error.status === 422 && error.error?.errors) {
+          const validationErrors = Object.values(error.error.errors).flat();
+          errorMessage = 'Dữ liệu không hợp lệ: ' + validationErrors.join(', ');
+        } else if (error.error?.message) {
+          errorMessage = error.error.message;
+        } else if (error.message) {
+          errorMessage = error.message;
+        }
+
+        this.error = errorMessage;
+      }
+    });
+  }
+
+  private markAllFieldsAsTouched() {
+    Object.keys(this.promotionForm.controls).forEach(key => {
+      this.promotionForm.get(key)?.markAsTouched();
+    });
+  }
+
+  onImageError(event: any) {
+    console.log('Image error:', event);
+    event.target.style.display = 'none';
+  }
+
+  onApplyAllMoviesChange(event: Event) {
+    const checked = (event.target as HTMLInputElement).checked;
+    this.applyAllMovies = checked;
+    
+    console.log('Apply all movies changed:', checked);
+    
+    if (checked) {
+      // Nếu áp dụng cho tất cả phim, reset id_movie và xóa validation
+      this.promotionForm.get('id_movie')?.setValue('');
+      this.promotionForm.get('id_movie')?.clearValidators();
+    } else {
+      // Nếu không áp dụng cho tất cả phim, thêm lại validation required
+      this.promotionForm.get('id_movie')?.setValidators([Validators.required]);
+    }
+    
+    this.promotionForm.get('id_movie')?.updateValueAndValidity();
+  }
+
+  hasError(fieldName: string): boolean {
+    const field = this.promotionForm.get(fieldName);
+    return !!(field && field.invalid && field.touched);
+  }
+
+  getErrorMessage(fieldName: string): string {
+    const field = this.promotionForm.get(fieldName);
+    if (field && field.errors && field.touched) {
+      const errors = field.errors;
+      if (errors['required']) {
+        return `${this.getFieldDisplayName(fieldName)} là bắt buộc`;
+      }
+      if (errors['min']) {
+        return `${this.getFieldDisplayName(fieldName)} phải lớn hơn hoặc bằng 0`;
+      }
+    }
+    return '';
+  }
+
+  private getFieldDisplayName(fieldName: string): string {
+    const fieldNames: { [key: string]: string } = {
+      'name': 'Tên khuyến mãi',
+      'value': 'Giá trị',
+      'unit': 'Đơn vị',
+      'content': 'Mô tả',
+      'content_blog': 'Nội dung blog',
+      'code': 'Mã khuyến mãi',
+      'image': 'Hình ảnh',
+      'id_movie': 'Phim áp dụng',
+      'expiry_date': 'Ngày hết hạn',
+      'min_order': 'Giá trị đơn hàng tối thiểu'
+    };
+    return fieldNames[fieldName] || fieldName;
+  }
+
+  // Clear all messages
+  clearMessages(): void {
+    this.error = null;
+    this.addSuccess = null;
+  }
+}

@@ -1,0 +1,104 @@
+<div class="login-bg">
+  <div class="mx-[120px]">
+    <div class="overlay"></div>
+    <div class="form-wrapper">
+      <h2 class="welcome-title">CHÀO MỪNG BẠN</h2>
+
+      <div class="tabs">
+        <a class="tab-link"
+           routerLink="/register"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">Đăng ký</a>
+        <a class="tab-link"
+           routerLink="/login"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">Đăng nhập</a>
+      </div>
+
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm" novalidate>
+        
+        <!-- Email -->
+        <div class="form-group">
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="loginData.email"
+            #emailCtrl="ngModel"
+            placeholder="Nhập Email"
+            required
+            email
+          />
+          <div class="error" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+            <small *ngIf="emailCtrl.errors?.['required']">
+              Bạn phải nhập email.
+            </small>
+            <small *ngIf="emailCtrl.errors?.['email']">
+              Email không đúng định dạng.
+            </small>
+          </div>
+        </div>
+
+        <!-- Mật khẩu -->
+        <div class="form-group password-toggle">
+          <input
+            [type]="showLoginPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="loginData.password"
+            #passwordCtrl="ngModel"
+            placeholder="Nhập Mật khẩu"
+            required
+            minlength="6"
+          />
+
+          <!-- Eye icon: toggle bằng class binding, không cần ngClass -->
+          <i
+            class="eye-icon fa"
+            [class.fa-eye]="!showLoginPassword"
+            [class.fa-eye-slash]="showLoginPassword"
+            (click)="toggleLoginPassword()"
+            aria-hidden="true"
+          ></i>
+
+          <div class="error" *ngIf="passwordCtrl.invalid && passwordCtrl.touched">
+            <small *ngIf="passwordCtrl.errors?.['required']">
+              Bạn phải nhập mật khẩu.
+            </small>
+            <small *ngIf="passwordCtrl.errors?.['minlength']">
+              Mật khẩu phải có ít nhất 6 ký tự.
+            </small>
+          </div>
+        </div>
+
+        <!-- Remember / Forgot -->
+        <div class="form-group row-between">
+          <label class="remember-label">
+            <input
+              type="checkbox"
+              name="rememberMe"
+              [(ngModel)]="loginData.rememberMe"
+            />
+            Ghi nhớ mật khẩu
+          </label>
+          <a href="/forgotpw" class="forgot-link">Quên mật khẩu?</a>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn-primary" type="submit" [disabled]="loginForm.invalid || isLoading">
+          <app-spinner *ngIf="isLoading" [size]="'1.5rem'" [color]="'#ffffff'"></app-spinner>
+          <span *ngIf="!isLoading">ĐĂNG NHẬP</span>
+        </button>
+
+        <div class="divider">HOẶC</div>
+
+        <div class="google-btn" id = "googleBtn">
+          <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" alt="Google logo" >
+          Đăng nhập bằng Google
+        </div>
+
+        <div class="login-link">
+          Bạn chưa có tài khoản? <a [routerLink]="'/register'">Đăng ký</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

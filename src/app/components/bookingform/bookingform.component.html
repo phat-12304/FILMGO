@@ -1,0 +1,172 @@
+<div class="main-content">
+  <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" class="wrapper">
+    <!-- PANEL TRÁI -->
+    <div class="panel-left">
+      <!-- VOUCHER BOX -->
+      <!-- Ô nhập mã khuyến mãi -->
+      <div class="voucher-box">
+        <h3>KHUYẾN MÃI</h3>
+        <div class="input-group">
+          <input
+            type="text"
+            placeholder="Mã khuyến mãi"
+            formControlName="voucherCode"
+            readonly
+            id="voucherCodeInput"
+          />
+          <button type="button" (click)="applyVoucher()">ÁP DỤNG</button>
+        </div>
+        <!-- Nút xổ xuống -->
+        <div class="voucher-toggle">
+          <button type="button" (click)="toggleVoucherList()">
+            {{ showVouchers ? "Ẩn voucher ▲" : "Chọn voucher ▼" }}
+          </button>
+        </div>
+
+        <!-- Danh sách voucher -->
+        <div class="voucher-list" *ngIf="showVouchers">
+          <div
+            class="voucher-item"
+            *ngFor="let v of availableVouchers"
+            (click)="selectVoucher(v)"
+            [class.active]="bookingForm.get('id_promotion')?.value === v.id"
+          >
+            <img [src]="v.image" alt="Voucher Image" class="voucher-image" />
+
+            <div class="voucher-content">
+              <div class="voucher-name">{{ v.name }}</div>
+              <div class="voucher-desc">
+                Giảm {{ v.discount | currency : "VND" }}
+              </div>
+            </div>
+
+            <div class="voucher-check">
+              <input
+                type="radio"
+                [checked]="bookingForm.get('id_promotion')?.value === v.id"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT METHOD BOX -->
+      <div class="payment-box">
+        <h3>PHƯƠNG THỨC THANH TOÁN</h3>
+        <div class="methods">
+          <label *ngFor="let method of paymentMethods">
+            <input
+              type="radio"
+              [value]="method.value"
+              formControlName="paymentMethod"
+            />
+            <img [src]="method.logo" [alt]="method.name" />
+            <span>{{ method.name }}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL PHẢI -->
+    <div class="panel-right">
+      <div class="poster-info">
+        <img [src]="movie.posterUrl" alt="{{ movie.title }}" class="poster" />
+        <div class="text-block">
+          <div class="hold-time">
+            Thời gian giữ ghế: <strong>{{ holdTime }}</strong>
+          </div>
+          <h2 class="title">{{ movie.title }}</h2>
+          <div class="sub-seat"></div>
+        </div>
+      </div>
+
+      <div class="info">
+        <strong>Mã phòng của bạn:</strong> {{ cinema.name }} {{ cinema.hall }}
+        <div class="ticket-id" *ngIf="ticketId">
+          <p><strong>Mã vé của bạn:</strong> {{ ticketId }}</p>
+        </div>
+        <br />
+        Suất: {{ showTime }} – {{ showDate }}
+      </div>
+
+      <div class="prices">
+        <div class="item" *ngFor="let item of this.lstSeat">
+          <span
+            >{{ item.count }}x {{ item.type?.name }} –
+            {{ item.seat_name }}</span
+          >
+          <span>{{
+            item.type.price | currency : "VND" : "symbol" : "1.0-0"
+          }}</span>
+        </div>
+
+        <div class="item">
+          <span>Ghế: {{ seat }}</span>
+        </div>
+        <h3>Đồ ăn kèm</h3>
+        <div class="item" *ngFor="let food of foodItems">
+          <span>{{ food.name }}</span> -
+          <span>{{ food.price | currency : "VND" : "symbol" : "1.0-0" }}</span>
+          -
+          <span>x{{ food.qty }}</span>
+        </div>
+
+        <div class="item">
+          <span>Tổng tiền ghế:</span>
+          <span>{{
+            totalSeatPrice | currency : "VND" : "symbol" : "1.0-0"
+          }}</span>
+        </div>
+
+        <div *ngIf="totalFoodPrice > 0" class="item">
+          <span>Tổng tiền đồ ăn kèm:</span>
+          <span>{{
+            totalFoodPrice | currency : "VND" : "symbol" : "1.0-0"
+          }}</span>
+        </div>
+
+        <div class="item">
+          <span>Số tiền giảm:</span>
+          <span>{{ discount | currency : "VND" : "symbol" : "1.0-0" }}</span>
+        </div>
+        <div class="item total">
+          <span>Tổng cộng</span>
+          <span>{{ totalPrice | currency : "VND" : "symbol" : "1.0-0" }}</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="back" (click)="goBack()">
+          ⟵ QUAY LẠI
+        </button>
+        <button type="submit" class="pay">THANH TOÁN</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Popup xác nhận rời trang -->
+<div
+  *ngIf="showConfirmPopup"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm"
+>
+  <div class="confirm-popup" (click)="$event.stopPropagation()">
+    <div class="confirm-popup-header">
+      <i class="fas fa-exclamation-triangle"></i>
+      XÁC NHẬN RỜI TRANG
+    </div>
+    <div class="confirm-popup-body">
+      <p>{{ popupMessage }}</p>
+
+      <!-- CHỈ hiển thị nút khi KHÔNG phải popup timeout -->
+      <div class="confirm-popup-footer" *ngIf="popupType !== 'timeout'">
+        <button class="btn-agree" (click)="handleConfirmPopup()">
+          <span>✓ Đồng ý</span>
+        </button>
+        <button class="btn-cancel" (click)="handleCancelPopup()">
+          <span>✗ Hủy bỏ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

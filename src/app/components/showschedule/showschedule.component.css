@@ -1,0 +1,36 @@
+
+.custom-scrollbar-white {
+  scrollbar-color: #ff0033 #fff; /* thumb màu đỏ, track màu trắng */
+  scrollbar-width: thin;
+}
+.custom-scrollbar-white::-webkit-scrollbar {
+  width: 8px;
+  background: #fff;
+}
+.custom-scrollbar-white::-webkit-scrollbar-thumb {
+  background: #ff0033;
+  border-radius: 8px;
+}
+.custom-scrollbar-white::-webkit-scrollbar-track {
+  background: #fff;
+}
+
+/* Responsive cho mobile - thu nhỏ chữ "không có suất chiếu" */
+@media (max-width: 768px) {
+  .text-white.text-lg.flex.flex-col.items-center.gap-2.mt-6 {
+    font-size: 0.875rem !important;
+  }
+
+  .text-white.text-lg.flex.flex-col.items-center.gap-2.mt-6 .font-anton-40 {
+    font-size: 1.25rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .text-white.text-lg.flex.flex-col.items-center.gap-2.mt-6 .fas.fa-tv {
+    font-size: 2rem !important;
+  }
+
+  .text-white.text-lg.flex.flex-col.items-center.gap-2.mt-6 .flex.items-center.gap-4 {
+    gap: 1rem !important;
+  }
+}

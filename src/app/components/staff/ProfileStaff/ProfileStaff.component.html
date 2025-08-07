@@ -1,0 +1,325 @@
+<!-- Loading Spinner -->
+<app-admin-loading-screen [show]="isLoading"></app-admin-loading-screen>
+
+<!-- Main Content -->
+<div class="container mx-auto px-1 sm:px-2 max-w-7xl pt-16">
+  <!-- Toast Notifications Container - Fixed position at top right -->
+  <div class="fixed top-20 right-6 z-40 space-y-4 max-w-lg">
+    <!-- Success Message -->
+    <div
+      *ngIf="profileUpdateSuccess"
+      class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-green-50 to-green-100 border-l-8 border-green-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+    >
+      <div class="flex-shrink-0">
+        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center animate-bounce">
+          <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h3 class="text-green-800 font-bold text-2xl uppercase tracking-wide mb-2">
+          CẬP NHẬT THÀNH CÔNG!
+        </h3>
+        <p class="text-green-700 text-base font-medium">{{ profileUpdateSuccess }}</p>
+      </div>
+      <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-green-100 rounded-full transition-colors">
+        <svg class="w-6 h-6 text-green-500 hover:text-green-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Avatar Update Success -->
+    <div
+      *ngIf="avatarUpdateSuccess"
+      class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-green-50 to-green-100 border-l-8 border-green-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+    >
+      <div class="flex-shrink-0">
+        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center animate-bounce">
+          <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h3 class="text-green-800 font-bold text-2xl uppercase tracking-wide mb-2">
+          CẬP NHẬT ẢNH THÀNH CÔNG!
+        </h3>
+        <p class="text-green-700 text-base font-medium">{{ avatarUpdateSuccess }}</p>
+      </div>
+      <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-green-100 rounded-full transition-colors">
+        <svg class="w-6 h-6 text-green-500 hover:text-green-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Error Message -->
+    <div
+      *ngIf="error"
+      class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-red-50 to-red-100 border-l-8 border-red-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+    >
+      <div class="flex-shrink-0">
+        <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center animate-pulse">
+          <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h3 class="text-red-800 font-bold text-2xl uppercase tracking-wide mb-2">
+          CÓ LỖI XẢY RA!
+        </h3>
+        <p class="text-red-700 text-base font-medium">{{ error }}</p>
+      </div>
+      <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-red-100 rounded-full transition-colors">
+        <svg class="w-6 h-6 text-red-500 hover:text-red-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="py-6">
+    <!-- Main Content Area -->
+    <div class="flex-1 space-y-6">
+      <!-- Page Title -->
+      <div class="mb-6">
+        <div class="bg-[#FF0033] inline-block px-8 sm:px-10 py-3 sm:py-4 rounded-lg">
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-wide">
+            THÔNG TIN TÀI KHOẢN STAFF
+          </h1>
+        </div>
+      </div>
+
+      <!-- Change Avatar Section -->
+      <div class="glass-effect rounded-2xl p-2 sm:p-3 bg-white shadow-lg">
+        <h2
+          class="text-2xl sm:text-3xl font-bold  mb-6 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent"
+        >
+          Thay đổi ảnh đại diện
+        </h2>
+
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+          <!-- Current Avatar Display -->
+          <div class="flex-shrink-0 text-center">
+            <div class="relative w-32 h-32 mx-auto">
+              <img
+                [src]="previewUrl || getUserData?.image || '/images/users/user_default.jpg'"
+                alt="Current Avatar"
+                class="w-full h-full object-cover rounded-full border-4 border-gray-200 shadow-lg"
+              />
+              <div *ngIf="isUploadingAvatar" class="absolute inset-0 bg-black bg-opacity-50 rounded-full flex items-center justify-center">
+                <div class="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-white border-e-transparent">
+                  <span class="sr-only">Đang upload...</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 mt-2">Ảnh đại diện hiện tại</p>
+          </div>
+
+          <!-- Upload Controls -->
+          <div class="flex-1 space-y-4">
+            <!-- File Input -->
+            <div class="space-y-2">
+              <label class="block text-gray-700 font-semibold">
+                Chọn ảnh mới <span class="text-[#FF0033]">*</span>
+              </label>
+              <div class="flex items-center space-x-4">
+                <button
+                  type="button"
+                  (click)="triggerFileInput()"
+                  class="px-4 py-2 border-2 border-gray-300 rounded-lg text-gray-700 hover:border-[#FF0033] hover:text-[#FF0033] transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF0033] focus:ring-opacity-50"
+                >
+                  <i class="fas fa-upload mr-2"></i>
+                  Chọn file
+                </button>
+                <span class="text-sm text-gray-500">
+                  {{ selectedFile ? selectedFile.name : 'Chưa chọn file nào' }}
+                </span>
+              </div>
+              <p class="text-xs text-gray-500">
+                Chỉ chấp nhận file ảnh (JPG, PNG, GIF) với kích thước tối đa 5MB
+              </p>
+            </div>
+
+            <input
+              type="file"
+              id="avatarInput"
+              (change)="onFileSelected($event)"
+              accept="image/*"
+              class="hidden"
+            />
+
+            <!-- Upload Actions -->
+            <div *ngIf="selectedFile" class="flex space-x-3">
+              <button
+                type="button"
+                (click)="uploadAvatar()"
+                [disabled]="isUploadingAvatar"
+                class="slide-hover bg-white border-[#FF0033] text-black hover:text-white hover:bg-[#FF0033] px-4 py-1.5 rounded-lg font-bold text-sm tracking-wide shadow-lg transition-all duration-300 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <span *ngIf="!isUploadingAvatar">
+                  <i class="fas fa-upload mr-2"></i>
+                  CẬP NHẬT ẢNH
+                </span>
+                <span *ngIf="isUploadingAvatar">
+                  <i class="fas fa-spinner fa-spin mr-2"></i>
+                  ĐANG UPLOAD...
+                </span>
+              </button>
+
+              <button
+                type="button"
+                (click)="resetAvatarUpload()"
+                [disabled]="isUploadingAvatar"
+                class="px-4 py-1.5 border border-gray-300 text-gray-700 rounded-lg font-bold text-sm hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <i class="fas fa-times mr-2"></i>
+                HỦY
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Info Section -->
+      <div class="glass-effect rounded-2xl p-2 sm:p-3 bg-white shadow-lg">
+        <div class="flex items-center justify-between mb-6">
+          <h2
+            class="text-2xl sm:text-3xl font-bold  bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent"
+          >
+            Thông tin cá nhân
+          </h2>
+        </div>
+
+        <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
+            <div class="space-y-2">
+              <label class="block text-gray-700 font-semibold mb-2">
+                Họ và tên <span class="text-[#FF0033]">*</span>
+              </label>
+              <div class="relative w-full">
+                <div class="flex items-center w-full border-2 border-gray-200 rounded-xl bg-gray-50 focus-within:border-[#FF0033] transition-all duration-300 hover:border-gray-300"
+                    [class.border-red-500]="hasError(profileForm, 'name')">
+                  <input
+                    type="text"
+                    formControlName="name"
+                    class="flex-1 p-4 bg-transparent text-gray-800 focus:outline-none"
+                    [class.opacity-50]="isLoading"
+                  />
+                </div>
+
+                <!-- Overlay spinner -->
+                <div
+                  *ngIf="isLoading"
+                  class="absolute inset-0 flex items-center justify-center bg-gray-50 bg-opacity-80 rounded-xl pointer-events-none">
+                  <div class="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-e-transparent align-[-0.125em] text-[#FF0033] motion-reduce:animate-[spin_1.5s_linear_infinite]"
+                      role="status">
+                    <span
+                      class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"
+                      >Loading...</span>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                *ngIf="hasError(profileForm, 'name')"
+                class="text-red-500 text-sm mt-1"
+              >
+                {{ getErrorMessage(profileForm, "name") }}
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-gray-700 font-semibold mb-2">
+                Ngày sinh <span class="text-[#FF0033]">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="date"
+                  formControlName="birthday"
+                  class="w-full p-4 border-2 border-gray-200 rounded-xl bg-gray-50 text-gray-800 pr-12 focus:border-[#FF0033] focus:outline-none transition-all duration-300 hover:border-gray-300"
+                  [class.border-red-500]="hasError(profileForm, 'birthday')"
+                />
+              </div>
+              <div
+                *ngIf="hasError(profileForm, 'birthday')"
+                class="text-red-500 text-sm mt-1"
+              >
+                {{ getErrorMessage(profileForm, "birthday") }}
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-gray-700 font-semibold mb-2">
+                Số điện thoại <span class="text-[#FF0033]">*</span>
+              </label>
+              <input
+                type="text"
+                formControlName="phone"
+                class="w-full p-4 border-2 border-gray-200 rounded-xl bg-gray-50 text-gray-800 focus:border-[#FF0033] focus:outline-none transition-all duration-300 hover:border-gray-300"
+                [class.border-red-500]="hasError(profileForm, 'phone')"
+              />
+              <div
+                *ngIf="hasError(profileForm, 'phone')"
+                class="text-red-500 text-sm mt-1"
+              >
+                {{ getErrorMessage(profileForm, "phone") }}
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-gray-700 font-semibold mb-2">
+                Email <span class="text-[#FF0033]">*</span>
+              </label>
+              <input
+                type="email"
+                formControlName="email"
+                class="w-full p-4 border-2 border-gray-200 rounded-xl bg-gray-300 text-gray-600 cursor-not-allowed"
+                readonly
+                [disabled]="true"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            [disabled]="profileForm.invalid || isUpdatingProfile"
+            class="slide-hover mt-6 sm:mt-8 bg-white border-[#FF0033] text-black hover:text-white hover:bg-[#FF0033] px-8 sm:px-10 py-3 sm:py-4 rounded-lg font-bold text-sm sm:text-base tracking-wide shadow-lg transition-all duration-300 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto"
+          >
+            <span *ngIf="!isUpdatingProfile">CẬP NHẬT THÔNG TIN</span>
+            <span *ngIf="isUpdatingProfile">
+              <i class="fas fa-spinner fa-spin mr-2"></i>
+              ĐANG CẬP NHẬT...
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CSS cho animations -->
+<style>
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Ẩn phần secionbar */
+.sidebar-gradient {
+  display: none !important;
+}
+</style>

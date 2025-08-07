@@ -1,0 +1,35 @@
+.sidebar-gradient {
+  background: linear-gradient(180deg, #1b0c4b 10%, #1b0c4b 20%, rgba(255, 0, 51, 0.7) 100%);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* Hover effects */
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+/* Text shadow effect for milestone text */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Progress bar style */
+.progress-bar {
+  transition: none;
+}
+
+/* Custom silver color for milestone text */
+.text-silver-400 {
+  color: #c0c0c0;
+}
+
+/* Glass effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

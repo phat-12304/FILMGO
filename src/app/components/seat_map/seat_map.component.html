@@ -1,0 +1,87 @@
+<div class="seat-map-container p-8 bg-gray-900 min-h-screen">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-white text-center mb-8">Test Seat Holding Feature</h1>
+
+    <!-- Login Status -->
+    <div class="mb-6 p-4 rounded-lg" [class]="isLoggedIn ? 'bg-green-600 bg-opacity-20 border border-green-500' : 'bg-yellow-600 bg-opacity-20 border border-yellow-500'">
+      <div class="flex items-center gap-3">
+        <svg class="w-6 h-6" [class]="isLoggedIn ? 'text-green-400' : 'text-yellow-400'" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+        </svg>
+        <div [class]="isLoggedIn ? 'text-green-200' : 'text-yellow-200'">
+          <div class="font-semibold">{{ isLoggedIn ? 'Đã đăng nhập' : 'Chưa đăng nhập' }}</div>
+          <div class="text-sm">{{ isLoggedIn ? 'Bạn có thể chọn và giữ ghế' : 'Vui lòng đăng nhập để chọn ghế' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="text-center mb-8">
+      <div class="bg-gray-700 text-white py-4 rounded-lg">
+        <div class="text-lg font-bold">MÀN HÌNH</div>
+      </div>
+    </div>
+
+    <!-- Seat Map -->
+    <div class="seat-map bg-gray-800 p-6 rounded-lg">
+      <div class="grid gap-2">
+        <div *ngFor="let row of seatRows; let rowIndex = index" class="flex justify-center gap-2">
+          <div *ngFor="let seat of row; let colIndex = index"
+               [class]="getSeatClass(seat)"
+               (click)="onSeatClick(seat)">
+            {{ seat.id }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="mt-8 grid grid-cols-4 gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-white rounded"></div>
+        <span class="text-white text-sm">Ghế trống</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-red-500 rounded"></div>
+        <span class="text-white text-sm">Ghế đang giữ (của bạn)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-orange-500 rounded"></div>
+        <span class="text-white text-sm">Ghế đang giữ (người khác)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-gray-600 rounded"></div>
+        <span class="text-white text-sm">Ghế đã đặt</span>
+      </div>
+    </div>
+
+    <!-- Held Seats Info -->
+    <div class="mt-6 p-4 bg-blue-600 bg-opacity-20 border border-blue-500 rounded-lg">
+      <h3 class="text-blue-200 font-semibold mb-2">Thông tin ghế đang giữ:</h3>
+      <div class="text-blue-200 text-sm">
+        <div>Ghế bạn đang giữ: {{ heldSeats.size }} ghế</div>
+        <div>Ghế người khác đang giữ: {{ otherHeldSeats.size }} ghế</div>
+        <div *ngIf="heldSeats.size > 0">
+          <div class="mt-2">Danh sách ghế bạn đang giữ:</div>
+          <div class="flex flex-wrap gap-1 mt-1">
+            <span *ngFor="let seatId of heldSeats" class="px-2 py-1 bg-red-500 text-white text-xs rounded">
+              {{ seatId }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="mt-6 p-4 bg-gray-700 rounded-lg">
+      <h3 class="text-white font-semibold mb-2">Hướng dẫn sử dụng:</h3>
+      <ul class="text-gray-300 text-sm space-y-1">
+        <li>• Click vào ghế trống để giữ ghế (cần đăng nhập)</li>
+        <li>• Click vào ghế đang giữ của bạn để hủy giữ</li>
+        <li>• Ghế được giữ trong 2 phút, sau đó tự động hủy</li>
+        <li>• Ghế đang giữ bởi người khác sẽ hiển thị màu cam</li>
+        <li>• Các thay đổi được cập nhật real-time qua Laravel Echo</li>
+      </ul>
+    </div>
+  </div>
+</div>

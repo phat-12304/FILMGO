@@ -1,0 +1,80 @@
+🚀 Những thay đổi đã thực hiện:
+1. Thêm API methods trong AuthService:
+getTicketMovieDetail(ticketId) → gọi /api/ticket-movie-detail/{id}
+getTicketFoodDetail(ticketId) → gọi /api/ticket-food-detail/{id}
+2. Logic phân biệt loại giao dịch:
+ticket_movie → gọi API vé phim
+ticket_food / combo → gọi API đồ ăn
+3. State management cho popup:
+Loading state với spinner đẹp
+Error state với nút retry
+Success state với dữ liệu thực từ API
+4. Conditional rendering:
+Vé phim: hiển thị tên phim, phòng chiếu, ghế ngồi, khuyến mãi
+Đồ ăn: chỉ hiển thị ngày mua, danh sách đồ ăn với quantity & subtotal
+5. Data formatting:
+Ghế ngồi: A1, A2, B3 từ array {row_name, seat_number}
+Đồ ăn: hiển thị tên, số lượng, đơn giá → tổng tiền
+Ngày: "Ngày chiếu" cho vé phim, "Ngày mua" cho đồ ăn
+🎯 Cách hoạt động:
+Click "Chi tiết" → Component kiểm tra ticket.type
+Gọi API phù hợp → Hiển thị loading spinner
+Nhận response → Parse data và hiển thị trong popup
+Error handling → Hiển thị lỗi + nút retry
+📱 UI/UX improvements:
+✅ Loading spinner khi gọi API
+✅ Error state với retry button
+✅ Dữ liệu thực từ API thay vì mock data
+✅ Conditional fields theo loại giao dịch
+✅ Format dữ liệu chuẩn (ghế, tiền, ngày)
+Bây giờ popup sẽ hiển thị đúng dữ liệu từ API backend và phân biệt rõ ràng giữa vé phim và đơn mua đồ ăn! 🎉
+
+
+
+
+1. Luồng hoạt động tổng quát
+Khi người dùng bấm "Chi tiết" ở một vé đã sử dụng, popup chi tiết vé sẽ hiện ra.
+Nếu vé là vé phim và trạng thái là "Đã gửi" (tức là đã xem xong, chưa đánh giá), form đánh giá sẽ xuất hiện phía trên mã QR.
+Người dùng chọn số sao, nhập nội dung đánh giá và bấm Gửi.
+Sau khi gửi thành công, trạng thái vé chuyển thành "Đã đánh giá", form chuyển sang hiển thị kết quả đánh giá, badge thông báo đỏ biến mất ngay lập tức.
+2. Chi tiết kỹ thuật từng bước
+a. Điều kiện hiển thị form đánh giá
+Trong file HTML, form đánh giá chỉ hiển thị khi:
+Vé là vé phim (ticket.type === 'ticket_movie')
+Trạng thái vé là "Đã gửi" (chưa đánh giá) hoặc "Đã đánh giá" (đã đánh giá)
+Sử dụng biến isRated để kiểm soát việc cho phép chỉnh sửa hay chỉ hiển thị kết quả.
+b. Giao diện form đánh giá
+Gồm 5 ngôi sao (có hover, tooltip, preview), ô nhập nội dung, nút gửi.
+Khi hover vào sao sẽ có mô tả (tooltip) và hiệu ứng đổi màu.
+Khi gửi, nút sẽ hiển thị loading animation.
+c. Xử lý logic đánh giá
+Khi bấm gửi:
+Kiểm tra hợp lệ (phải chọn sao và nhập nội dung).
+Gọi API /api/rating để gửi đánh giá.
+Nếu thành công:
+Cập nhật trạng thái vé thành "Đã đánh giá" ngay trên giao diện (không cần reload).
+Lưu lại đánh giá vào bộ nhớ tạm để khi mở lại popup vẫn còn.
+Hiển thị thông báo thành công và kết quả đánh giá.
+Xóa badge đỏ trên nút "Chi tiết".
+Nếu thất bại: Hiển thị lỗi.
+d. Tối ưu UX
+Tự động lưu nháp đánh giá vào localStorage, tránh mất dữ liệu khi đóng popup.
+Badge đỏ có icon chấm than nổi bật, chỉ hiện khi vé cần đánh giá.
+Tooltip hướng dẫn rõ ràng.
+Hiệu ứng loading, hover, underline giúp giao diện hiện đại, chuyên nghiệp.
+e. Quản lý trạng thái
+Sử dụng biến status trong model vé để xác định trạng thái từng vé.
+Khi đánh giá xong, cập nhật ngay biến này trong mảng ticketHistory để giao diện đồng bộ.
+3. Tóm tắt code chính
+HTML:
+Sử dụng *ngIf để điều kiện hiển thị form đánh giá.
+Badge đỏ dùng icon và class Tailwind để nổi bật.
+TypeScript:
+Quản lý trạng thái đánh giá (isRated, ratingValue, ratingContent...).
+Gọi API đánh giá, cập nhật trạng thái vé, lưu nháp vào localStorage.
+Xử lý hiệu ứng, thông báo, và đồng bộ dữ liệu ngay trên giao diện.
+4. Điểm mạnh của giải pháp
+Trải nghiệm người dùng mượt mà: Không cần reload, mọi thay đổi cập nhật ngay lập tức.
+Tối ưu hiệu năng: Chỉ cập nhật đúng phần cần thiết, không render lại toàn bộ.
+Dễ bảo trì: Code tách bạch, rõ ràng, tuân thủ best practice Angular.
+Thân thiện: Tooltip, badge, hiệu ứng giúp người dùng dễ thao tác.

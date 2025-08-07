@@ -1,0 +1,169 @@
+<!-- Content Area -->
+<div class="flex-1 p-6 overflow-auto">
+  <!-- Form Container -->
+  <div class="bg-[#20212B] rounded-lg p-6">
+    <!-- Debug Form Status - Thêm vào đầu form -->
+    <div class="bg-gray-800 p-4 rounded-lg mb-4 text-sm">
+      <h3 class="theme-text-primary font-bold mb-2">Trạng thái hợp lệ của các trường trong biểu mẫu</h3>
+      <div class="grid grid-cols-2 gap-2 theme-text-secondary">
+        <div>Tên món ăn: {{foodForm.get('name')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+        <div>Giá: {{foodForm.get('price')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+        <div>Số lượng tồn kho: {{foodForm.get('stock')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+        <div>Loại món ăn: {{foodForm.get('id_type_food')?.valid ? '✅ Hợp lệ' : '❌ Không hợp lệ'}}</div>
+      </div>
+    </div>
+
+    <form
+      (ngSubmit)="onSubmit()"
+      [formGroup]="foodForm"
+      class="space-y-6"
+    >
+      <!-- Header Title -->
+      <h2 class="theme-text-primary text-2xl font-bold mb-6">Thêm Món Ăn Mới</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left Column -->
+        <div class="space-y-6">
+          <!-- Tên món ăn -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Tên món ăn <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              formControlName="name"
+              placeholder="Nhập tên món ăn..."
+              class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            />
+            <div *ngIf="foodForm.get('name')?.invalid && foodForm.get('name')?.touched" class="text-red-500 text-sm mt-1">
+              Tên món ăn là bắt buộc
+            </div>
+          </div>
+
+          <!-- Giá -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Giá (VND) <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              formControlName="price"
+              min="0"
+              placeholder="Nhập giá món ăn..."
+              class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            />
+            <div *ngIf="foodForm.get('price')?.invalid && foodForm.get('price')?.touched" class="text-red-500 text-sm mt-1">
+              <div *ngIf="foodForm.get('price')?.errors?.['required']">
+                Giá là bắt buộc
+              </div>
+              <div *ngIf="foodForm.get('price')?.errors?.['min']">
+                Giá phải lớn hơn 25.000 VND
+              </div>
+            </div>
+          </div>
+
+          <!-- Loại món ăn -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Loại món ăn <span class="text-red-500">*</span>
+            </label>
+            <select
+              formControlName="id_type_food"
+              class="form-select w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            >
+              <option [ngValue]="null" disabled selected>Chọn loại món ăn...</option>
+              <option *ngFor="let type of foodTypes" [value]="type.id">{{ type.name }}</option>
+            </select>
+            <div *ngIf="foodForm.get('id_type_food')?.invalid && foodForm.get('id_type_food')?.touched" class="text-red-500 text-sm mt-1">
+              Vui lòng chọn loại món ăn
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-6">
+          <!-- Số lượng tồn kho -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Số lượng tồn kho <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              formControlName="stock"
+              min="0"
+              placeholder="Nhập số lượng tồn kho..."
+              class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            />
+            <div *ngIf="foodForm.get('stock')?.invalid && foodForm.get('stock')?.touched" class="text-red-500 text-sm mt-1">
+              <div *ngIf="foodForm.get('stock')?.errors?.['required']">
+                Số lượng tồn kho là bắt buộc
+              </div>
+              <div *ngIf="foodForm.get('stock')?.errors?.['min']">
+                Số lượng tồn kho không được nhỏ hơn 0
+              </div>
+            </div>
+          </div>
+
+          <!-- Hình ảnh -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Hình ảnh <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/jpg,image/gif,image/webp"
+              (change)="onFileChange($event)"
+              class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            />
+            <div class="theme-text-secondary text-xs mt-1">
+              Chấp nhận: JPEG, PNG, JPG, GIF, WEBP
+            </div>
+            <div *ngIf="submitted && !imageFile" class="text-red-500 text-sm mt-1">
+              Vui lòng chọn hình ảnh cho món ăn
+            </div>
+          </div>
+
+          <!-- Preview Images -->
+          <div *ngIf="previewImage" class="space-y-4">
+            <div class="theme-text-primary text-sm font-medium">Xem trước:</div>
+            <div class="grid grid-cols-1 gap-4">
+              <div>
+                <div class="text-xs theme-text-secondary mb-1">Hình ảnh món ăn:</div>
+                <a
+                  [href]="previewImage"
+                  data-fancybox="food-image-preview"
+                  class="block relative w-60 h-40 overflow-hidden rounded-lg border theme-border hover:border-[#FF0033] transition-colors"
+                >
+                  <img
+                    [src]="previewImage"
+                    alt="Preview"
+                    class="w-full h-full object-cover transition-transform hover:scale-110"
+                  />
+                  <div class="absolute inset-0  bg-opacity-0 hover:bg-opacity-30 transition-opacity flex items-center justify-center">
+                    <svg class="w-8 h-8 theme-text-primary opacity-0 hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                    </svg>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <!-- Submit Button at bottom right, outside the form -->
+  <div class="text-right mt-6">
+    <button
+      (click)="onSubmit()"
+      [disabled]="foodForm.invalid || isSubmitting || !imageFile"
+      class="bg-[#FF0033] hover:bg-red-800 disabled:bg-[#24263A] disabled:cursor-not-allowed theme-text-primary px-10 py-3 rounded-lg font-bold text-lg transition-colors"
+    >
+      <span *ngIf="!isSubmitting">Xác nhận</span>
+      <span *ngIf="isSubmitting" class="flex items-center">
+        <app-spinner [size]="'1rem'" [color]="'white'"></app-spinner>
+        <span class="ml-2">Đang xử lý...</span>
+      </span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,349 @@
+<!-- Popup chi tiết phim - Modal overlay -->
+<div *ngIf="selectedMovie" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm animate-fade-in" (click)="selectedMovie = null">
+  <div class="bg-[#2E303E] rounded-2xl shadow-2xl max-w-4xl w-full mx-4 transform animate-scale-in" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="bg-[#FF0033] rounded-t-2xl p-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <div class="w-12 h-12 flex items-center justify-center mr-4">
+            <svg class="w-10 h-10 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
+            </svg>
+          </div>
+          <h3 class="theme-text-primary text-xl font-bold tracking-wide">CHI TIẾT PHIM</h3>
+        </div>
+        <button
+          (click)="selectedMovie = null"
+          class="theme-text-primary hover:theme-text-primary transition-colors"
+        >
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Content -->
+    <div class="p-8 text-left">
+      <!-- Movie Image Section -->
+      <div class="flex justify-center mb-6">
+        <div class="relative block w-48 h-72 rounded-lg overflow-hidden border-4 border-gray-200">
+          <img
+            [src]="selectedMovie.image"
+            [alt]="selectedMovie.name"
+            class="w-full h-full object-cover transition-transform hover:scale-105"
+            (error)="onImageError($event)"
+          >
+        </div>
+      </div>
+      <!-- Movie Information -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Basic Info -->
+        <div class="space-y-4">
+          <div>
+            <label class="block theme-text-primary font-medium text-sm mb-1">Tên phim:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedMovie.name }}</p>
+          </div>
+          <div>
+            <label class="block theme-text-primary font-medium text-sm mb-1">Thể loại:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedMovie.type?.name || 'Chưa có thể loại' }}</p>
+          </div>
+          <div>
+            <label class="block theme-text-primary font-medium text-sm mb-1">Thời lượng:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedMovie.duration }} phút</p>
+          </div>
+          <div>
+            <label class="block theme-text-primary font-medium text-sm mb-1">Trạng thái:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedMovie.status }}</p>
+          </div>
+        </div>
+        <!-- Additional Info -->
+        <div class="space-y-4">
+          <div>
+            <label class="block theme-text-primary font-medium text-sm mb-1">Ngày phát hành:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedMovie.release_date }}</p>
+          </div>
+          <div>
+            <label class="block theme-text-primary font-medium text-sm mb-1">Quốc gia:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedMovie.nations?.nation || 'Chưa xác định' }}</p>
+          </div>
+          <div *ngIf="selectedMovie.trailer">
+            <label class="block theme-text-primary font-medium text-sm mb-1">Trailer:</label>
+            <a [href]="selectedMovie.trailer" target="_blank" class="text-blue-400 hover:text-blue-300 bg-[#383a4a] p-2 rounded theme-border block">Xem trailer</a>
+          </div>
+          <div *ngIf="selectedMovie.created_at">
+            <label class="block theme-text-primary font-medium text-sm mb-1">Ngày tạo:</label>
+            <p class="theme-text-primary bg-[#383a4a] p-2 rounded theme-border">{{ selectedMovie.created_at }}</p>
+          </div>
+        </div>
+      </div>
+      <!-- Description -->
+      <div *ngIf="selectedMovie.description" class="mt-6">
+        <label class="block theme-text-primary font-medium text-sm mb-1">Mô tả:</label>
+        <p class="theme-text-primary bg-[#383a4a] p-3 rounded theme-border">{{ selectedMovie.description }}</p>
+      </div>
+      <!-- Buttons -->
+      <div class="flex justify-center mt-6">
+        <button
+          (click)="selectedMovie = null"
+          class="flex items-center justify-center px-6 py-3 bg-[#FF0033] hover:bg-red-600 theme-text-primary font-medium rounded-lg transition-all duration-300 min-w-[120px]"
+        >
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+          </svg>
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notifications Container - Fixed position at top right -->
+<div class="fixed top-6 right-6 z-40 space-y-4 max-w-lg">
+
+</div>
+
+<!-- Loading state -->
+<app-admin-loading-screen *ngIf="isLoading"></app-admin-loading-screen>
+
+<div *ngIf="hasError" class="flex justify-center items-center h-64">
+  <div class="text-red-500 text-center">
+    <i class="fas fa-exclamation-triangle text-2xl"></i>
+    <p class="mt-2">Có lỗi xảy ra!</p>
+    <button class="mt-4 bg-red-600 theme-text-primary px-4 py-2 rounded" (click)="retry()">
+      Thử lại
+    </button>
+  </div>
+</div>
+
+<!-- Content Area -->
+<div class="flex-1">
+  <!-- Add Movie Button -->
+  <div class="mb-6 px-6">
+    <button [routerLink]="['/admin/movies-add']" routerLinkActive="router-link-active" class="bg-[#FF0033] hover:bg-red-800 theme-text-primary px-10 py-3 rounded-lg font-bold text-lg transition-colors">
+      Thêm Mới
+    </button>
+  </div>
+
+  <!-- Desktop View - Table -->
+  <div *ngIf="!isMobileView" class="table-view">
+    <div class="bg-[#20212B] rounded-lg overflow-hidden table-container">
+      <table class="w-full">
+        <thead class="bg-[#24263A]">
+          <tr>
+            <th class="px-6 py-4 text-left"></th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">STT</th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">Hình</th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">Tên Phim</th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">Trạng Thái</th>
+            <th class="px-4 py-4 text-left theme-text-primary font-medium">Thao Tác</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-700">
+          <tr *ngFor="let movie of movies;index as i" class="hover:bg-[#24263A] transition-colors">
+            <td class="px-6 py-4"></td>
+            <td class="px-4 py-4 theme-text-primary">{{getItemIndex(i)}}</td>
+            <td class="px-4 py-4">
+              <a
+                [href]="movie.image"
+                data-fancybox="movie-images"
+                class="block relative w-15 h-20 overflow-hidden rounded object-cover hover:opacity-90 transition-opacity"
+              >
+                <img
+                  [src]="movie.image"
+                  [alt]="movie.name"
+                  class="w-15 h-20 rounded object-cover transition-transform hover:scale-105"
+                  (error)="onImageError($event)"
+                >
+                <div class="absolute inset-0  bg-opacity-0 hover:bg-opacity-20 transition-opacity flex items-center justify-center">
+                  <svg class="w-8 h-8 theme-text-primary opacity-0 hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                  </svg>
+                </div>
+              </a>
+            </td>
+            <td class="px-4 py-4">
+              <a [routerLink]="['/admin/movies-edit', movie.id]" class="theme-text-primary hover:text-blue-500 transition-colors">
+                {{ movie.name | titleCase }}
+              </a>
+            </td>
+            <td class="p-4">
+              <span class="px-3 py-1 bg-green-600 bg-opacity-20 text-green-200  rounded-full text-sm font-medium border border-green-600">
+                {{movie.status}}
+              </span>
+            </td>
+            <td class="px-4 py-4">
+              <div class="flex space-x-4">
+                <button [routerLink]="['/admin/movies-edit', movie.id]" routerLinkActive="router-link-active" class="bg-blue-900 border-2 border-blue-600 hover:bg-blue-600 theme-text-primary p-2 rounded transition-colors">
+                  <i class="fas fa-edit shadow-5"></i>
+                </button>
+                <button
+                  *ngIf="movie.id != null"
+                  (click)="viewMovieDetail(movie.id!)"
+                  class="bg-yellow-600 border-2 border-yellow-500 hover:bg-yellow-500 theme-text-primary p-2 rounded transition-colors"
+                  title="Xem chi tiết phim"
+                >
+                  <i class="fas fa-eye shadow-5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Mobile View - Cards -->
+  <div *ngIf="isMobileView" class="card-view relative">
+    <div *ngFor="let movie of movies; index as i" class="movie-card animate-fade-in">
+      <div class="movie-card-image">
+        <a [href]="movie.image" data-fancybox="movie-images-mobile">
+          <img [src]="movie.image" [alt]="movie.name" (error)="onImageError($event)">
+          <div class="movie-card-overlay">
+            <svg class="w-8 h-8 theme-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+            </svg>
+          </div>
+        </a>
+      </div>
+      <div class="movie-card-content">
+        <div class="flex justify-between items-center mb-2">
+          <span class="theme-text-primary text-xs font-medium bg-gray-700 rounded-full px-2 py-1">
+            #{{getItemIndex(i)}}
+          </span>
+          <span class="px-3 py-1 bg-green-600 bg-opacity-20 text-green-400 rounded-full text-xs font-medium border border-green-600 movie-card-status">
+            {{movie.status}}
+          </span>
+        </div>
+        <div class="movie-card-title">
+          {{ movie.name | titleCase }}
+        </div>
+        <div class="movie-card-actions">
+          <button
+            [routerLink]="['/admin/movies-edit', movie.id]"
+            routerLinkActive="router-link-active"
+            class="bg-blue-900 border-2 border-blue-600 hover:bg-blue-600 theme-text-primary py-2 px-3 rounded transition-colors flex items-center justify-center"
+          >
+            <i class="fas fa-edit mr-2"></i>
+            Sửa
+          </button>
+          <button
+            *ngIf="movie.id != null"
+            (click)="viewMovieDetail(movie.id!)"
+            class="bg-yellow-600 border-2 border-yellow-500 hover:bg-yellow-500 theme-text-primary py-2 px-3 rounded transition-colors flex items-center justify-center"
+            title="Xem chi tiết phim"
+          >
+            <i class="fas fa-eye mr-2"></i>
+            Chi tiết
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll To Bottom Button - Only visible on mobile -->
+    <button
+      *ngIf="showScrollButton"
+      (click)="scrollToBottom()"
+      class="fixed bottom-6 right-6 bg-[#FF0033] hover:bg-red-700 theme-text-primary rounded-full p-3 shadow-lg transition-all duration-300 z-30 animate-bounce"
+      aria-label="Cuộn xuống cuối trang"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Thông tin hiển thị phim và Pagination -->
+  <div *ngIf="!isLoading && movies.length > 0" class="mt-8 px-6">
+    <!-- Thông tin hiển thị -->
+    <div class="text-center theme-text-secondary text-sm mb-6">
+      {{ getDisplayInfo() }}
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="flex flex-wrap justify-center items-center gap-2">
+      <!-- First Page Button -->
+      <button
+        *ngIf="currentPage > 1"
+        (click)="goToFirstPage()"
+        [disabled]="isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang đầu"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Previous Page Button -->
+      <button
+        (click)="goToPreviousPage()"
+        [disabled]="currentPage <= 1 || isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang trước"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+
+      <!-- Start Ellipsis -->
+      <span *ngIf="shouldShowStartEllipsis()" class="px-2.5 py-2 theme-text-secondary">...</span>
+
+      <!-- Page Numbers -->
+      <button
+        *ngFor="let page of getPageNumbers()"
+        (click)="goToPage(page)"
+        [disabled]="isLoadingPagination"
+        [class.bg-[#FF0033]]="page === currentPage"
+        [class.bg-[#24263A]]="page !== currentPage"
+        class="px-2.5 py-2 hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors min-w-[36px] flex items-center justify-center"
+      >
+        <span *ngIf="page !== currentPage || !isLoadingPagination">{{ page }}</span>
+        <div *ngIf="page === currentPage && isLoadingPagination" class="w-4 h-4">
+          <svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </div>
+      </button>
+
+      <!-- End Ellipsis -->
+      <span *ngIf="shouldShowEndEllipsis()" class="px-2.5 py-2 theme-text-secondary">...</span>
+
+      <!-- Next Page Button -->
+      <button
+        (click)="goToNextPage()"
+        [disabled]="currentPage >= totalPages || isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang tiếp"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+
+      <!-- Last Page Button -->
+      <button
+        *ngIf="currentPage < totalPages"
+        (click)="goToLastPage()"
+        [disabled]="isLoadingPagination"
+        class="px-2.5 py-2 bg-[#24263A] hover:bg-[#FF0033] disabled:opacity-50 disabled:cursor-not-allowed theme-text-primary rounded transition-colors flex items-center"
+        title="Trang cuối"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Pagination Summary -->
+    <div class="lg:hidden mt-4 text-center">
+      <span class="theme-text-secondary text-sm">
+        Trang {{ currentPage }} / {{ totalPages }}
+      </span>
+    </div>
+  </div>
+</div>
+
+
+

@@ -1,0 +1,294 @@
+<!-- Toast Notifications Container -->
+<div class="fixed top-6 right-6 z-50 space-y-4 max-w-lg">
+  <!-- Success Message -->
+  <div
+    *ngIf="updateSuccess"
+    class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-green-50 to-green-100 border-l-8 border-green-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+  >
+    <div class="flex-shrink-0">
+      <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center animate-bounce">
+        <svg class="w-7 h-7 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h3 class="text-green-800 font-bold text-2xl uppercase tracking-wide mb-2">
+        CẬP NHẬT THÀNH CÔNG!
+      </h3>
+      <p class="text-green-700 text-base font-medium">{{ updateSuccess }}</p>
+    </div>
+    <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-green-100 rounded-full transition-colors">
+      <svg class="w-6 h-6 text-green-500 hover:text-green-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div
+    *ngIf="error"
+    class="transform transition-all duration-700 ease-out translate-x-0 opacity-100 animate-slide-in-right bg-white bg-gradient-to-r from-red-50 to-red-100 border-l-8 border-red-500 rounded-2xl shadow-2xl p-6 flex items-start space-x-4 min-h-[100px]"
+  >
+    <div class="flex-shrink-0">
+      <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center animate-pulse">
+        <svg class="w-7 h-7 theme-text-primary" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="flex-1 min-w-0">
+      <h3 class="text-red-800 font-bold text-2xl uppercase tracking-wide mb-2">
+        LỖI CẬP NHẬT!
+      </h3>
+      <p class="text-red-700 text-base font-medium">{{ error }}</p>
+    </div>
+    <button (click)="clearMessages()" class="flex-shrink-0 ml-4 p-2 hover:bg-red-100 rounded-full transition-colors">
+      <svg class="w-6 h-6 text-red-500 hover:text-red-700 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Loading state khi tải dữ liệu khuyến mãi -->
+<div *ngIf="isLoading" class="flex justify-center items-center h-64">
+  <div class="theme-text-primary text-center">
+    <i class="fas fa-spinner fa-spin text-2xl"></i>
+    <p class="mt-2">Đang tải thông tin khuyến mãi...</p>
+  </div>
+</div>
+
+<!-- Content Area -->
+<div *ngIf="!isLoading" class="flex-1 p-6 overflow-auto">
+  <!-- Form Container -->
+  <div class="bg-[#20212B] rounded-lg p-6">
+    <form
+      (ngSubmit)="onSubmit()"
+      [formGroup]="promotionForm"
+      class="space-y-6"
+    >
+      <!-- Header Title -->
+      <h2 class="theme-text-primary text-2xl font-bold mb-6">Chỉnh sửa khuyến mãi: {{currentPromotion?.name || 'Đang tải...'}}</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left Column -->
+        <div class="space-y-6">
+          <!-- Tên khuyến mãi -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Tên khuyến mãi <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              formControlName="name"
+              placeholder="Nhập tên khuyến mãi..."
+              class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            />
+            <div *ngIf="promotionForm.get('name')?.invalid && promotionForm.get('name')?.touched" class="text-red-500 text-sm mt-1">
+              {{ getErrorMessage('name') }}
+            </div>
+          </div>
+
+          <!-- Giá trị khuyến mãi -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Giá trị <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              formControlName="value"
+              placeholder="Nhập giá trị khuyến mãi..."
+              min="0"
+              [disabled]="true"
+              class="form-input w-full px-4 py-3 rounded-lg bg-gray-600 theme-text-secondary border theme-border-input cursor-not-allowed opacity-60"
+            />
+            <div class="theme-text-secondary text-xs mt-1 opacity-60">
+              Không thể chỉnh sửa giá trị khuyến mãi
+            </div>
+          </div>
+
+          <!-- Đơn vị -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Đơn vị <span class="text-red-500">*</span>
+            </label>
+            <select
+              formControlName="unit"
+              [disabled]="true"
+              class="form-select w-full px-4 py-3 rounded-lg bg-gray-600 theme-text-secondary border theme-border-input cursor-not-allowed opacity-60"
+            >
+              <option value="%">Phần trăm (%)</option>
+              <option value="vnd">Tiền mặt (VNĐ)</option>
+            </select>
+            <div class="theme-text-secondary text-xs mt-1 opacity-60">
+              Không thể chỉnh sửa đơn vị khuyến mãi
+            </div>
+          </div>
+
+          <!-- Áp dụng cho toàn bộ phim -->
+          <div class="flex items-center mb-2">
+            <input type="checkbox" id="applyAllMovies" [checked]="applyAllMovies" [disabled]="true" class="mr-2 cursor-not-allowed opacity-60">
+            <label for="applyAllMovies" class="theme-text-secondary text-sm font-medium cursor-not-allowed opacity-60">Áp dụng cho toàn bộ phim</label>
+          </div>
+          <div class="theme-text-secondary text-xs mb-4 opacity-60">
+            Không thể thay đổi phạm vi áp dụng khuyến mãi
+          </div>
+
+          <!-- Phim áp dụng -->
+          <div *ngIf="!applyAllMovies">
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Phim áp dụng <span class="text-red-500">*</span>
+            </label>
+            <select formControlName="id_movie" [disabled]="true" class="form-select w-full px-4 py-3 rounded-lg bg-gray-600 theme-text-secondary border theme-border-input cursor-not-allowed opacity-60">
+              <option value="">-- Chọn phim --</option>
+              <option *ngFor="let movie of movies" [value]="movie.id">{{ movie.name }}</option>
+            </select>
+            <div class="theme-text-secondary text-xs mt-1 opacity-60">
+              Không thể thay đổi phim áp dụng
+            </div>
+          </div>
+
+          <!-- Mã khuyến mãi -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Mã khuyến mãi <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              formControlName="code"
+              placeholder="Nhập mã khuyến mãi..."
+              [disabled]="true"
+              class="form-input w-full px-4 py-3 rounded-lg bg-gray-600 theme-text-secondary border theme-border-input cursor-not-allowed opacity-60"
+            />
+            <div class="theme-text-secondary text-xs mt-1 opacity-60">
+              Không thể chỉnh sửa mã khuyến mãi
+            </div>
+          </div>
+
+          <!-- Giá trị đơn hàng tối thiểu -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Giá trị đơn hàng tối thiểu <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              formControlName="min_order"
+              placeholder="Nhập giá trị tối thiểu..."
+              min="0"
+              class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            />
+            <div *ngIf="promotionForm.get('min_order')?.invalid && promotionForm.get('min_order')?.touched" class="text-red-500 text-sm mt-1">
+              {{ getErrorMessage('min_order') }}
+            </div>
+          </div>
+
+          <!-- Ngày hết hạn -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Ngày hết hạn <span class="text-red-500">*</span>
+            </label>
+            <input type="date" formControlName="expiry_date" class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors" />
+            <div *ngIf="promotionForm.get('expiry_date')?.invalid && promotionForm.get('expiry_date')?.touched" class="text-red-500 text-sm mt-1">
+              {{ getErrorMessage('expiry_date') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-6">
+          <!-- Mô tả -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Mô tả <span class="text-red-500">*</span>
+            </label>
+            <textarea
+              formControlName="content"
+              placeholder="Nhập mô tả khuyến mãi..."
+              rows="4"
+              class="form-input w-full px-4 py-3 rounded-lg resize-none bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            ></textarea>
+            <div *ngIf="promotionForm.get('content')?.invalid && promotionForm.get('content')?.touched" class="text-red-500 text-sm mt-1">
+              {{ getErrorMessage('content') }}
+            </div>
+          </div>
+
+          <!-- Nội dung blog -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Nội dung blog <span class="text-red-500">*</span>
+            </label>
+            <div 
+              id="content-blog-editor"
+              class="bg-[#24263A] rounded-lg border theme-border focus-within:border-[#FF0033] min-h-[150px]"
+            ></div>
+            <div *ngIf="promotionForm.get('content_blog')?.invalid && promotionForm.get('content_blog')?.touched" class="text-red-500 text-sm mt-1">
+              {{ getErrorMessage('content_blog') }}
+            </div>
+          </div>
+
+          <!-- Hình ảnh -->
+          <div>
+            <label class="block theme-text-primary text-sm font-medium mb-2">
+              Hình ảnh
+            </label>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/jpg,image/gif,image/webp"
+              (change)="onFileSelected($event)"
+              class="form-input w-full px-4 py-3 rounded-lg bg-[#24263A] theme-text-primary border theme-border focus:border-[#FF0033] focus:ring-1 focus:ring-[#FF0033] focus:outline-none transition-colors"
+            />
+            <div class="theme-text-secondary text-xs mt-1">
+              Chấp nhận: JPEG, PNG, JPG, GIF, WEBP (Tối đa 5MB)
+            </div>
+            <div *ngIf="promotionForm.get('image')?.invalid && promotionForm.get('image')?.touched" class="text-red-500 text-sm mt-1">
+              {{ getErrorMessage('image') }}
+            </div>
+          </div>
+
+          <!-- Preview Image -->
+          <div *ngIf="promotionForm.get('image')?.value" class="space-y-4">
+            <div class="theme-text-primary text-sm font-medium">Xem trước:</div>
+            <div class="relative w-full h-48 overflow-hidden rounded-lg border theme-border">
+              <img
+                [src]="promotionForm.get('image')?.value"
+                alt="Preview"
+                class="w-full h-full object-contain bg-gray-800"
+                (error)="onImageError($event)"
+              />
+            </div>
+          </div>
+
+          <!-- Current Image Preview -->
+          <div *ngIf="currentPromotion?.image && !promotionForm.get('image')?.value" class="space-y-4">
+            <div class="theme-text-primary text-sm font-medium">Hình ảnh hiện tại:</div>
+            <div class="relative w-full h-48 overflow-hidden rounded-lg border theme-border">
+              <img
+                [src]="currentPromotion?.image"
+                [alt]="currentPromotion?.name"
+                class="w-full h-full object-contain bg-gray-800"
+                (error)="onImageError($event)"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- Submit Button at bottom right, outside the form -->
+  </div>
+  <div class="text-right mt-6">
+    <button
+      (click)="onSubmit()"
+      [disabled]="promotionForm.invalid || isSubmitting"
+      class="bg-[#FF0033] hover:bg-red-800 disabled:bg-[#24263A] disabled:cursor-not-allowed theme-text-primary px-10 py-3 rounded-lg font-bold text-lg transition-colors"
+    >
+      <span *ngIf="!isSubmitting">Cập nhật</span>
+      <span *ngIf="isSubmitting" class="flex items-center">
+        <i class="fas fa-spinner fa-spin mr-2"></i>
+        Đang cập nhật...
+      </span>
+    </button>
+  </div>
+</div>
+

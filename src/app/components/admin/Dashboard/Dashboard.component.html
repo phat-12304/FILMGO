@@ -1,0 +1,431 @@
+
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#20212B',
+                        'card-bg': '#24263A',
+                        'primary': '#FF0033',
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+
+<div class="theme-bg-primary theme-text-primary font-sans">
+    <!-- Chỉ giữ lại phần nội dung chính, xóa phần chuông thông báo và header notification -->
+    <div class="w-full p-6">
+        <!-- Export Button riêng dòng -->
+        <div class="mb-4">
+            <button
+                class="quick-action-card theme-bg-card p-2 rounded-lg hover:border-[#FF0033] hover:shadow-[0_0_13px_0_#ff0033] transition-all group cursor-pointer flex items-center space-x-2 border border-transparent"
+                (click)="exportToPDF()">
+                <div class="quick-action-icon w-10 h-10 rounded-lg flex items-center justify-center bg-opacity-10 red-icon">
+                    <i class="fas fa-file-alt text-lg text-red-500"></i>
+                </div>
+                <span class="theme-text-primary px-2 font-medium leading-tight">Xuất file báo cáo</span>
+            </button>
+        </div>
+       <!-- Quick Actions Section -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <!-- Thêm suất chiếu -->
+            <a [routerLink]="['/admin/showtimes-list']" class="quick-action-card theme-bg-card p-4 rounded-xl transition-all group cursor-pointer">
+                <div class="flex items-center space-x-3">
+                    <div class="quick-action-icon w-12 h-12 rounded-lg flex items-center justify-center bg-opacity-10 pink-icon">
+                        <i class="fas fa-clock text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="theme-text-primary font-medium">Thêm suất chiếu</h3>
+                        <p class="theme-text-secondary text-sm">Quản lý lịch chiếu</p>
+                    </div>
+                </div>
+            </a>
+            <!-- Thêm phim -->
+            <a [routerLink]="['/admin/movies-list']" class="quick-action-card theme-bg-card p-4 rounded-xl transition-all group cursor-pointer">
+                <div class="flex items-center space-x-3">
+                    <div class="quick-action-icon w-12 h-12 rounded-lg flex items-center justify-center bg-opacity-10 blue-icon">
+                        <i class="fas fa-film text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="theme-text-primary font-medium">Thêm phim</h3>
+                        <p class="theme-text-secondary text-sm">Quản lý phim</p>
+                    </div>
+                </div>
+            </a>
+            <!-- Thêm phòng -->
+            <a [routerLink]="['/admin/rooms-list']" class="quick-action-card theme-bg-card p-4 rounded-xl transition-all group cursor-pointer">
+                <div class="flex items-center space-x-3">
+                    <div class="quick-action-icon w-12 h-12 rounded-lg flex items-center justify-center bg-opacity-10 green-icon">
+                        <i class="fas fa-door-open text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="theme-text-primary font-medium">Thêm phòng</h3>
+                        <p class="theme-text-secondary text-sm">Quản lý phòng chiếu</p>
+                    </div>
+                </div>
+            </a>
+            <!-- Thêm đồ ăn -->
+            <a [routerLink]="['/admin/food-list']" class="quick-action-card theme-bg-card p-4 rounded-xl transition-all group cursor-pointer">
+                <div class="flex items-center space-x-3">
+                    <div class="quick-action-icon w-12 h-12 rounded-lg flex items-center justify-center bg-opacity-10 yellow-icon">
+                        <i class="fas fa-utensils text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="theme-text-primary font-medium">Thêm đồ ăn</h3>
+                        <p class="theme-text-secondary text-sm">Quản lý thức ăn</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <!-- Loading State -->
+        <app-admin-loading-screen *ngIf="isLoading"></app-admin-loading-screen>
+
+        <!-- Error State -->
+        <div *ngIf="error" class="bg-red-500 theme-text-primary p-4 rounded-lg mb-6">
+            {{ error }}
+        </div>
+
+        <!-- Content (Only show when data is loaded) -->
+        <ng-container *ngIf="!isLoading && !error && revenueData">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-3 gap-6 mb-8">
+            <div class="theme-bg-card rounded-xl p-5">
+                <div class="space-y-1">
+                    <h3 class="theme-text-secondary text-sm">Danh thu trong ngày</h3>
+                        <div class="text-2xl font-bold theme-text-primary">VND {{ revenueData.data.total_revenue | number }}</div>
+                    <div class="text-green-500 text-sm">
+                            <span>{{ revenueData.data.ticket_buy }} vé</span>
+                    </div>
+                </div>
+                <div class="h-[120px] -mb-5 -mx-5">
+                    <apx-chart
+                            [series]="areaChartOptions.series"
+                            [chart]="areaChartOptions.chart"
+                            [xaxis]="areaChartOptions.xaxis"
+                            [stroke]="areaChartOptions.stroke"
+                            [tooltip]="areaChartOptions.tooltip"
+                            [dataLabels]="areaChartOptions.dataLabels"
+                            [fill]="areaChartOptions.fill"
+                            [grid]="areaChartOptions.grid"
+                            [yaxis]="areaChartOptions.yaxis"
+                            [colors]="areaChartOptions.colors"
+                    ></apx-chart>
+                </div>
+            </div>
+            <div class="theme-bg-card rounded-xl p-5">
+                <div class="space-y-1">
+                    <h3 class="theme-text-secondary text-sm">Tổng số vé bán ra</h3>
+                        <div class="text-2xl font-bold theme-text-primary">{{ revenueData.data.ticket_buy }}</div>
+                        <div class="text-red-500 text-sm">
+                            <span>{{ revenueData.data.tickets_canceled }} vé bị hủy</span>
+                    </div>
+                </div>
+                <div class="h-[120px] -mb-5 -mx-5">
+                    <apx-chart
+                            [series]="areaChartOptions.series"
+                            [chart]="areaChartOptions.chart"
+                            [xaxis]="areaChartOptions.xaxis"
+                            [stroke]="areaChartOptions.stroke"
+                            [tooltip]="areaChartOptions.tooltip"
+                            [dataLabels]="areaChartOptions.dataLabels"
+                            [fill]="areaChartOptions.fill"
+                            [grid]="areaChartOptions.grid"
+                            [yaxis]="areaChartOptions.yaxis"
+                            [colors]="areaChartOptions.colors"
+                    ></apx-chart>
+                </div>
+            </div>
+            <div class="theme-bg-card rounded-xl p-5">
+                <div class="space-y-1">
+                        <h3 class="theme-text-secondary text-sm">Tổng danh thu ({{ currentDate }})</h3>
+                        <div class="text-2xl font-bold theme-text-primary">VND {{ revenueData.data.total_revenue | number }}</div>
+                    <div class="text-green-500 text-sm">
+                            <span>Đồ ăn: VND {{ revenueData.data.total_food | number }}</span>
+                    </div>
+                </div>
+                <div class="h-[120px] -mb-5 -mx-5">
+                    <apx-chart
+                            [series]="areaChartOptions.series"
+                            [chart]="areaChartOptions.chart"
+                            [xaxis]="areaChartOptions.xaxis"
+                            [stroke]="areaChartOptions.stroke"
+                            [tooltip]="areaChartOptions.tooltip"
+                            [dataLabels]="areaChartOptions.dataLabels"
+                            [fill]="areaChartOptions.fill"
+                            [grid]="areaChartOptions.grid"
+                            [yaxis]="areaChartOptions.yaxis"
+                            [colors]="areaChartOptions.colors"
+                    ></apx-chart>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid grid-cols-2 gap-6 mb-8">
+            <div class="theme-bg-card rounded-xl p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="theme-text-primary">Doanh thu theo tháng</h3>
+                        <select class="theme-bg-secondary theme-text-primary text-sm px-3 py-1 rounded-lg border theme-border"
+                                [(ngModel)]="currentDate"
+                                (change)="onDateChange()">
+                            <option>{{ currentDate }}</option>
+                    </select>
+                </div>
+                <apx-chart
+                        [series]="monthlyRevenueOptions.series"
+                        [chart]="monthlyRevenueOptions.chart"
+                        [xaxis]="monthlyRevenueOptions.xaxis"
+                        [stroke]="monthlyRevenueOptions.stroke"
+                        [tooltip]="monthlyRevenueOptions.tooltip"
+                        [dataLabels]="monthlyRevenueOptions.dataLabels"
+                        [fill]="monthlyRevenueOptions.fill"
+                        [colors]="monthlyRevenueOptions.colors"
+                        [legend]="monthlyRevenueOptions.legend"
+                ></apx-chart>
+            </div>
+            <div class="theme-bg-card rounded-xl p-6">
+                <div class="flex justify-between items-center mb-6">
+                        <h3 class="theme-text-primary">Biểu đồ thống kê</h3>
+                    <select class="theme-bg-secondary theme-text-primary text-sm px-3 py-1 rounded-lg border theme-border">
+                            <option>{{ currentDate }}</option>
+                    </select>
+                </div>
+                <apx-chart
+                    [series]="pieChartOptions.series"
+                    [chart]="pieChartOptions.chart"
+                    [labels]="pieChartOptions.labels"
+                    [colors]="pieChartOptions.colors"
+                    [legend]="pieChartOptions.legend"
+                    [tooltip]="pieChartOptions.tooltip"
+                ></apx-chart>
+            </div>
+        </div>
+
+        <!-- Bar Chart -->
+            <div class="theme-bg-card rounded-xl p-6" *ngIf="movieRevenueData">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="theme-text-primary">Danh thu theo phim</h3>
+                <select class="theme-bg-secondary theme-text-primary text-sm px-3 py-1 rounded-lg border theme-border"
+                        [(ngModel)]="currentDate"
+                        (change)="onDateChange()">
+                        <option>{{ currentDate }}</option>
+                </select>
+            </div>
+            <div *ngIf="movieRevenueData.data.data.length === 0" class="text-center theme-text-secondary py-8">
+                Không có dữ liệu doanh thu phim trong tháng này
+            </div>
+            <apx-chart
+                    *ngIf="movieRevenueData.data.data.length > 0"
+                    [series]="movieRevenueOptions.series"
+                    [chart]="movieRevenueOptions.chart"
+                    [xaxis]="movieRevenueOptions.xaxis"
+                    [tooltip]="movieRevenueOptions.tooltip"
+                    [dataLabels]="movieRevenueOptions.dataLabels"
+                    [colors]="movieRevenueOptions.colors"
+                    [plotOptions]="movieRevenueOptions.plotOptions"
+                    [yaxis]="movieRevenueOptions.yaxis"
+            ></apx-chart>
+        </div>
+        </ng-container>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Area Charts for Stats Cards
+            const areaChartOptions = {
+                series: [{
+                    data: [30, 40, 35, 50, 49, 60, 70, 91, 125]
+                }],
+                chart: {
+                    type: 'area',
+                    height: '100%',
+                    toolbar: {
+                        show: false
+                    },
+                    sparkline: {
+                        enabled: true
+                    },
+                    background: 'transparent'
+                },
+                grid: {
+                    show: false
+                },
+                stroke: {
+                    curve: 'smooth',
+                    width: 2
+                },
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shadeIntensity: 1,
+                        opacityFrom: 0.45,
+                        opacityTo: 0.05,
+                        stops: [0, 100]
+                    }
+                },
+                colors: ['#FF0033'],
+                tooltip: {
+                    theme: 'dark',
+                    fixed: {
+                        enabled: false
+                    },
+                    x: {
+                        show: false
+                    },
+                    marker: {
+                        show: false
+                    }
+                },
+                axisBorder: {
+                    show: false
+                },
+                yaxis: {
+                    show: false
+                },
+                xaxis: {
+                    show: false,
+                    labels: {
+                        show: false
+                    },
+                    axisBorder: {
+                        show: false
+                    },
+                    axisTicks: {
+                        show: false
+                    }
+                }
+            };
+
+            new ApexCharts(document.querySelector("#dailyRevenueChart"), areaChartOptions).render();
+            new ApexCharts(document.querySelector("#ticketSalesChart"), areaChartOptions).render();
+            new ApexCharts(document.querySelector("#totalRevenueChart"), areaChartOptions).render();
+
+            // Monthly Revenue Chart
+            const monthlyRevenueOptions = {
+                series: [{
+                    name: 'Tháng trước',
+                    data: [31, 40, 28, 51, 42, 109, 100]
+                }, {
+                    name: 'Tháng này',
+                    data: [11, 32, 45, 32, 34, 52, 41]
+                }],
+                chart: {
+                    height: '100%',
+                    type: 'area',
+                    toolbar: {
+                        show: false
+                    },
+                    background: 'transparent'
+                },
+                colors: ['#8B5CF6', '#FF0033'],
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shadeIntensity: 1,
+                        opacityFrom: 0.45,
+                        opacityTo: 0.05,
+                        stops: [0, 100]
+                    }
+                },
+                stroke: {
+                    curve: 'smooth',
+                    width: 2
+                },
+                xaxis: {
+                    categories: ['1', '5', '10', '15', '20', '25', '30'],
+                    labels: {
+                        style: {
+                            colors: '#9ca3af'
+                        }
+                    }
+                },
+                yaxis: {
+                    labels: {
+                        style: {
+                            colors: '#9ca3af'
+                        }
+                    }
+                },
+                tooltip: {
+                    theme: 'dark'
+                },
+                legend: {
+                    labels: {
+                        colors: '#9ca3af'
+                    }
+                }
+            };
+
+            new ApexCharts(document.querySelector("#monthlyRevenueChart"), monthlyRevenueOptions).render();
+
+            // Pie Chart
+            const pieChartOptions = {
+                series: [54, 20, 26],
+                chart: {
+                    type: 'donut',
+                    height: '100%',
+                    background: 'transparent'
+                },
+                labels: ['Số vé bán được', 'Đồ ăn bán được', 'Số vé bị hủy'],
+                colors: ['#3B82F6', '#10B981', '#FF0033'],
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        colors: '#9ca3af'
+                    }
+                },
+                tooltip: {
+                    theme: 'dark'
+                }
+            };
+
+            new ApexCharts(document.querySelector("#pieChart"), pieChartOptions).render();
+
+            // Movie Revenue Chart
+            const movieRevenueOptions = {
+                series: [{
+                    data: [21000, 22000, 10000, 28000, 16000, 21000, 13000, 30000, 21000, 22000, 10000, 28000]
+                }],
+                chart: {
+                    type: 'bar',
+                    height: '100%',
+                    toolbar: {
+                        show: false
+                    },
+                    background: 'transparent'
+                },
+                colors: ['#FF0033'],
+                xaxis: {
+                    categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    labels: {
+                        style: {
+                            colors: '#9ca3af'
+                        }
+                    }
+                },
+                yaxis: {
+                    labels: {
+                        style: {
+                            colors: '#9ca3af'
+                        }
+                    }
+                },
+                plotOptions: {
+                    bar: {
+                        borderRadius: 4,
+                        columnWidth: '45%',
+                    }
+                },
+                tooltip: {
+                    theme: 'dark'
+                }
+            };
+
+            new ApexCharts(document.querySelector("#movieRevenueChart"), movieRevenueOptions).render();
+        });
+    </script>
+</div>

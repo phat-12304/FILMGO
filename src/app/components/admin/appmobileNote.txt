@@ -1,0 +1,26 @@
+Kế hoạch triển khai:
+Phase 1: Setup & Migration
+Setup Ionic + Capacitor
+Migrate shared code từ web
+Tạo base structure cho mobile app
+Phase 2: Core Features
+Implement các tính năng cốt lõi
+Tích hợp API hiện có
+Xây dựng UI/UX mobile
+Phase 3: Mobile-specific
+Thêm các tính năng mobile-only
+Tối ưu performance
+Testing trên các devices
+Lời khuyên:
+Nên bắt đầu với một subset nhỏ của features:
+Xem danh sách phim
+Đặt vé đơn giản
+Quản lý profile
+Tập trung vào UX/UI mobile:
+Gesture controls
+Bottom sheets thay vì modals
+Loading states rõ ràng
+Implement progressive:
+Bắt đầu với PWA
+Sau đó build native với Capacitor
+Thêm native features dần dần

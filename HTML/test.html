@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Movie Booking</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Loading Animation */
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, rgba(255, 0, 51, 0.1) 0%, transparent 70%);
+            position: relative;
+        }
+
+        .loading-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .modern-loader {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+
+        .loader-ring {
+            position: absolute;
+            border: 3px solid transparent;
+            border-radius: 50%;
+            animation: spin 2s linear infinite;
+        }
+
+        .loader-ring:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            border-top: 3px solid #ff0033;
+            border-right: 3px solid #ff0033;
+            animation-duration: 2s;
+        }
+
+        .loader-ring:nth-child(2) {
+            width: 90px;
+            height: 90px;
+            top: 15px;
+            left: 15px;
+            border-top: 3px solid #ff6b6b;
+            border-left: 3px solid #ff6b6b;
+            animation-duration: 1.5s;
+            animation-direction: reverse;
+        }
+
+        .loader-ring:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 30px;
+            left: 30px;
+            border-top: 3px solid #ffffff;
+            border-bottom: 3px solid #ffffff;
+            animation-duration: 1s;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ff0033, #ff6b6b, #ffffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 3s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Hero Section with Cinematic Feel */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            z-index: 1;
+        }
+
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 51, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 123, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            animation: floatingLights 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatingLights {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .movie-poster-container {
+            position: relative;
+            z-index: 3;
+            margin-right: 4rem;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .movie-poster {
+            width: 380px;
+            height: 560px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow:
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .movie-poster::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(255, 0, 51, 0.1) 100%);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .movie-poster:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow:
+                0 35px 70px rgba(255, 0, 51, 0.3),
+                0 0 0 1px rgba(255, 0, 51, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .movie-poster:hover::before {
+            opacity: 1;
+        }
+
+        .movie-info {
+            position: relative;
+            z-index: 3;
+            max-width: 600px;
+            animation: slideInRight 1s ease-out 0.2s both;
+        }
+
+        @keyframes slideInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .movie-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff 0%, #ff0033 50%, #ffffff 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 4s ease-in-out infinite alternate;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+        }
+
+        @keyframes titleGlow {
+            0% {
+                background-position: 0% 50%;
+                filter: brightness(1);
+            }
+            100% {
+                background-position: 100% 50%;
+                filter: brightness(1.2);
+            }
+        }
+
+        .movie-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .meta-item:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 0, 51, 0.1);
+            border-color: rgba(255, 0, 51, 0.3);
+            box-shadow: 0 10px 25px rgba(255, 0, 51, 0.2);
+        }
+
+        .meta-icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.8;
+        }
+
+        .movie-genres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .genre-tag {
+            padding: 0.5rem 1.25rem;
+            background: linear-gradient(135deg, rgba(255, 0, 51, 0.2) 0%, rgba(255, 0, 51, 0.1) 100%);
+            border: 1px solid rgba(255, 0, 51, 0.3);
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .genre-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .genre-tag:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(255, 0, 51, 0.3) 0%, rgba(255, 0, 51, 0.2) 100%);
+            box-shadow: 0 5px 15px rgba(255, 0, 51, 0.3);
+        }
+
+        .genre-tag:hover::before {
+            left: 100%;
+        }
+
+        .movie-cast {
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .cast-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .cast-names {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .play-button-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+        }
+
+        .play-button {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 0, 51, 0.9) 0%, rgba(255, 0, 51, 0.7) 100%);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow:
+                0 0 0 0 rgba(255, 0, 51, 0.4),
+                0 0 0 20px rgba(255, 0, 51, 0.1),
+                0 0 0 40px rgba(255, 0, 51, 0.05);
+            animation: pulse 2s infinite;
+        }
+
+        .play-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow:
+                    0 0 0 0 rgba(255, 0, 51, 0.4),
+                    0 0 0 20px rgba(255, 0, 51, 0.1),
+                    0 0 0 40px rgba(255, 0, 51, 0.05);
+            }
+            50% {
+                box-shadow:
+                    0 0 0 10px rgba(255, 0, 51, 0.2),
+                    0 0 0 30px rgba(255, 0, 51, 0.05),
+                    0 0 0 50px rgba(255, 0, 51, 0.02);
+            }
+            100% {
+                box-shadow:
+                    0 0 0 0 rgba(255, 0, 51, 0.4),
+                    0 0 0 20px rgba(255, 0, 51, 0.1),
+                    0 0 0 40px rgba(255, 0, 51, 0.05);
+            }
+        }
+
+        .play-icon {
+            width: 24px;
+            height: 24px;
+            margin-left: 4px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Content Section */
+        .content-section {
+            position: relative;
+            z-index: 2;
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ff0033, transparent);
+            border-radius: 2px;
+        }
+
+        .movie-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: justify;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-section {
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+            }
+
+            .movie-poster-container {
+                margin-right: 0;
+                margin-bottom: 3rem;
+            }
+
+            .movie-title {
+                font-size: 3rem;
+            }
+
+            .movie-poster {
+                width: 300px;
+                height: 440px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .movie-title {
+                font-size: 2.5rem;
+            }
+
+            .movie-poster {
+                width: 250px;
+                height: 370px;
+            }
+
+            .movie-meta {
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .movie-title {
+                font-size: 2rem;
+            }
+
+            .play-button {
+                width: 80px;
+                height: 80px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading State -->
+    <div id="loadingScreen" class="loading-container">
+        <div class="modern-loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+        </div>
+        <div class="loading-text">Đang tải thông tin phim...</div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" style="display: none;">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-background"></div>
+
+            <div class="movie-poster-container">
+                <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400&h=600&fit=crop" alt="Movie Poster" class="movie-poster">
+
+                <div class="play-button-container">
+                    <button class="play-button" onclick="playTrailer()">
+                        <svg class="play-icon" viewBox="0 0 24 24" fill="white">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="movie-info">
+                <h1 class="movie-title">Avatar: The Way of Water</h1>
+
+                <div class="movie-meta">
+                    <div class="meta-item">
+                        <svg class="meta-icon" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        <span>192 phút</span>
+                    </div>
+                    <div class="meta-item">
+                        <svg class="meta-icon" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        <span>8.5/10</span>
+                    </div>
+                    <div class="meta-item">
+                        <svg class="meta-icon" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                        </svg>
+                        <span>Mỹ</span>
+                    </div>
+                </div>
+
+                <div class="movie-genres">
+                    <span class="genre-tag">Hành Động</span>
+                    <span class="genre-tag">Khoa Học Viễn Tưởng</span>
+                    <span class="genre-tag">Phiêu Lưu</span>
+                    <span class="genre-tag">Gia Đình</span>
+                </div>
+
+                <div class="movie-cast">
+                    <div class="cast-label">Đạo diễn:</div>
+                    <div class="cast-names">James Cameron</div>
+                </div>
+
+                <div class="movie-cast">
+                    <div class="cast-label">Diễn viên:</div>
+                    <div class="cast-names">Sam Worthington, Zoe Saldana, Sigourney Weaver, Stephen Lang</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movie Description Section -->
+        <section class="content-section">
+            <h2 class="section-title">Nội Dung Phim</h2>
+            <div class="movie-description">
+                Sau hơn một thập kỷ kể từ các sự kiện của phần phim đầu tiên, "Avatar: The Way of Water" kể câu chuyện về gia đình Sully (Jake, Neytiri và các con của họ), những khó khăn theo bước họ, những nỗ lực họ thực hiện để đảm bảo an toàn cho nhau, những trận chiến họ chiến đấu để sống sót, và những thảm kịch họ chịu đựng. Được thiết lập hơn một thập kỷ sau các sự kiện của phim đầu tiên, "Avatar: The Way of Water" bắt đầu kể câu chuyện về gia đình Sully, khán giả sẽ được chứng kiến một hành trình tuyệt vời với những bối cảnh dưới nước tuyệt đẹp.
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Simulate loading
+        setTimeout(() => {
+            document.getElementById('loadingScreen').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+        }, 3000);
+
+        function playTrailer() {
+            alert('Mở trailer phim!');
+            // Thêm logic mở trailer ở đây
+        }
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.movie-meta, .movie-genres, .movie-cast');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

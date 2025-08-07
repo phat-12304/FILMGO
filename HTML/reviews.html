@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đánh giá phim - FilmGo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton:wght@400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #141414 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            font-weight: 400;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            flex: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #ff0033, #cc0028);
+            border-radius: 50px;
+            font-family: 'Anton', sans-serif;
+            font-weight: 400;
+            font-size: 1.8rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 25px rgba(255, 0, 51, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .logo:hover::before {
+            left: 100%;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(255, 0, 51, 0.5);
+        }
+
+        .movie-title-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .movie-name {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: #ff0033;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .movie-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .page-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #ff0033;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .main-content {
+            background: rgba(24, 24, 27, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ff0033;
+            border-radius: 16px;
+            padding: 50px;
+            color: #ffffff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 0, 51, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff0033, transparent);
+            opacity: 0.7;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 51, 0.8), transparent);
+            margin: 40px 0;
+        }
+
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .movie-info-section {
+            margin-bottom: 40px;
+        }
+
+        .movie-info-card {
+            text-align: center;
+        }
+
+        .movie-description {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .movie-poster {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid #ff0033;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(255, 0, 51, 0.2);
+        }
+
+        .movie-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .movie-poster-text {
+            font-size: 1.1rem;
+            color: #9ca3af;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .review-section {
+            margin-top: 40px;
+        }
+
+        .satisfaction-level {
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .satisfaction-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        .satisfaction-value {
+            color: #ff0033;
+            font-weight: 700;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .star {
+            font-size: 36px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: rgba(255, 255, 255, 0.3);
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .star:hover,
+        .star.active {
+            color: #ff0033;
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 8px rgba(255, 0, 51, 0.6));
+        }
+
+        .review-form {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+
+        .form-textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-size: 1rem;
+            font-family: 'Lato', sans-serif;
+            resize: vertical;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: #ff0033;
+            box-shadow: 0 0 0 4px rgba(255, 0, 51, 0.1);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .form-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .submit-btn {
+            align-self: center;
+            background: linear-gradient(135deg, #ff0033, #cc0028);
+            color: #ffffff;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(255, 0, 51, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #ff1a4d, #e6002e);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(255, 0, 51, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .loading-animation {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+            display: none;
+            animation: slideIn 0.5s ease;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        /* Tablet Landscape (1024px and below) */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .main-content {
+                padding: 40px 30px;
+            }
+
+            .page-title {
+                font-size: 3rem;
+            }
+
+            .movie-name {
+                font-size: 2.4rem;
+                letter-spacing: 2px;
+            }
+
+            .logo {
+                font-size: 1.6rem;
+                padding: 10px 20px;
+            }
+        }
+
+        /* Tablet Portrait (768px and below) */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 12px;
+            }
+
+            .header {
+                margin-bottom: 35px;
+            }
+
+            .main-content {
+                padding: 25px 16px;
+                margin: 0 4px;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+                margin-bottom: 12px;
+            }
+
+            .movie-name {
+                font-size: 2rem;
+                letter-spacing: 1.5px;
+                margin-bottom: 6px;
+            }
+
+            .movie-subtitle {
+                font-size: 1rem;
+            }
+
+            .movie-title-header {
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+                padding: 8px 16px;
+                letter-spacing: 1.5px;
+            }
+
+            .logo-container {
+                margin-bottom: 25px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .star {
+                font-size: 28px;
+            }
+
+            .rating-stars {
+                gap: 10px;
+            }
+
+            .submit-btn {
+                width: 100%;
+                max-width: 300px;
+                padding: 14px 32px;
+                font-size: 1rem;
+            }
+
+            .satisfaction-text {
+                font-size: 1.1rem;
+            }
+
+            .form-textarea {
+                min-height: 150px;
+                padding: 16px;
+            }
+        }
+
+        /* Mobile Large (480px and below) */
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px 8px;
+            }
+
+            .header {
+                margin-bottom: 25px;
+            }
+
+            .main-content {
+                padding: 20px 12px;
+                border-radius: 12px;
+                margin: 0 4px;
+            }
+
+            .page-title {
+                font-size: 2rem;
+                letter-spacing: 1px;
+                margin-bottom: 10px;
+            }
+
+            .page-subtitle {
+                font-size: 1rem;
+            }
+
+            .movie-name {
+                font-size: 1.6rem;
+                letter-spacing: 1px;
+                margin-bottom: 4px;
+            }
+
+            .movie-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .movie-title-header {
+                margin-bottom: 25px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+                padding: 6px 14px;
+                letter-spacing: 1px;
+            }
+
+            .logo-container {
+                margin-bottom: 20px;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+                margin-bottom: 20px;
+            }
+
+            .star {
+                font-size: 24px;
+            }
+
+            .rating-stars {
+                gap: 8px;
+                margin-bottom: 25px;
+            }
+
+            .satisfaction-text {
+                font-size: 1rem;
+                margin-bottom: 15px;
+            }
+
+            .form-label {
+                font-size: 1rem;
+            }
+
+            .form-textarea {
+                min-height: 130px;
+                padding: 14px;
+                font-size: 0.95rem;
+            }
+
+            .submit-btn {
+                width: 100%;
+                max-width: 100%;
+                padding: 12px 24px;
+                font-size: 0.95rem;
+                letter-spacing: 0.5px;
+            }
+
+            .divider {
+                margin: 30px 0;
+            }
+
+            .movie-poster {
+                height: 220px;
+                margin-bottom: 20px;
+                max-width: 300px;
+            }
+
+            .movie-description {
+                font-size: 1rem;
+            }
+        }
+
+        /* Mobile Small (360px and below) */
+        @media (max-width: 360px) {
+            .container {
+                padding: 12px 6px;
+            }
+
+            .main-content {
+                padding: 16px 10px;
+                margin: 0 2px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .movie-name {
+                font-size: 1.4rem;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+                padding: 5px 12px;
+            }
+
+            .star {
+                font-size: 22px;
+            }
+
+            .rating-stars {
+                gap: 6px;
+            }
+
+            .form-textarea {
+                min-height: 120px;
+                padding: 12px;
+            }
+
+            .movie-poster {
+                height: 180px;
+                max-width: 250px;
+            }
+
+            .movie-description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo">FilmGo</div>
+            </div>
+            <h1 class="page-title">Đánh Giá Phim</h1>
+            <p class="page-subtitle">Chia sẻ trải nghiệm của bạn</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Thông tin phim -->
+            <div class="movie-info-section">
+                <div class="movie-info-card">
+                    <h2 class="section-title">Detective Conan</h2>
+                    <p class="movie-description">Thám Tử Lừng Danh</p>
+                    <div class="movie-poster">
+                        <img
+                            src="conan-28-dai-dien-e1740715024411.jpeg"
+                            alt="Detective Conan Poster"
+                            loading="lazy"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Form đánh giá -->
+            <div class="review-section">
+                <div class="satisfaction-level">
+                    <div class="satisfaction-text">Mức độ hài lòng: <span class="satisfaction-value" id="satisfaction-display">Tạm</span></div>
+                    <div class="rating-stars">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                </div>
+
+                <form class="review-form" id="reviewForm">
+                    <div class="form-group">
+                        <label class="form-label">Nội dung đánh giá:</label>
+                        <textarea
+                            class="form-textarea"
+                            placeholder="Chia sẻ cảm nhận của bạn về bộ phim này..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-text">Gửi Đánh Giá</span>
+                        <span class="loading-animation" style="display: none;"></span>
+                    </button>
+                </form>
+
+                <div class="success-message" id="successMessage">
+                    Cảm ơn bạn đã đánh giá! Đánh giá của bạn đã được gửi thành công.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Xử lý đánh giá sao
+        const stars = document.querySelectorAll('.star');
+        const satisfactionDisplay = document.getElementById('satisfaction-display');
+        let currentRating = 3; // Mặc định 3 sao
+
+        const satisfactionLevels = {
+            1: 'Rất không hài lòng',
+            2: 'Không hài lòng',
+            3: 'Tạm',
+            4: 'Hài lòng',
+            5: 'Rất hài lòng'
+        };
+
+        // Khởi tạo mặc định
+        updateStars(currentRating);
+
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                currentRating = rating;
+                updateStars(rating);
+                satisfactionDisplay.textContent = satisfactionLevels[rating];
+            });
+
+            star.addEventListener('mouseenter', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                updateStars(rating);
+            });
+
+            star.addEventListener('mouseleave', function() {
+                updateStars(currentRating);
+            });
+        });
+
+        function updateStars(rating) {
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Xử lý form submit
+        const reviewForm = document.getElementById('reviewForm');
+        const submitBtn = reviewForm.querySelector('.submit-btn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const loadingAnimation = submitBtn.querySelector('.loading-animation');
+        const successMessage = document.getElementById('successMessage');
+
+        reviewForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Hiển thị loading
+            btnText.style.display = 'none';
+            loadingAnimation.style.display = 'inline-block';
+            submitBtn.disabled = true;
+
+            // Giả lập gửi dữ liệu
+            setTimeout(() => {
+                // Ẩn loading
+                btnText.style.display = 'inline';
+                loadingAnimation.style.display = 'none';
+                submitBtn.disabled = false;
+
+                // Hiển thị thông báo thành công
+                successMessage.style.display = 'block';
+
+                // Reset form
+                reviewForm.reset();
+                currentRating = 3;
+                updateStars(currentRating);
+                satisfactionDisplay.textContent = satisfactionLevels[currentRating];
+
+                // Ẩn thông báo sau 3 giây
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 3000);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

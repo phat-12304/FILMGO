@@ -1,0 +1,372 @@
+/* Dropdown animation - Cải thiện để mượt mà hơn như thư viện */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    margin-top: -10px;
+    pointer-events: none;
+  }
+  70% {
+    transform: translateY(2px) scale(1.01);
+    margin-top: 2px;
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    margin-top: 0.5rem;
+    pointer-events: auto;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+    visibility: hidden;
+  }
+}
+
+/* Mobile menu slide animation */
+@keyframes slideInRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInOverlay {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: slideInRight 0.3s cubic-bezier(0.17, 0.67, 0.28, 1.0) forwards;
+  transform-origin: top right;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.15));
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.3),
+    0 6px 10px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  will-change: transform, opacity, filter;
+}
+
+/* Mobile menu animations */
+.mobile-menu-overlay {
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+.mobile-menu-drawer {
+  animation: slideInRight 0.3s cubic-bezier(0.17, 0.67, 0.28, 1.0);
+}
+
+/* Mobile menu item hover effects */
+.mobile-menu-item {
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: translateX(0);
+  position: relative;
+  overflow: hidden;
+}
+
+.mobile-menu-item:hover {
+  transform: translateX(8px);
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.mobile-menu-item:hover i {
+  transform: scale(1.1);
+  color: #ef4444;
+}
+
+.mobile-menu-item i {
+  transition: all 0.2s ease;
+  width: 20px;
+  text-align: center;
+}
+
+/* Mobile menu transitions */
+.mobile-menu-container {
+  transition: all 0.3s ease-in-out;
+}
+
+.mobile-menu-drawer {
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.mobile-menu-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Visible state */
+.mobile-menu-visible .mobile-menu-drawer {
+  transform: translateX(0);
+}
+
+.mobile-menu-visible .mobile-menu-overlay {
+  opacity: 1;
+}
+
+/* Mobile specific styles */
+@media (max-width: 767px) {
+  /* Mobile menu drawer */
+  .mobile-menu-drawer {
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    right: 0;
+  }
+
+  /* Mobile search input */
+  .mobile-search-input {
+    height: 48px;
+    font-size: 16px;
+    border-radius: 24px;
+  }
+
+  /* Mobile menu items */
+  .mobile-menu-item {
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Mobile user section */
+  .mobile-user-section {
+    padding: 1rem;
+    border-top: 1px solid rgba(75, 85, 99, 0.5);
+  }
+
+  /* Mobile user info */
+  .mobile-user-info {
+    background-color: rgba(31, 41, 55, 0.8);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Mobile buttons */
+  .mobile-button {
+    height: 48px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  /* Mobile menu header */
+  .mobile-menu-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(75, 85, 99, 0.5);
+  }
+
+  /* Mobile search section */
+  .mobile-search-section {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(75, 85, 99, 0.5);
+  }
+
+  /* Mobile navigation section */
+  .mobile-nav-section {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    overflow-y: auto;
+  }
+}
+
+/* Tablet specific styles */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Hamburger button positioning for tablet */
+  .hamburger-tablet {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* Logo positioning for tablet */
+  .logo-tablet {
+    margin-left: 1rem;
+  }
+
+  /* Mobile menu drawer width for tablet */
+  .tablet-menu-drawer {
+    width: 80%;
+    max-width: 500px;
+  }
+
+  /* Search input sizing for tablet */
+  .tablet-search-input {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  /* Menu items spacing for tablet */
+  .tablet-menu-item {
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+  }
+
+  /* Mobile menu header for tablet */
+  .mobile-menu-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(75, 85, 99, 0.5);
+  }
+
+  /* Mobile search section for tablet */
+  .mobile-search-section {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(75, 85, 99, 0.5);
+  }
+
+  /* Mobile navigation section for tablet */
+  .mobile-nav-section {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    overflow-y: auto;
+  }
+
+  /* Mobile user section for tablet */
+  .mobile-user-section {
+    padding: 1rem;
+    border-top: 1px solid rgba(75, 85, 99, 0.5);
+  }
+
+  /* Mobile user info for tablet */
+  .mobile-user-info {
+    background-color: rgba(31, 41, 55, 0.8);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Mobile buttons for tablet */
+  .mobile-button {
+    height: 48px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+}
+
+/* User dropdown styles */
+#user-menu-container {
+  position: relative;
+  z-index: 100;
+}
+
+.user-dropdown-menu {
+  backface-visibility: hidden;
+  perspective: 1000px;
+  border: 1px solid rgba(82, 82, 82, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+}
+
+/* User info section */
+.user-info {
+  background-color: rgba(30, 30, 30, 0.7);
+  transition: all 0.2s ease;
+}
+
+/* User avatar styles */
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f81c2e;
+  transition: all 0.25s ease-out;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.user-avatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(248, 28, 46, 0.7);
+  border-width: 2.5px;
+}
+
+.user-menu-button {
+  transition: all 0.2s cubic-bezier(0.17, 0.67, 0.28, 1.0);
+  position: relative;
+  padding: 4px 8px;
+  border-radius: 24px;
+}
+
+.user-menu-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.user-menu-button:active {
+  transform: translateY(1px);
+}
+
+/* Menu item hover effect */
+.menu-item {
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.17, 0.67, 0.28, 1.0);
+  overflow: hidden;
+  border-left: 0px solid white;
+  margin: 2px 4px;
+  border-radius: 6px;
+}
+
+.menu-item:hover {
+  background-color: rgba(248, 28, 46, 0.85);
+  border-left: 3px solid white;
+  transform: translateX(2px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.menu-item a, .menu-item button {
+  transition: all 0.2s cubic-bezier(0.17, 0.67, 0.28, 1.0);
+}
+
+.menu-item:hover a, .menu-item:hover button {
+  padding-left: 16px;
+}
+
+.menu-item i {
+  transition: transform 0.2s ease;
+}
+
+.menu-item:hover i {
+  transform: translateX(2px);
+}
+
+/* Icon animation */
+.icon-rotate {
+  transition: transform 0.3s cubic-bezier(0.17, 0.67, 0.28, 1.0);
+}
+
+.icon-rotate.active {
+  transform: rotate(180deg);
+}

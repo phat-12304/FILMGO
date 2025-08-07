@@ -1,0 +1,1226 @@
+/* Custom class để thay thế w-screen */
+.full-width-line {
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  transition: all 0.3s ease;
+}
+
+/* Style cho suất chiếu được chọn */
+.selected-showtime {
+  border-color: #ff0033 !important;
+  color: #ff0033 !important;
+  background-color: rgba(255, 0, 51, 0.1) !important;
+  box-shadow: 0 0 10px rgba(255, 0, 51, 0.3) !important;
+  transform: scale(1.02) !important;
+}
+
+/* ===== COMMON STYLES (Áp dụng cho tất cả devices) ===== */
+/* Style cho suất chiếu được chọn */
+.selected-showtime {
+  border-color: #ff0033 !important;
+  color: #ff0033 !important;
+  background-color: rgba(255, 0, 51, 0.1) !important;
+  box-shadow: 0 0 10px rgba(255, 0, 51, 0.3) !important;
+  transform: scale(1.02) !important;
+}
+
+/* Style cho ngày được chọn */
+.selected-date {
+  border-color: #ff0033 !important;
+  color: #ff0033 !important;
+  background-color: rgba(255, 0, 51, 0.1) !important;
+  box-shadow: 0 0 10px rgba(255, 0, 51, 0.3) !important;
+  transform: scale(1.02) !important;
+  position: relative !important;
+}
+
+.selected-date::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid #ff0033;
+  border-radius: 8px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+
+
+/* ===== DESKTOP STYLES (min-width: 769px) ===== */
+@media (min-width: 769px) {
+  /* Đảm bảo nút ĐẶT VÉ không bị xuống hàng trên desktop */
+  .movie-booking-section button[class*="px-8"] {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    min-width: fit-content !important;
+  }
+
+  .movie-booking-section .flex.items-center.gap-6 {
+    gap: 1.5rem !important;
+  }
+
+  /* Đảm bảo 3 box có vị trí bằng nhau */
+  .movie-booking-section .flex.items-center.gap-6 > * {
+    flex: 0 0 auto !important;
+    align-self: center !important;
+  }
+
+  /* Tạm tính box */
+  .movie-booking-section .text-white.text-center {
+    min-width: 120px !important;
+    text-align: center !important;
+  }
+
+    /* Đảm bảo movie info có đủ không gian cho tên phim dài */
+  .movie-booking-section .flex.flex-col.flex-1 {
+    max-width: 50% !important;
+    min-width: 300px !important;
+  }
+
+  /* Đảm bảo tên phim hiển thị đầy đủ như hình 2 */
+  .movie-booking-section h1.font-anton-25 {
+    line-height: 1.1 !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto !important;
+    white-space: normal !important;
+    display: block !important;
+    max-height: none !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+  }
+}
+
+/* ===== TABLET STYLES (768px - 1024px) ===== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .movie-booking-section button[class*="px-8"] {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    font-size: 0.875rem !important;
+  }
+
+  .movie-booking-section .flex.items-center.gap-6 {
+    gap: 1rem !important;
+  }
+
+  /* Tạm tính box trên tablet */
+  .movie-booking-section .text-white.text-center {
+    min-width: 100px !important;
+    text-align: center !important;
+  }
+
+    /* Movie info trên tablet */
+  .movie-booking-section .flex.flex-col.flex-1 {
+    max-width: 75% !important;
+    min-width: 300px !important;
+  }
+
+  /* Tên phim trên tablet */
+  .movie-booking-section h1.font-anton-25 {
+    line-height: 1.1 !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto !important;
+    white-space: normal !important;
+    display: block !important;
+    max-height: none !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+  }
+
+  /* Responsive cho poster và thông tin phim trên tablet */
+  /* Poster nhỏ hơn trên tablet */
+  .relative.-mt-12.md\:-mt-\[138px\].md\:ml-\[18px\].flex.justify-center img {
+    width: 320px !important;
+    height: 480px !important;
+  }
+
+  /* Thông tin phim nhỏ hơn trên tablet */
+  .flex-1.mt-2.md\:mt-9 h1.font-anton-40.uppercase.mb-8 {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .flex-1.mt-2.md\:mt-9 .flex.flex-col.text-gray-300.text-base.space-y-8 {
+    gap: 0.75rem !important;
+  }
+
+  .flex-1.mt-2.md\:mt-9 .flex.flex-col.text-gray-300.text-base.space-y-8 p {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .flex-1.mt-2.md\:mt-9 .flex.flex-col.text-gray-300.text-base.space-y-8 .font-lato-medium-20 {
+    font-size: 0.875rem !important;
+  }
+
+  /* Giảm khoảng cách giữa các phần tử trong thông tin phim */
+  .flex-1.mt-2.md\:mt-9 .flex.flex-col.text-gray-300.text-base.space-y-8 > * {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .flex-1.mt-2.md\:mt-9 .flex.flex-col.text-gray-300.text-base.space-y-8 > *:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Genre buttons nhỏ hơn trên tablet */
+  .flex-1.mt-2.md\:mt-9 .flex.flex-wrap.gap-3.py-2 span {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Khoảng cách giữa poster và thông tin phim */
+  .flex.flex-col.md\:flex-row.gap-4.sm\:gap-\[80px\] {
+    gap: 2rem !important;
+  }
+
+  /* Margin top của poster trên tablet */
+  .relative.-mt-12.md\:-mt-\[138px\].md\:ml-\[18px\].flex.justify-center {
+    margin-top: -100px !important;
+  }
+
+  /* Responsive cho lịch chiếu trên tablet */
+  /* Thu nhỏ tiêu đề lịch chiếu */
+  .font-anton-40.uppercase.mb-8.text-center.text-white {
+    font-size: 2rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  /* Thu nhỏ box lịch chiếu trên tablet */
+  .schedule-box.border-2.border-white.rounded-lg.w-\[90px\].h-\[56px\].md\:w-\[207px\].md\:h-\[114px\] {
+    width: 140px !important;
+    height: 80px !important;
+  }
+
+  /* Thu nhỏ text trong box lịch chiếu */
+  .schedule-box .font-bold.text-base.md\:text-xl.leading-none {
+    font-size: 1rem !important;
+  }
+
+  .schedule-box .text-xs.md\:text-base.mt-1 {
+    font-size: 0.75rem !important;
+    margin-top: 0.25rem !important;
+  }
+
+  /* Thu nhỏ khoảng cách giữa các box lịch chiếu */
+  .schedule-slider.mt-10.md\:flex.md\:flex-row.md\:justify-center.md\:gap-12 {
+    gap: 1rem !important;
+  }
+
+  /* Thu nhỏ margin top của schedule slider */
+  .schedule-slider.mt-10 {
+    margin-top: 1.5rem !important;
+  }
+
+  /* Responsive cho phần chọn suất chiếu */
+  .font-anton-40.uppercase.text-center.text-white.mb-8 {
+    font-size: 2rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  /* Thu nhỏ border container của suất chiếu */
+  .border-2.border-white.rounded-lg.p-8.mt-10 {
+    padding: 1.5rem !important;
+    margin-top: 1.5rem !important;
+  }
+
+  /* Thu nhỏ grid suất chiếu */
+  .grid.grid-cols-5.gap-6 {
+    gap: 1rem !important;
+  }
+
+  /* Thu nhỏ button suất chiếu */
+  .grid.grid-cols-5.gap-6 button {
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.875rem !important;
+  }
+
+  /* Responsive cho phần chọn loại vé */
+  .grid.grid-cols-12.gap-x-8.max-w-\[1440px\].mx-auto.mt-10.ticket-type-list {
+    gap: 1rem !important;
+    margin-top: 1.5rem !important;
+  }
+
+  /* Thu nhỏ box loại vé */
+  .col-span-4.border-2.border-white.rounded-lg.p-6.h-\[171px\] {
+    padding: 1rem !important;
+    height: 140px !important;
+  }
+
+  /* Thu nhỏ text trong box loại vé */
+  .col-span-4 .text-white.text-lg.font-bold {
+    font-size: 1rem !important;
+  }
+
+  .col-span-4 .text-\[#ff0033\].font-bold {
+    font-size: 0.875rem !important;
+  }
+
+  /* Thu nhỏ quantity selector trong box loại vé */
+  .col-span-4 .flex.items-center.justify-center.w-\[120px\].h-10 {
+    width: 100px !important;
+    height: 32px !important;
+  }
+
+  .col-span-4 .flex.items-center.justify-center.w-\[120px\].h-10 button {
+    width: 32px !important;
+    font-size: 1rem !important;
+  }
+
+  .col-span-4 .flex.items-center.justify-center.w-\[120px\].h-10 span {
+    font-size: 0.875rem !important;
+  }
+
+  /* Responsive cho combo và đồ uống trên tablet */
+  /* Chuyển từ 3 cột xuống 2 cột trên tablet */
+  .grid.grid-cols-2.md\:grid-cols-3.gap-x-2.gap-y-4.md\:gap-x-16.md\:gap-y-12 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* ===== MOBILE STYLES (max-width: 767px) ===== */
+@media (max-width: 767px) {
+  /* Đảm bảo nút ĐẶT VÉ trên mobile không bị ảnh hưởng bởi desktop styles */
+  .movie-booking-section button[class*="px-8"] {
+    white-space: normal !important;
+    flex-shrink: 1 !important;
+    min-width: auto !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.875rem !important;
+  }
+
+  .movie-booking-section .flex.items-center.gap-6 {
+    gap: 0.5rem !important;
+  }
+
+  /* Tạm tính box trên mobile */
+  .movie-booking-section .text-white.text-center {
+    min-width: auto !important;
+    text-align: center !important;
+  }
+
+  /* Movie info trên mobile có thể chiếm toàn bộ không gian */
+  .movie-booking-section .flex.flex-col.flex-1 {
+    max-width: 100% !important;
+    min-width: auto !important;
+  }
+
+  /* Tên phim trên mobile */
+  .movie-booking-section h1.font-anton-25 {
+    line-height: 1.1 !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto !important;
+    white-space: normal !important;
+    display: block !important;
+    max-height: none !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+    font-size: 1.125rem !important;
+  }
+
+  /* Responsive cho suất chiếu được chọn trên mobile */
+  .selected-showtime {
+    transform: scale(1.01) !important;
+    box-shadow: 0 0 8px rgba(255, 0, 51, 0.4) !important;
+  }
+
+  /* Responsive cho ngày được chọn trên mobile */
+  .selected-date {
+    transform: scale(1.01) !important;
+    box-shadow: 0 0 8px rgba(255, 0, 51, 0.4) !important;
+  }
+}
+
+/* Hoặc sử dụng relative positioning */
+.container-full-width::before,
+.container-full-width::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 1px;
+  background-color: white;
+}
+
+.container-full-width::before {
+  top: 0;
+}
+
+.container-full-width::after {
+  bottom: 0;
+}
+
+.container-full-width {
+  position: relative;
+  padding: 2rem 0;
+}
+
+/* Tối ưu hiệu ứng cho summary bar */
+.movie-booking-section {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, position;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  /* Đảm bảo không bị layout shift */
+  min-height: 80px;
+}
+
+.movie-booking-section.fixed {
+  position: fixed !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  z-index: 50 !important;
+  width: 100% !important;
+  background: rgb(24 24 27) !important;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3) !important;
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Đảm bảo không bị che bởi các element khác */
+  isolation: isolate;
+}
+
+.movie-booking-section.static {
+  position: static !important;
+  animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Đảm bảo không có margin/padding không mong muốn */
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Đảm bảo nội dung bên trong không bị giật */
+.movie-booking-section .max-w-7xl {
+  transition: none;
+}
+
+.movie-booking-section .full-width-line {
+  transition: opacity 0.2s ease;
+}
+
+/* Tối ưu cho mobile */
+@media (max-width: 768px) {
+  .movie-booking-section {
+    transition: none;
+    min-height: auto;
+  }
+
+  .movie-booking-section.fixed {
+    animation: none;
+    position: static !important;
+  }
+
+  .movie-booking-section.static {
+    animation: none;
+  }
+}
+
+/* Thêm padding bottom cho body khi summary bar sticky để tránh che nội dung */
+body.summary-sticky {
+  padding-bottom: 100px;
+}
+
+.loader-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #ff0033;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Custom styling cho Fancybox popup */
+.custom-fancybox-popup .fancybox__content {
+  padding: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+.custom-fancybox-popup .fancybox__backdrop {
+  background: rgba(0, 0, 0, 0.7) !important;
+}
+
+.custom-fancybox-popup .fancybox__container {
+  z-index: 9999 !important;
+}
+
+/* Styling đặc biệt cho popup lỗi loại ghế */
+.seat-error-popup .fancybox__content {
+  border: 3px solid #ff0033 !important;
+  box-shadow: 0 8px 30px rgba(255, 0, 51, 0.3) !important;
+}
+
+/* Animation cho popup */
+.fancybox-fadeIn {
+  animation: fancyboxFadeIn 0.3s ease-out;
+}
+
+.fancybox-fadeOut {
+  animation: fancyboxFadeOut 0.2s ease-in;
+}
+
+@keyframes fancyboxFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fancyboxFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+}
+
+/* Responsive cho popup trên mobile */
+@media (max-width: 768px) {
+  .custom-fancybox-popup .fancybox__content {
+    margin: 20px !important;
+    max-width: calc(100vw - 40px) !important;
+  }
+
+  .custom-fancybox-popup .fancybox__content > div {
+    padding: 24px 32px !important;
+    font-size: 1.1rem !important;
+  }
+
+  .seat-error-popup .fancybox__content > div {
+    padding: 30px 35px !important;
+  }
+}
+
+/* Timer styles */
+/* Timer styles were here, but are now handled by Tailwind's utility classes in the HTML. */
+
+/* Seat state styles */
+.seat-available {
+  background-color: white;
+  color: #ff0033;
+  transition: all 0.2s ease;
+}
+
+
+
+.seat-selected {
+  background-color: #ff0033;
+  color: white;
+}
+
+.seat-booked {
+  background-color: #6b7280;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Ghế đã đặt - màu xám */
+.seat-booked,
+.bg-gray-600 {
+  background-color: #6b7280 !important;
+  color: #9ca3af !important;
+  cursor: not-allowed !important;
+  border-color: #4b5563 !important;
+}
+
+/* Ghế đang giữ - màu đỏ */
+.seat-held,
+.bg-\[#ff0033\] {
+  background-color: #ff0033 !important;
+  color: white !important;
+}
+
+/* Ghế còn trống - màu trắng */
+.seat-available,
+.bg-white {
+  background-color: white !important;
+}
+
+/* Ghế đôi - có border đỏ */
+.seat-double {
+  border: 2px solid #ff0033 !important;
+}
+
+/* Animation cho ghế khi thay đổi trạng thái */
+.seat-transition {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hiệu ứng pulse cho ghế đang được giữ */
+.seat-held-pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.loader-spinner-seat {
+  display: inline-block;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+}
+.loader-spinner-seat div {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ff0033;
+  border-radius: 50%;
+  animation: loader-spinner-seat-bounce 1.2s linear infinite;
+}
+.loader-spinner-seat div:nth-child(1) { left: 10px; top: 1px; animation-delay: 0s; }
+.loader-spinner-seat div:nth-child(2) { left: 15px; top: 4px; animation-delay: -0.15s; }
+.loader-spinner-seat div:nth-child(3) { left: 18px; top: 10px; animation-delay: -0.3s; }
+.loader-spinner-seat div:nth-child(4) { left: 15px; top: 15px; animation-delay: -0.45s; }
+.loader-spinner-seat div:nth-child(5) { left: 10px; top: 18px; animation-delay: -0.6s; }
+.loader-spinner-seat div:nth-child(6) { left: 4px; top: 15px; animation-delay: -0.75s; }
+.loader-spinner-seat div:nth-child(7) { left: 1px; top: 10px; animation-delay: -0.9s; }
+.loader-spinner-seat div:nth-child(8) { left: 4px; top: 4px; animation-delay: -1.05s; }
+
+@keyframes loader-spinner-seat-bounce {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (max-width: 768px) {
+  #movie-background {
+    height: 200px !important;
+    min-height: 200px !important;
+    max-width: 100vw !important;
+    margin-top: 56px !important; /* align with header height */
+    border-radius: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #000 !important;
+  }
+  #movie-background img {
+    object-fit: contain !important;
+    width: 100vw !important;
+    height: 100% !important;
+    min-height: 200px !important;
+    max-width: 100vw !important;
+    left: 0 !important;
+    top: 0 !important;
+    border-radius: 0 !important;
+    position: relative !important;
+  }
+  #movie-background > .absolute.inset-0.bg-black.bg-opacity-60 {
+    border-radius: 0 !important;
+  }
+  #movie-background button.z-20.absolute.inset-0.m-auto.w-24.h-24 {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    max-width: 56px !important;
+    max-height: 56px !important;
+  }
+  #movie-background button.z-20.absolute.inset-0.m-auto.w-24.h-24 img {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    max-width: 32px !important;
+    max-height: 32px !important;
+  }
+  .font-anton-40.uppercase.mb-8 {
+    text-align: center !important;
+    font-size: 1.3rem !important;
+    margin-bottom: 8px !important;
+    line-height: 1.3 !important;
+  }
+  .flex.flex-col.text-gray-300.text-base.space-y-8 {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .flex.items-center.gap-3 {
+    margin-top: 12px !important;
+  }
+  h2.font-anton-40.uppercase.mb-4.text-white,
+  h2.font-anton-40.uppercase.mb-8.text-center.text-white {
+    font-size: 1.5rem !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    margin-bottom: 1.5rem !important;
+    margin-top: 1.5rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.5px !important;
+  }
+  p.text-white.text-base.leading-relaxed.text-justify.mt-10 {
+    max-width: 80vw !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: justify !important;
+  }
+
+  /* Đảm bảo cả hai heading có cùng kích thước và khoảng cách trên mobile */
+  h2.font-anton-40.uppercase.mb-8.text-center.text-white {
+    font-size: 1.5rem !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    margin-bottom: 1.5rem !important;
+    margin-top: 1.5rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.5px !important;
+  }
+}
+
+/* Responsive cho màn hình nhỏ hơn 480px */
+@media (max-width: 480px) {
+  h2.font-anton-40.uppercase.mb-4.text-white,
+  h2.font-anton-40.uppercase.mb-8.text-center.text-white {
+    font-size: 1.4rem !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    margin-bottom: 1.2rem !important;
+    margin-top: 1.2rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.3px !important;
+  }
+}
+
+/* Hiệu ứng kéo trượt mượt mà cho lịch chiếu trên mobile */
+@media (max-width: 1024px) {
+  .schedule-scroll-snap {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    transition: scroll-behavior 0.3s;
+  }
+  .schedule-scroll-snap::-webkit-scrollbar {
+    display: none;
+  }
+  .schedule-box {
+    scroll-snap-align: start;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  .schedule-box:active {
+    transform: scale(0.97);
+  }
+  .schedule-slider .slick-slide {
+    width: 300px !important;
+    display: flex !important;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Responsive loại vé: chỉ áp dụng cho ticket-type-list */
+  .ticket-type-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    padding: 0 !important;
+  }
+  .ticket-type-list > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box;
+    height: auto !important;
+    border: 2px solid #fff !important;
+    background: transparent !important;
+  }
+  .ticket-type-list > div > .flex.flex-col.gap-1 {
+    align-items: flex-start !important;
+    justify-content: center !important;
+    flex: 1 1 auto !important;
+    font-size: 1rem !important;
+    gap: 2px !important;
+  }
+  .ticket-type-list > div > .flex.justify-between.items-center {
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    flex: 0 0 auto !important;
+  }
+  .ticket-type-list > div > .flex.justify-between.items-center > .flex.items-center.justify-center {
+    width: 96px !important;
+    height: 36px !important;
+    font-size: 1rem !important;
+    background: #222 !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+  .ticket-type-list > div > .flex.justify-between.items-center > .flex.items-center.justify-center > button {
+    width: 32px !important;
+    height: 36px !important;
+    font-size: 1.2rem !important;
+    background: transparent !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .ticket-type-list > div > .flex.justify-between.items-center > .flex.items-center.justify-center > span {
+    font-size: 1.1rem !important;
+    color: #fff !important;
+    min-width: 24px !important;
+    text-align: center !important;
+    display: inline-block !important;
+  }
+
+  /* Responsive cho box lịch chiếu và button suất chiếu (khôi phục lại) */
+  .schedule-box {
+    min-width: 30vw !important;
+    max-width: 30vw !important;
+    width: 30vw !important;
+    height: 70px !important;
+    font-size: 1rem !important;
+    padding: 0 !important;
+    margin: 0 12px !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px !important;
+    box-sizing: border-box;
+  }
+  .schedule-box span {
+    font-size: 1rem !important;
+    line-height: 1.2 !important;
+  }
+  /* Responsive cho button chọn suất chiếu */
+  .grid.grid-cols-5.gap-6 > button {
+    min-width: 56px !important;
+    max-width: 56px !important;
+    width: 56px !important;
+    height: 48px !important;
+    font-size: 1rem !important;
+    padding: 0 !important;
+    margin: 0 4px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px !important;
+    box-sizing: border-box;
+  }
+  .ticket-type-list > div {
+    min-height: 90px !important;
+    height: 90px !important;
+    max-height: 90px !important;
+    padding: 8px 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box;
+  }
+  .ticket-type-list > div > .flex.flex-col.gap-1 {
+    font-size: 0.78rem !important;
+    gap: 2px !important;
+    justify-content: center !important;
+    height: 100% !important;
+    max-width: 60vw !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding-left: 2px !important;
+  }
+  .ticket-type-list > div > .flex.justify-between.items-center {
+    height: 100% !important;
+    align-items: center !important;
+  }
+  .ticket-type-list > div > .flex.justify-between.items-center > .flex.items-center.justify-center {
+    height: 36px !important;
+    min-width: 90px !important;
+    max-width: 90px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Responsive cho ghế trong sơ đồ ghế */
+  .seat-available, .seat-selected, .seat-booked, .seat-held, .seat-double {
+    min-width: 18px !important;
+    max-width: 18px !important;
+    width: 18px !important;
+    min-height: 18px !important;
+    max-height: 18px !important;
+    height: 18px !important;
+    font-size: 0.62rem !important;
+    font-weight: 600 !important;
+    padding: 0 !important;
+    margin: 1px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 4px !important;
+    box-sizing: border-box;
+    text-align: center !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  /* Responsive cho hình ảnh màn hình (screen arc) và tiêu đề */
+  .screen-arc, .screen-curve, .screen-image {
+    width: 80vw !important;
+    max-width: 100vw !important;
+    height: 20px !important;
+    margin: 0 auto 6px auto !important;
+    display: block !important;
+  }
+  .screen-label, .screen-title, .screen-text, .screen-caption {
+    font-size: 0.95rem !important;
+    text-align: center !important;
+    margin-bottom: 6px !important;
+    margin-top: 0 !important;
+    display: block !important;
+  }
+  .choose-seat-title, .choose-seat-header, .choose-seat-heading {
+    font-size: 1rem !important;
+    text-align: center !important;
+    margin-bottom: 6px !important;
+    margin-top: 0 !important;
+    display: block !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Ghế đơn: chỉ áp dụng cho button KHÔNG có .seat-double */
+  .grid.grid-cols-12.gap-3.items-center.mt-6 button:not(.seat-double) {
+    min-width: 26px !important;
+    max-width: 26px !important;
+    width: 26px !important;
+    min-height: 26px !important;
+    max-height: 26px !important;
+    height: 26px !important;
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    padding: 0 !important;
+    margin: 1.5px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 3px !important;
+    box-sizing: border-box;
+    text-align: center !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  /* Ghế đôi: override riêng */
+  .grid.grid-cols-12.gap-3.items-center.mt-6 .seat-double {
+    min-width: 55px !important;
+    max-width: 55px !important;
+    width: 55px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    height: 24  px !important;
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    padding: 0 !important;
+    margin: 1.5px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 3px !important;
+    box-sizing: border-box;
+    text-align: center !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Ẩn hàng chữ cái (A, B, C, D, E) trên mobile */
+  .grid.grid-cols-12.items-center > span.text-white.text-lg.font-bold.text-center {
+    display: none !important;
+  }
+  /* Giảm khoảng cách trên dưới giữa các hàng ghế */
+  .grid.grid-cols-12.items-center.mt-6 {
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Chỉ để margin-bottom cho heading, bỏ margin-top/margin-bottom ở block section lớn */
+  h2.font-anton-40.uppercase,
+  h2.font-anton-40.uppercase.mb-8.text-center.text-white,
+  h2.font-anton-40.uppercase.mb-4.text-white {
+    margin-top: 0 !important;
+    margin-bottom: 1rem !important;
+  }
+  .ticket-type-list,
+  .schedule-box,
+  .choose-seat-title,
+  .choose-seat-header,
+  .choose-seat-heading {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Căn giữa các ghế trong hàng */
+  .grid.grid-cols-12.items-center {
+    justify-content: center !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .grid.grid-cols-12.items-center > button,
+  .grid.grid-cols-12.items-center > .seat-double {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Legend trạng thái ghế nằm 1 hàng ngang trên mobile */
+  .mt-8.grid.grid-cols-2.md\:grid-cols-4.gap-4.md\:gap-6.w-full.max-w-xs.md\:max-w-none.mx-auto {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 16px !important;
+  }
+  .mt-8.grid.grid-cols-2.md\:grid-cols-4.gap-4.md\:gap-6.w-full.max-w-xs.md\:max-w-none.mx-auto > div {
+    width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 1 !important;
+  }
+
+  /* Thu nhỏ kích thước ghế và chữ trên mobile */
+  .mt-8.grid.grid-cols-2.md\:grid-cols-4.gap-4.md\:gap-6.w-full.max-w-xs.md\:max-w-none.mx-auto button {
+    height: 16px !important;
+    width: 24px !important;
+    min-width: 24px !important;
+  }
+
+  .mt-8.grid.grid-cols-2.md\:grid-cols-4.gap-4.md\:gap-6.w-full.max-w-xs.md\:max-w-none.mx-auto button.md\:w-28 {
+    width: 32px !important;
+    min-width: 32px !important;
+  }
+
+  .mt-8.grid.grid-cols-2.md\:grid-cols-4.gap-4.md\:gap-6.w-full.max-w-xs.md\:max-w-none.mx-auto span {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    margin-left: 4px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 60px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-booking-section .max-w-7xl.mx-auto.flex.items-center.justify-between.px-1.py-3 {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+    padding: 0.5rem 0.25rem !important;
+  }
+  .movie-booking-section .flex.flex-col.w-\[50\%\] {
+    width: 100% !important;
+    max-width: 100vw !important;
+    flex: none !important;
+    align-items: flex-start !important;
+    overflow: visible !important;
+  }
+  .movie-booking-section h1,
+  .movie-booking-section .font-anton-25 {
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    text-align: left !important;
+    word-break: break-word !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+  .movie-booking-section .flex.items-center.gap-6 {
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 0.25rem !important;
+    width: 100% !important;
+  }
+  .movie-booking-section .text-white.text-sm.mt-2 {
+    margin-top: 0.25rem !important;
+    font-size: 0.85rem !important;
+  }
+  .movie-booking-section .text-white.text-xl.font-bold {
+    font-size: 1rem !important;
+    margin-top: 0.25rem !important;
+  }
+  .movie-booking-section .relative.px-8.py-3.rounded.text-lg.uppercase.font-bold.overflow-hidden.group.border-2.border-red-500.transition-all.duration-300.hover\:bg-red-500 {
+    width: 100% !important;
+    margin-top: 0.5rem !important;
+    font-size: 1rem !important;
+    padding: 0.75rem 0 !important;
+    display: block !important;
+    text-align: center !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Đảm bảo tên phim lấn full chiều rộng */
+  .movie-booking-section .flex.flex-col.w-\[100\%\] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    align-items: flex-start !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .movie-booking-section h1,
+  .movie-booking-section .font-anton-25 {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    text-align: left !important;
+    word-break: break-word !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+  /* Đưa box thời gian giữ vé xuống hàng, nằm ngang với giá tiền */
+  .movie-booking-section .flex.items-center.gap-6 {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+    margin-top: 0.5rem !important;
+  }
+  .movie-booking-section .flex.items-center.gap-6 > .text-white {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 0.5rem !important;
+  }
+  .movie-booking-section .flex.flex-col.items-center.justify-center.text-center.w-36.h-\[68px\] {
+    width: auto !important;
+    max-width: 60% !important;
+    margin-bottom: 0 !important;
+  }
+  .movie-booking-section .text-white.text-xl.font-bold {
+    width: auto !important;
+    max-width: 40% !important;
+    text-align: right !important;
+    margin-top: 0 !important;
+    display: block !important;
+  }
+  .movie-booking-section .text-white.text-sm {
+    width: auto !important;
+    max-width: 40% !important;
+    text-align: right !important;
+    display: block !important;
+  }
+  .movie-booking-section .relative.px-8.py-3.rounded.text-lg.uppercase.font-bold.overflow-hidden.group.border-2.border-red-500.transition-all.duration-300.hover\:bg-red-500 {
+    width: 100% !important;
+    margin-top: 0.5rem !important;
+    font-size: 1rem !important;
+    padding: 0.75rem 0 !important;
+    display: block !important;
+    text-align: center !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .name-mobie {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-booking-section .text-white.text-sm {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 0 !important;
+    text-align: left !important;
+  }
+  .movie-booking-section .text-white.text-xl.font-bold {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    margin-top: 0 !important;
+  }
+  .movie-booking-section .flex.items-center.gap-6 > .text-white {
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: flex-end !important;
+    gap: 0 !important;
+  }
+}
+
+
+
+

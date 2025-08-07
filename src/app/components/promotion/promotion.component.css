@@ -1,0 +1,133 @@
+/* Responsive improvements for promotion component */
+
+/* Extra small devices (phones, 320px and up) */
+@media (max-width: 475px) {
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  
+  /* Ensure titles don't break on very small screens */
+  h1, h2 {
+    word-break: break-word;
+    hyphens: auto;
+  }
+  
+  /* Adjust button sizing for mobile */
+  .inline-flex.items-center {
+    min-height: 44px; /* Better touch target */
+    font-size: 0.875rem;
+  }
+  
+  /* Improve image aspect ratio on mobile */
+  .relative.group img {
+    min-height: 200px;
+    max-height: 250px;
+    object-fit: cover;
+  }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 476px) and (max-width: 767px) {
+  .container {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+  
+  /* Better spacing for small tablets */
+  .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 2rem;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Adjust grid layout for tablets */
+  .flex.flex-col.lg\\:flex-row {
+    gap: 2rem;
+  }
+  
+  /* Better image sizing for tablets */
+  .relative.group img {
+    max-height: 350px;
+  }
+}
+
+/* Large devices (desktops, 1024px and up) */
+@media (min-width: 1024px) {
+  /* Ensure proper layout for larger screens */
+  .flex.flex-col.lg\\:flex-row {
+    align-items: flex-start;
+  }
+  
+  .w-full.lg\\:w-1\\/2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* Improve prose content readability */
+.prose.prose-invert {
+  color: #d1d5db;
+  line-height: 1.7;
+}
+
+.prose.prose-invert p {
+  margin-bottom: 1rem;
+}
+
+.prose.prose-invert ul,
+.prose.prose-invert ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.prose.prose-invert li {
+  margin-bottom: 0.5rem;
+}
+
+/* Improve focus states for accessibility */
+.inline-flex.items-center:focus {
+  outline: 2px solid #FF0033;
+  outline-offset: 2px;
+}
+
+/* Better loading and error states */
+.text-center.py-8 {
+  padding: 2rem 1rem;
+}
+
+@media (max-width: 640px) {
+  .text-center.py-8 {
+    padding: 1.5rem 0.5rem;
+  }
+}
+
+/* Smooth transitions for better UX */
+.transition-transform {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ensure images don't overflow container */
+.relative.group {
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+/* Better spacing for promotion content */
+.space-y-8 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  .space-y-8.sm\\:space-y-12 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .space-y-8.sm\\:space-y-12.lg\\:space-y-16 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 4rem;
+  }
+}

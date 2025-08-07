@@ -1,0 +1,491 @@
+/* Import theme variables */
+@import '../../../styles/theme.css';
+
+.sidebar-item:hover {
+  background-color: rgba(255, 0, 51, 0.1);
+}
+
+.sidebar-item.active {
+  background-color: #FF0033;
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-in-out;
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-in-out;
+}
+
+.slide-hover-green {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-hover-green::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: #22c55e; /* Tailwind's green-500 */
+  transition: left 0.3s ease;
+  z-index: 0;
+}
+
+.slide-hover-green:hover::before {
+  left: 0;
+}
+
+.slide-hover-green span,
+.slide-hover-green svg {
+  position: relative;
+  z-index: 1;
+}
+
+.shadow-5 {
+  filter: drop-shadow(0px 0px 5px rgba(0, 0, 0, 0.3));
+}
+
+/* Reset styles cho calendar */
+:host ::ng-deep .fc {
+  background: #2e303e;
+  border: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  position: relative;
+  z-index: 1;
+}
+
+/* Today column styles */
+:host ::ng-deep .fc-day-today {
+  background-color: rgba(255, 0, 51, 0.1) !important;
+}
+
+:host ::ng-deep .fc-col-header-cell.fc-day-today {
+  background: linear-gradient(to bottom, #FF0033, #cc0029) !important;
+  border-bottom: 2px solid #FF0033 !important;
+}
+
+:host ::ng-deep .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 1.1em !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+:host ::ng-deep .fc-timegrid-col.fc-day-today {
+  background-color: rgba(255, 0, 51, 0.1) !important;
+  border-left: 2px solid #FF0033 !important;
+  border-right: 2px solid #FF0033 !important;
+}
+
+/* Thêm hiệu ứng hover cho header của ngày hiện tại */
+:host ::ng-deep .fc-col-header-cell.fc-day-today:hover {
+  background: linear-gradient(to bottom, #ff1a4d, #FF0033) !important;
+}
+
+/* Calendar container */
+.calendar-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Header toolbar */
+:host ::ng-deep .fc-toolbar {
+  padding: 0.75rem !important;
+  margin: 0 !important;
+  background: #2e303e !important;
+}
+
+:host ::ng-deep .fc-toolbar-title {
+  color: white !important;
+}
+
+/* Buttons */
+:host ::ng-deep .fc-button {
+  background-color: #383a4a !important;
+  border-color: #4a4c5c !important;
+}
+
+:host ::ng-deep .fc-button:hover {
+  background-color: #4a4c5c !important;
+}
+
+:host ::ng-deep .fc-button-active {
+  background-color: #FF0033 !important;
+  border-color: #FF0033 !important;
+}
+
+/* Grid structure */
+:host ::ng-deep .fc-timegrid {
+  background: #2e303e !important;
+}
+
+:host ::ng-deep .fc-timegrid-slot {
+  background: #2e303e !important;
+  border-top: 1px dotted rgba(156, 163, 175, 0.15) !important;
+}
+
+/* Column dividers */
+:host ::ng-deep .fc-timegrid-col,
+:host ::ng-deep .fc-timegrid-col-frame {
+  background: #2e303e !important;
+  border-right: 2px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Column headers */
+:host ::ng-deep .fc-col-header-cell {
+  background: #383a4a !important;
+  border: 1px solid rgba(156, 163, 175, 0.3) !important;
+  padding: 0.5rem !important;
+}
+
+:host ::ng-deep .fc-col-header-cell-cushion {
+  color: #e5e7eb !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+}
+
+/* Time labels */
+:host ::ng-deep .fc-timegrid-axis,
+:host ::ng-deep .fc-timegrid-slot-label {
+  background: #2e303e !important;
+  border-color: rgba(156, 163, 175, 0.3) !important;
+  font-size: 0.85rem !important;
+}
+
+:host ::ng-deep .fc-timegrid-axis-cushion,
+:host ::ng-deep .fc-timegrid-slot-label-cushion {
+  color: #e5e7eb !important;
+}
+
+/* Events */
+:host ::ng-deep .fc-event {
+  border: 2px solid rgba(255, 255, 255, 0.8) !important;
+  padding: 2px !important;
+  margin: 1px 0 !important;
+  transition: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+  border-radius: 4px !important;
+}
+
+/* Xóa hiệu ứng hover vào sự kiện */
+:host ::ng-deep .fc-event:hover {
+  transform: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  z-index: auto !important;
+}
+
+/* Đơn giản hóa các hiệu ứng animation khác */
+.fc-event-dragging {
+  opacity: 0.7 !important;
+  box-shadow: none !important;
+}
+
+/* Ensure draggable events have proper cursor */
+:host ::ng-deep .fc-event.fc-draggable {
+  cursor: move !important;
+}
+
+/* Add transition for smooth drag effect */
+:host ::ng-deep .fc-event {
+  transition: opacity 0.2s !important;
+}
+
+:host ::ng-deep .fc-event.normal-event {
+  background: rgba(255, 99, 132, 0.85) !important;
+  border: 2px solid rgba(255, 255, 255, 0.8) !important;
+}
+
+:host ::ng-deep .fc-event.special-event {
+  background: rgba(255, 187, 51, 0.85) !important;
+  border: 2px solid rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Current time indicator */
+:host ::ng-deep .fc-timegrid-now-indicator-line {
+  border-color: #FF0033 !important;
+  border-width: 2px !important;
+}
+
+:host ::ng-deep .fc-timegrid-now-indicator-arrow {
+  border-color: #FF0033 !important;
+}
+
+/* Scrollbar customization */
+:host ::ng-deep .fc-scroller::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+:host ::ng-deep .fc-scroller::-webkit-scrollbar-track {
+  background: #2e303e;
+}
+
+:host ::ng-deep .fc-scroller::-webkit-scrollbar-thumb {
+  background: #383a4a;
+  border-radius: 3px;
+}
+
+:host ::ng-deep .fc-scroller::-webkit-scrollbar-thumb:hover {
+  background: #444755;
+}
+
+/* Grid borders */
+:host ::ng-deep .fc td,
+:host ::ng-deep .fc th {
+  border: 1px solid rgba(156, 163, 175, 0.3) !important;
+}
+
+:host ::ng-deep .fc-scrollgrid {
+  border: 1px solid rgba(156, 163, 175, 0.3) !important;
+}
+
+/* Ensure calendar components stay below modals */
+:host ::ng-deep .fc-view-harness,
+:host ::ng-deep .fc-view,
+:host ::ng-deep .fc-scrollgrid,
+:host ::ng-deep .fc-scroller,
+:host ::ng-deep .fc-popover {
+  z-index: 1 !important;
+}
+
+/* Fix CRUD UI z-index */
+.fixed {
+  z-index: 9999 !important; /* Đặt modal ở layer cao nhất */
+}
+
+/* Modal overlay */
+.fixed.inset-0 {
+  z-index: 9999 !important;
+}
+
+/* Toast notifications */
+.fixed.top-6 {
+  z-index: 9999 !important;
+}
+
+/* Ensure modals are always on top */
+.bg-black.bg-opacity-60,
+.backdrop-blur-sm {
+  z-index: 9999 !important;
+}
+
+/* Additional z-index fixes */
+.transform.animate-scale-in {
+  z-index: 10000 !important;
+}
+
+.fc-popover,
+.fc-more-popover {
+  z-index: 9998 !important;
+}
+
+/* CSS cho hiệu ứng loading calendar */
+.calendar-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.calendar-loading .animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hiệu ứng khi calendar refresh */
+.calendar-refreshing .fc-view-harness {
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+/* Hiệu ứng khi đang cập nhật sự kiện */
+.event-updating {
+  opacity: 0.6 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-updating::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Calendar customization */
+:host ::ng-deep {
+  /* Calendar body */
+  .fc-theme-standard td,
+  .fc-theme-standard th {
+    border-color: #383a4a !important;
+  }
+
+  .fc-day-today {
+    background-color: rgba(255, 0, 51, 0.1) !important;
+  }
+
+  .fc-timegrid-slot,
+  .fc-timegrid-axis,
+  .fc-col-header-cell {
+    background-color: #2E303E !important;
+    color: white !important;
+  }
+
+  /* Event styles */
+  .fc-event {
+    border: none !important;
+    padding: 2px !important;
+    margin: 1px 0 !important;
+  }
+
+  .fc-event-title {
+    font-weight: 500 !important;
+    padding: 2px 4px !important;
+  }
+
+  .fc-event-time {
+    font-weight: normal !important;
+    padding: 2px 4px !important;
+  }
+}
+
+/* Animation */
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Toast animations */
+.animate-slide-in-right {
+  animation: slideInRight 0.5s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Today column styles */
+:host ::ng-deep .fc-day-today {
+  background-color: rgba(255, 0, 51, 0.1) !important;
+}
+
+:host ::ng-deep .fc-col-header-cell.fc-day-today {
+  background: linear-gradient(to bottom, #FF0033, #cc0029) !important;
+  border-bottom: 2px solid #FF0033 !important;
+}
+
+:host ::ng-deep .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 1.1em !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+:host ::ng-deep .fc-timegrid-col.fc-day-today {
+  background-color: rgba(255, 0, 51, 0.1) !important;
+  border-left: 2px solid #FF0033 !important;
+  border-right: 2px solid #FF0033 !important;
+}
+
+/* Thêm hiệu ứng hover cho header của ngày hiện tại */
+:host ::ng-deep .fc-col-header-cell.fc-day-today:hover {
+  background: linear-gradient(to bottom, #ff1a4d, #FF0033) !important;
+}

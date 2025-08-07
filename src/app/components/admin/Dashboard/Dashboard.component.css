@@ -1,0 +1,197 @@
+/* Import theme variables */
+@import '../../../styles/theme.css';
+
+/* Quick Actions */
+.quick-action-card {
+  background: #24263A;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.quick-action-card:hover {
+  border-color: #FF0033;
+  box-shadow: 0 0 13px 0 rgba(255, 0, 51, 0.3);
+}
+
+.quick-action-icon {
+  transition: all 0.3s ease;
+}
+
+.quick-action-icon.pink-icon {
+  background: rgba(236, 72, 153, 0.1);
+}
+
+.quick-action-icon.pink-icon i {
+  color: #EC4899;
+}
+
+.quick-action-icon.blue-icon {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.quick-action-icon.blue-icon i {
+  color: #3B82F6;
+}
+
+.quick-action-icon.green-icon {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.quick-action-icon.green-icon i {
+  color: #22C55E;
+}
+
+.quick-action-icon.yellow-icon {
+  background: rgba(234, 179, 8, 0.1);
+}
+
+.quick-action-icon.yellow-icon i {
+  color: #EAB308;
+}
+
+
+
+/* Responsive Dashboard */
+
+/* Default styles for desktop */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Notification styles */
+.notification-dropdown {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.notification-item {
+  transition: background-color 0.2s ease;
+}
+
+.notification-item:hover {
+  background-color: #2a2d42;
+}
+
+.notification-item.unread {
+  background-color: rgba(255, 0, 51, 0.05);
+}
+
+.notification-badge {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.notification-tab {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.notification-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #FF0033;
+}
+
+/* Tablet styles */
+@media (max-width: 1024px) {
+  .grid-cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sửa lại class bg-[#24263A] vì CSS không hỗ trợ selector dạng này, nên dùng class bg-dashboard hoặc tương tự trong HTML và style ở đây */
+  .bg-dashboard {
+    padding: 1rem;
+  }
+
+  .text-2xl {
+    font-size: 1.25rem;
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 640px) {
+  .grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .w-full {
+    padding: 1rem;
+  }
+
+  /* Sửa lại class bg-[#24263A] thành bg-dashboard cho đúng chuẩn CSS */
+  .bg-dashboard {
+    background-color: #24263A;
+    padding: 0.75rem;
+  }
+
+  .text-2xl {
+    font-size: 1.125rem;
+  }
+
+  .text-sm {
+    font-size: 0.75rem;
+  }
+
+  .mb-8 {
+    margin-bottom: 1rem;
+  }
+
+  .p-6 {
+    padding: 1rem;
+  }
+
+  /* Điều chỉnh chiều cao biểu đồ cho mobile */
+  :host ::ng-deep .apexcharts-canvas {
+    height: 300px !important;
+  }
+
+  /* Nút export full width trên mobile */
+  button.px-6 {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+/* Common responsive adjustments */
+@media (max-width: 1024px) {
+  :host ::ng-deep .apexcharts-legend {
+    flex-wrap: wrap;
+  }
+
+  :host ::ng-deep .apexcharts-title-text {
+    font-size: 14px;
+  }
+
+  :host ::ng-deep .apexcharts-xaxis-label,
+  :host ::ng-deep .apexcharts-yaxis-label {
+    font-size: 12px;
+  }
+}
+}
